@@ -1,6 +1,6 @@
 {
   "name": "planetaryxr-learning",
-  "description": "AR / VR 3D maps and models of planetary bodies",
+  "description": "PlanetaryXR — Interactive Sky Laboratory: Solar System 3D/AR/VR and observer-based Moon direction",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -16,5 +16,7 @@
     "url": "https://github.com/CodeMacabre/planetaryar/issues"
   },
   "homepage": "http://codemacabre.com/prj/planetaryar/",
-  "engines": { "node": ">=22" }
+  "engines": {
+    "node": ">=22"
+  }
 }

@@ -1,0 +1,29 @@
+{
+  "moon": {
+    "records": 49,
+    "statuses": [
+      200
+    ],
+    "errors": []
+  },
+  "regression": {
+    "records": 638,
+    "statuses": [
+      200
+    ],
+    "errors": []
+  },
+  "subpath": {
+    "records": 49,
+    "statuses": [
+      200
+    ],
+    "errors": []
+  },
+  "horizons": {
+    "samples": 15,
+    "maxAzimuthDegrees": 0.0008673287186411471,
+    "maxAltitudeDegrees": 0.0007800654669338769,
+    "maxIlluminatedPercentagePoints": 0.004906237312485295
+  }
+}

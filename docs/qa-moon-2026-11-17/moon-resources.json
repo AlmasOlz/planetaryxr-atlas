@@ -1,0 +1,201 @@
+{
+  "errors": [],
+  "resources": [
+    {
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/css/moon.css",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/js/moon-app.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/js/moon-astronomy.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/js/moon-projection.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/js/moon-time.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/js/moon-devices.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/vendor/astronomy-2.1.19.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/js/capabilities.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/js/compare.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/css/moon.css",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/js/moon-app.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/js/moon-astronomy.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/js/moon-time.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/js/moon-projection.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/js/moon-devices.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/vendor/astronomy-2.1.19.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/js/capabilities.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/css/moon.css",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/js/moon-app.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/js/moon-astronomy.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/js/moon-time.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/js/moon-projection.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/js/moon-devices.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/vendor/astronomy-2.1.19.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/js/capabilities.js",
+      "status": 200
+    }
+  ]
+}

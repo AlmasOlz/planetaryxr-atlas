@@ -1,0 +1,40 @@
+import {wrap360,angleDelta} from './moon-astronomy.js';
+const rad=Math.PI/180,dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
+export function skyVector(azimuth,altitude){const a=azimuth*rad,h=altitude*rad;return [Math.sin(a)*Math.cos(h),Math.cos(a)*Math.cos(h),Math.sin(h)];}
+export function manualFrame(heading=0,pitch=0){
+ const a=heading*rad,h=pitch*rad;
+ return {right:[Math.cos(a),-Math.sin(a),0],up:[-Math.sin(a)*Math.sin(h),-Math.cos(a)*Math.sin(h),Math.cos(h)],forward:skyVector(heading,pitch)};
+}
+export function rotateHeading(frame,degrees){
+ const c=Math.cos(degrees*rad),s=Math.sin(degrees*rad),rotate=([x,y,z])=>[x*c+y*s,-x*s+y*c,z];
+ return {right:rotate(frame.right),up:rotate(frame.up),forward:rotate(frame.forward)};
+}
+export const frameHeading=frame=>wrap360(Math.atan2(frame.forward[0],frame.forward[1])/rad);
+export const calibrationOffset=(frame,trueHeading)=>angleDelta(trueHeading,frameHeading(frame));
+export function sensorFrame({alpha,beta,gamma},screenAngle=0){
+ if(![alpha,beta,gamma,screenAngle].every(Number.isFinite))return null;
+ const a=alpha*rad,b=beta*rad,g=gamma*rad,cA=Math.cos(a),sA=Math.sin(a),cB=Math.cos(b),sB=Math.sin(b),cG=Math.cos(g),sG=Math.sin(g);
+ // W3C intrinsic Z-X'-Y'' rotation, ENU world. Rear lens points along -device Z.
+ const x=[cA*cG-sA*sB*sG,sA*cG+cA*sB*sG,-cB*sG],y=[-sA*cB,cA*cB,sB],z=[cA*sG+sA*sB*cG,sA*sG-cA*sB*cG,cB*cG];
+ const c=Math.cos(screenAngle*rad),s=Math.sin(screenAngle*rad);
+ return {right:x.map((v,i)=>v*c-y[i]*s),up:x.map((v,i)=>v*s+y[i]*c),forward:z.map(v=>-v)};
+}
+export function effectiveFov(horizontal,width,height,videoWidth=width,videoHeight=height){
+ const scale=Math.max(width/videoWidth,height/videoHeight),tan=Math.tan(horizontal*rad/2);
+ return {tanH:tan*width/(videoWidth*scale),tanV:tan*height/(videoWidth*scale)};
+}
+export function projectMoon(position,frame,fov){
+ if(!position.aboveHorizon)return {kind:'below',message:'Ай көкжиектен төмен'};
+ const v=skyVector(position.azimuth,position.altitude),depth=dot(v,frame.forward),right=dot(v,frame.right),up=dot(v,frame.up);
+ if(depth<=0)return {kind:'behind',message:`Ай артыңда: ${angleDelta(position.azimuth,frameHeading(frame))>=0?'оңға':'солға'} бұрыл.`};
+ const x=right/(depth*fov.tanH),y=-up/(depth*fov.tanV);
+ if(Math.abs(x)<=.88&&Math.abs(y)<=.82)return {kind:'inside',x,y,message:'Ай осы бағытта · есептелген орын'};
+ const scale=Math.max(Math.abs(x)/.84,Math.abs(y)/.78,1);
+ return {kind:'edge',x:x/scale,y:y/scale,angle:Math.atan2(y,x)/rad,message:`Көріністен тыс: ${Math.abs(x)>Math.abs(y)?(x>0?'оңға':'солға'):(y>0?'төмен':'жоғары')} бағытта.`};
+}
+export function pathSegments(points,heading,width,height){
+ const xy=p=>({x:width*(.5+angleDelta(p.azimuth,heading)/360),y:height*(90-p.altitude)/135,above:p.aboveHorizon,timestamp:p.timestamp});
+ const segments=[];let previous=null;
+ for(const p of points){const current=xy(p);if(previous&&Math.abs(current.x-previous.x)<width/2)segments.push([previous,current]);previous=current;}
+ return segments;
+}

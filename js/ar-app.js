@@ -21,6 +21,8 @@ function resizeVideo(){
  Object.assign(canvas.style,{position:'absolute',width:`${width}px`,height:`${height}px`,left:`${(w-width)/2}px`,top:`${(h-height)/2}px`,margin:'0'});
 }
 const resizeObserver=new ResizeObserver(resizeVideo);resizeObserver.observe(host);
+// A-Frame also resizes its canvas on window resize. Apply the embedded crop last.
+window.addEventListener('resize',()=>requestAnimationFrame(resizeVideo),{signal});
 function update(){
  const slot=slots.get(selected),usable=active&&slot?.visible&&!!slot.model;
  $('#visible-markers').innerHTML=[...slots].filter(([,s])=>s.visible).map(([id])=>`<button class="small" data-marker="${id}" aria-pressed="${selected===id}">${BY_ID[id].name}</button>`).join('');
@@ -113,7 +115,12 @@ window.addEventListener('camera-init',()=>{const source=cameraSource(),video=sou
 window.addEventListener('arjs-video-loaded',e=>{
  const video=e.detail?.component||document.getElementById('arjs-video');if(!video)return;
  host.prepend(video);if(!active||closed){stopTracks(video.srcObject);video.srcObject=null;return;}
- stream=video.srcObject;const source=cameraSource();if(source)source.onResizeElement=resizeVideo;
+ stream=video.srcObject;const source=cameraSource();if(source){
+  source.onResizeElement=resizeVideo;
+  // AR.js assumes a fullscreen page and offsets copies using viewport orientation.
+  // Keep all copied surfaces aligned with the camera, and leave page layout alone.
+  source.copyElementSizeTo=element=>{if(element===document.body)return;for(const property of ['width','height','marginLeft','marginTop'])element.style[property]=video.style[property];};
+ }
  video.muted=true;video.addEventListener('loadedmetadata',resizeVideo,{once:true});video.play().catch(()=>{});resizeVideo();status($('#ar-status'),'Камера дайын. Маркер ізделуде…');
 },{signal});
 window.addEventListener('camera-error',()=>{if(active){stop();status($('#ar-status'),'Камераны қосу мүмкін болмады. Браузердегі рұқсатты тексеріп, басқа камера қолданбасын жап.',true);}},{signal});

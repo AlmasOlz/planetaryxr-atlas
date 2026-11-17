@@ -21,7 +21,7 @@ async function page(file,entry){
 }
 function submit(doc,id){doc.querySelector(id).dispatchEvent(new window.Event('submit',{bubbles:true,cancelable:true}));}
 test('shared navigation, source links and all marker cards render in the real application DOM',async()=>{
- let doc=await page('index.html','home');assert.deepEqual([...doc.querySelectorAll('nav a')].map(a=>a.getAttribute('href')),['explore.html','ar.html','vr.html','compare.html','learn.html','markers.html','guide.html','index.html']);assert.equal(doc.querySelectorAll('.mode-card').length,6);assert.ok(doc.querySelector('.coordinate').textContent.includes(fmt(BY_ID.earth.distanceMillionKm)));
+ let doc=await page('index.html','home');assert.deepEqual([...doc.querySelectorAll('nav a')].map(a=>a.getAttribute('href')),['explore.html','moon.html','ar.html','vr.html','compare.html','learn.html','markers.html','guide.html','index.html']);assert.equal(doc.querySelectorAll('.mode-card').length,7);assert.ok(doc.querySelector('.coordinate').textContent.includes(fmt(BY_ID.earth.distanceMillionKm)));
  doc=await page('markers.html','markers');assert.equal(doc.querySelectorAll('.marker-card').length,9);assert.equal(new Set([...doc.querySelectorAll('.marker-card img')].map(img=>img.getAttribute('src'))).size,9);
  doc=await page('guide.html','guide');assert.equal(doc.querySelectorAll('#source-list a').length,4);assert.match(doc.querySelector('#credits').textContent,/Björn Jónsson/);
 });

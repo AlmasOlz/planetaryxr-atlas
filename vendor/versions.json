@@ -49,6 +49,22 @@
       "url": "https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@3.4.7/data/data/camera_para.dat",
       "bytes": 176,
       "sha256": "dc0487240de94aafab0f6106c6d9faf79b70f22de0faf3281d341e33edd777ed"
+    },
+    {
+      "file": "astronomy-2.1.19.js",
+      "library": "Astronomy Engine",
+      "version": "2.1.19",
+      "url": "https://registry.npmjs.org/astronomy-engine/-/astronomy-engine-2.1.19.tgz",
+      "bytes": 412025,
+      "sha256": "068f1445ed0c636c94818fe6d20d7d125120e605e0bab9fc4675c3d531be5ad7"
+    },
+    {
+      "file": "astronomy-LICENSE.txt",
+      "library": "Astronomy Engine",
+      "version": "2.1.19",
+      "url": "https://registry.npmjs.org/astronomy-engine/-/astronomy-engine-2.1.19.tgz",
+      "bytes": 1265,
+      "sha256": "921175f7b553382ba41857730d32d09fa84c6ecf1fef94d3f56dd7b11091014b"
     }
   ]
 }

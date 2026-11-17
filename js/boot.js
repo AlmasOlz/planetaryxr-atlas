@@ -7,7 +7,7 @@ if(new URLSearchParams(location.search).get('qa')==='1'){
 }
 window.addEventListener('error',event=>diagnostics.errors.push(event.message||`Ресурс жүктелмеді: ${event.target?.src||event.target?.href||'белгісіз'}`),true);
 window.addEventListener('unhandledrejection',event=>diagnostics.errors.push(String(event.reason)));
-const entries={home:'home',explore:'explore',ar:'ar-app',vr:'vr-app',compare:'compare',learn:'learn',guide:'guide',markers:'markers'};
+const entries={home:'home',moon:'moon-app',explore:'explore',ar:'ar-app',vr:'vr-app',compare:'compare',learn:'learn',guide:'guide',markers:'markers'};
 const entry=entries[document.body.dataset.page];
 if(entry)import(`./${entry}.js`).catch(error=>{
  console.error('PlanetaryXR:',error);

@@ -1,0 +1,381 @@
+{
+  "retrievedAt": "2026-11-17T10:57:12.787Z",
+  "source": "NASA/JPL Horizons, Moon 301, geodetic Earth observer, UT, airless apparent AZ/EL (4), illuminated percent (10).",
+  "cases": [
+    {
+      "observer": {
+        "id": "greenwich",
+        "latitude": 51.4779,
+        "longitude": 0,
+        "elevation": 46
+      },
+      "timestamp": "2026-11-17T00:00:00.000Z",
+      "expected": {
+        "azimuth": 263.428762327,
+        "altitude": -15.648201376,
+        "illuminated": 0.44724389999999997
+      },
+      "actual": {
+        "azimuth": 263.4287949908552,
+        "altitude": -15.647585255988147,
+        "illuminated": 0.4471948376268751
+      },
+      "difference": {
+        "azimuth": 0.000032663855108694406,
+        "altitude": 0.0006161200118519616,
+        "illuminated": -0.000049062373124852954
+      },
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27301%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%270%2C51.4779%2C0.046%27&START_TIME=%272026-11-17+00%3A00%27&STOP_TIME=%272026-11-18+00%3A00%27&STEP_SIZE=%276+h%27&QUANTITIES=%274%2C10%27&APPARENT=%27AIRLESS%27&TIME_TYPE=%27UT%27&CSV_FORMAT=%27YES%27&EXTRA_PREC=%27YES%27&ANG_FORMAT=%27DEG%27"
+    },
+    {
+      "observer": {
+        "id": "greenwich",
+        "latitude": 51.4779,
+        "longitude": 0,
+        "elevation": 46
+      },
+      "timestamp": "2026-11-17T06:00:00.000Z",
+      "expected": {
+        "azimuth": 2.668680682,
+        "altitude": -53.394881938,
+        "illuminated": 0.4764635
+      },
+      "actual": {
+        "azimuth": 2.6678785372043876,
+        "altitude": -53.39440096138131,
+        "illuminated": 0.47641746002550095
+      },
+      "difference": {
+        "azimuth": -0.0008021447956707561,
+        "altitude": 0.00048097661868951036,
+        "illuminated": -0.00004603997449903474
+      },
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27301%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%270%2C51.4779%2C0.046%27&START_TIME=%272026-11-17+00%3A00%27&STOP_TIME=%272026-11-18+00%3A00%27&STEP_SIZE=%276+h%27&QUANTITIES=%274%2C10%27&APPARENT=%27AIRLESS%27&TIME_TYPE=%27UT%27&CSV_FORMAT=%27YES%27&EXTRA_PREC=%27YES%27&ANG_FORMAT=%27DEG%27"
+    },
+    {
+      "observer": {
+        "id": "greenwich",
+        "latitude": 51.4779,
+        "longitude": 0,
+        "elevation": 46
+      },
+      "timestamp": "2026-11-17T12:00:00.000Z",
+      "expected": {
+        "azimuth": 97.512272929,
+        "altitude": -11.698143095,
+        "illuminated": 0.504841
+      },
+      "actual": {
+        "azimuth": 97.51158263826778,
+        "altitude": -11.698046641398875,
+        "illuminated": 0.5047982313058733
+      },
+      "difference": {
+        "azimuth": -0.0006902907322228202,
+        "altitude": 0.0000964536011256456,
+        "illuminated": -0.00004276869412667139
+      },
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27301%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%270%2C51.4779%2C0.046%27&START_TIME=%272026-11-17+00%3A00%27&STOP_TIME=%272026-11-18+00%3A00%27&STEP_SIZE=%276+h%27&QUANTITIES=%274%2C10%27&APPARENT=%27AIRLESS%27&TIME_TYPE=%27UT%27&CSV_FORMAT=%27YES%27&EXTRA_PREC=%27YES%27&ANG_FORMAT=%27DEG%27"
+    },
+    {
+      "observer": {
+        "id": "greenwich",
+        "latitude": 51.4779,
+        "longitude": 0,
+        "elevation": 46
+      },
+      "timestamp": "2026-11-17T18:00:00.000Z",
+      "expected": {
+        "azimuth": 176.107485725,
+        "altitude": 25.816611022,
+        "illuminated": 0.5244163000000001
+      },
+      "actual": {
+        "azimuth": 176.10698179350743,
+        "altitude": 25.817131888594815,
+        "illuminated": 0.5243758224849027
+      },
+      "difference": {
+        "azimuth": -0.000503931492630727,
+        "altitude": 0.0005208665948153168,
+        "illuminated": -0.00004047751509739239
+      },
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27301%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%270%2C51.4779%2C0.046%27&START_TIME=%272026-11-17+00%3A00%27&STOP_TIME=%272026-11-18+00%3A00%27&STEP_SIZE=%276+h%27&QUANTITIES=%274%2C10%27&APPARENT=%27AIRLESS%27&TIME_TYPE=%27UT%27&CSV_FORMAT=%27YES%27&EXTRA_PREC=%27YES%27&ANG_FORMAT=%27DEG%27"
+    },
+    {
+      "observer": {
+        "id": "greenwich",
+        "latitude": 51.4779,
+        "longitude": 0,
+        "elevation": 46
+      },
+      "timestamp": "2026-11-18T00:00:00.000Z",
+      "expected": {
+        "azimuth": 258.691857497,
+        "altitude": -5.315577876,
+        "illuminated": 0.5442779
+      },
+      "actual": {
+        "azimuth": 258.6918224600672,
+        "altitude": -5.314814733597657,
+        "illuminated": 0.5442396751867675
+      },
+      "difference": {
+        "azimuth": -0.00003503693278616993,
+        "altitude": 0.0007631424023424316,
+        "illuminated": -0.00003822481323245697
+      },
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27301%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%270%2C51.4779%2C0.046%27&START_TIME=%272026-11-17+00%3A00%27&STOP_TIME=%272026-11-18+00%3A00%27&STEP_SIZE=%276+h%27&QUANTITIES=%274%2C10%27&APPARENT=%27AIRLESS%27&TIME_TYPE=%27UT%27&CSV_FORMAT=%27YES%27&EXTRA_PREC=%27YES%27&ANG_FORMAT=%27DEG%27"
+    },
+    {
+      "observer": {
+        "id": "almaty",
+        "latitude": 43.2389,
+        "longitude": 76.8897,
+        "elevation": 800
+      },
+      "timestamp": "2026-11-17T00:00:00.000Z",
+      "expected": {
+        "azimuth": 342.085838797,
+        "altitude": -61.753771966,
+        "illuminated": 0.4517754
+      },
+      "actual": {
+        "azimuth": 342.085291825319,
+        "altitude": -61.753215061564816,
+        "illuminated": 0.4517267947591073
+      },
+      "difference": {
+        "azimuth": -0.0005469716809329839,
+        "altitude": 0.0005569044351858565,
+        "illuminated": -0.00004860524089267404
+      },
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27301%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%2776.8897%2C43.2389%2C0.8%27&START_TIME=%272026-11-17+00%3A00%27&STOP_TIME=%272026-11-18+00%3A00%27&STEP_SIZE=%276+h%27&QUANTITIES=%274%2C10%27&APPARENT=%27AIRLESS%27&TIME_TYPE=%27UT%27&CSV_FORMAT=%27YES%27&EXTRA_PREC=%27YES%27&ANG_FORMAT=%27DEG%27"
+    },
+    {
+      "observer": {
+        "id": "almaty",
+        "latitude": 43.2389,
+        "longitude": 76.8897,
+        "elevation": 800
+      },
+      "timestamp": "2026-11-17T06:00:00.000Z",
+      "expected": {
+        "azimuth": 92.944204544,
+        "altitude": -18.919107711,
+        "illuminated": 0.4816353
+      },
+      "actual": {
+        "azimuth": 92.94355912172182,
+        "altitude": -18.91907475956492,
+        "illuminated": 0.4815899429513114
+      },
+      "difference": {
+        "azimuth": -0.0006454222782394936,
+        "altitude": 0.00003295143507742182,
+        "illuminated": -0.00004535704868857682
+      },
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27301%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%2776.8897%2C43.2389%2C0.8%27&START_TIME=%272026-11-17+00%3A00%27&STOP_TIME=%272026-11-18+00%3A00%27&STEP_SIZE=%276+h%27&QUANTITIES=%274%2C10%27&APPARENT=%27AIRLESS%27&TIME_TYPE=%27UT%27&CSV_FORMAT=%27YES%27&EXTRA_PREC=%27YES%27&ANG_FORMAT=%27DEG%27"
+    },
+    {
+      "observer": {
+        "id": "almaty",
+        "latitude": 43.2389,
+        "longitude": 76.8897,
+        "elevation": 800
+      },
+      "timestamp": "2026-11-17T12:00:00.000Z",
+      "expected": {
+        "azimuth": 163.755923283,
+        "altitude": 31.429831812,
+        "illuminated": 0.5012826
+      },
+      "actual": {
+        "azimuth": 163.75542514893243,
+        "altitude": 31.43026708651287,
+        "illuminated": 0.501239358373372
+      },
+      "difference": {
+        "azimuth": -0.0004981340675840329,
+        "altitude": 0.00043527451287062036,
+        "illuminated": -0.00004324162662805442
+      },
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27301%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%2776.8897%2C43.2389%2C0.8%27&START_TIME=%272026-11-17+00%3A00%27&STOP_TIME=%272026-11-18+00%3A00%27&STEP_SIZE=%276+h%27&QUANTITIES=%274%2C10%27&APPARENT=%27AIRLESS%27&TIME_TYPE=%27UT%27&CSV_FORMAT=%27YES%27&EXTRA_PREC=%27YES%27&ANG_FORMAT=%27DEG%27"
+    },
+    {
+      "observer": {
+        "id": "almaty",
+        "latitude": 43.2389,
+        "longitude": 76.8897,
+        "elevation": 800
+      },
+      "timestamp": "2026-11-17T18:00:00.000Z",
+      "expected": {
+        "azimuth": 250.003231023,
+        "altitude": 2.770540387,
+        "illuminated": 0.5193613
+      },
+      "actual": {
+        "azimuth": 250.0033453666681,
+        "altitude": 2.7712053450994603,
+        "illuminated": 0.5193200538826347
+      },
+      "difference": {
+        "azimuth": 0.00011434366808771301,
+        "altitude": 0.0006649580994602111,
+        "illuminated": -0.000041246117365334456
+      },
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27301%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%2776.8897%2C43.2389%2C0.8%27&START_TIME=%272026-11-17+00%3A00%27&STOP_TIME=%272026-11-18+00%3A00%27&STEP_SIZE=%276+h%27&QUANTITIES=%274%2C10%27&APPARENT=%27AIRLESS%27&TIME_TYPE=%27UT%27&CSV_FORMAT=%27YES%27&EXTRA_PREC=%27YES%27&ANG_FORMAT=%27DEG%27"
+    },
+    {
+      "observer": {
+        "id": "almaty",
+        "latitude": 43.2389,
+        "longitude": 76.8897,
+        "elevation": 800
+      },
+      "timestamp": "2026-11-18T00:00:00.000Z",
+      "expected": {
+        "azimuth": 327.220688954,
+        "altitude": -53.752072616,
+        "illuminated": 0.5478293
+      },
+      "actual": {
+        "azimuth": 327.2202820477596,
+        "altitude": -53.75134567827746,
+        "illuminated": 0.5477915867366289
+      },
+      "difference": {
+        "azimuth": -0.0004069062404141732,
+        "altitude": 0.0007269377225398443,
+        "illuminated": -0.00003771326337109748
+      },
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27301%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%2776.8897%2C43.2389%2C0.8%27&START_TIME=%272026-11-17+00%3A00%27&STOP_TIME=%272026-11-18+00%3A00%27&STEP_SIZE=%276+h%27&QUANTITIES=%274%2C10%27&APPARENT=%27AIRLESS%27&TIME_TYPE=%27UT%27&CSV_FORMAT=%27YES%27&EXTRA_PREC=%27YES%27&ANG_FORMAT=%27DEG%27"
+    },
+    {
+      "observer": {
+        "id": "sydney",
+        "latitude": -33.8688,
+        "longitude": 151.2093,
+        "elevation": 58
+      },
+      "timestamp": "2026-11-17T00:00:00.000Z",
+      "expected": {
+        "azimuth": 116.939352364,
+        "altitude": -11.385025987,
+        "illuminated": 0.4609843
+      },
+      "actual": {
+        "azimuth": 116.93920555362934,
+        "altitude": -11.385624402053054,
+        "illuminated": 0.46093684994806283
+      },
+      "difference": {
+        "azimuth": -0.00014681037066566205,
+        "altitude": -0.0005984150530533583,
+        "illuminated": -0.000047450051937181215
+      },
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27301%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%27151.2093%2C-33.8688%2C0.058%27&START_TIME=%272026-11-17+00%3A00%27&STOP_TIME=%272026-11-18+00%3A00%27&STEP_SIZE=%276+h%27&QUANTITIES=%274%2C10%27&APPARENT=%27AIRLESS%27&TIME_TYPE=%27UT%27&CSV_FORMAT=%27YES%27&EXTRA_PREC=%27YES%27&ANG_FORMAT=%27DEG%27"
+    },
+    {
+      "observer": {
+        "id": "sydney",
+        "latitude": -33.8688,
+        "longitude": 151.2093,
+        "elevation": 58
+      },
+      "timestamp": "2026-11-17T06:00:00.000Z",
+      "expected": {
+        "azimuth": 58.132250649,
+        "altitude": 58.174693051,
+        "illuminated": 0.481697
+      },
+      "actual": {
+        "azimuth": 58.13190784793255,
+        "altitude": 58.174123464729036,
+        "illuminated": 0.4816516894508042
+      },
+      "difference": {
+        "azimuth": -0.0003428010675179394,
+        "altitude": -0.0005695862709629296,
+        "illuminated": -0.00004531054919576505
+      },
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27301%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%27151.2093%2C-33.8688%2C0.058%27&START_TIME=%272026-11-17+00%3A00%27&STOP_TIME=%272026-11-18+00%3A00%27&STEP_SIZE=%276+h%27&QUANTITIES=%274%2C10%27&APPARENT=%27AIRLESS%27&TIME_TYPE=%27UT%27&CSV_FORMAT=%27YES%27&EXTRA_PREC=%27YES%27&ANG_FORMAT=%27DEG%27"
+    },
+    {
+      "observer": {
+        "id": "sydney",
+        "latitude": -33.8688,
+        "longitude": 151.2093,
+        "elevation": 58
+      },
+      "timestamp": "2026-11-17T12:00:00.000Z",
+      "expected": {
+        "azimuth": 275.47636217,
+        "altitude": 31.050032093,
+        "illuminated": 0.4978801
+      },
+      "actual": {
+        "azimuth": 275.4771221376932,
+        "altitude": 31.05000605257503,
+        "illuminated": 0.49783647474908155
+      },
+      "difference": {
+        "azimuth": 0.000759967693170438,
+        "altitude": -0.000026040424970119602,
+        "illuminated": -0.00004362525091844427
+      },
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27301%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%27151.2093%2C-33.8688%2C0.058%27&START_TIME=%272026-11-17+00%3A00%27&STOP_TIME=%272026-11-18+00%3A00%27&STEP_SIZE=%276+h%27&QUANTITIES=%274%2C10%27&APPARENT=%27AIRLESS%27&TIME_TYPE=%27UT%27&CSV_FORMAT=%27YES%27&EXTRA_PREC=%27YES%27&ANG_FORMAT=%27DEG%27"
+    },
+    {
+      "observer": {
+        "id": "sydney",
+        "latitude": -33.8688,
+        "longitude": 151.2093,
+        "elevation": 58
+      },
+      "timestamp": "2026-11-17T18:00:00.000Z",
+      "expected": {
+        "azimuth": 219.701147674,
+        "altitude": -35.682937284,
+        "illuminated": 0.5251753
+      },
+      "actual": {
+        "azimuth": 219.70201500271867,
+        "altitude": -35.68317540966352,
+        "illuminated": 0.5251348423370937
+      },
+      "difference": {
+        "azimuth": 0.0008673287186411471,
+        "altitude": -0.000238125663521771,
+        "illuminated": -0.00004045766290627917
+      },
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27301%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%27151.2093%2C-33.8688%2C0.058%27&START_TIME=%272026-11-17+00%3A00%27&STOP_TIME=%272026-11-18+00%3A00%27&STEP_SIZE=%276+h%27&QUANTITIES=%274%2C10%27&APPARENT=%27AIRLESS%27&TIME_TYPE=%27UT%27&CSV_FORMAT=%27YES%27&EXTRA_PREC=%27YES%27&ANG_FORMAT=%27DEG%27"
+    },
+    {
+      "observer": {
+        "id": "sydney",
+        "latitude": -33.8688,
+        "longitude": 151.2093,
+        "elevation": 58
+      },
+      "timestamp": "2026-11-18T00:00:00.000Z",
+      "expected": {
+        "azimuth": 119.966446622,
+        "altitude": -22.339031903,
+        "illuminated": 0.5580073
+      },
+      "actual": {
+        "azimuth": 119.9663605021928,
+        "altitude": -22.339811968466933,
+        "illuminated": 0.5579710061064755
+      },
+      "difference": {
+        "azimuth": -0.00008611980717887491,
+        "altitude": -0.0007800654669338769,
+        "illuminated": -0.00003629389352444168
+      },
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27301%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%27151.2093%2C-33.8688%2C0.058%27&START_TIME=%272026-11-17+00%3A00%27&STOP_TIME=%272026-11-18+00%3A00%27&STEP_SIZE=%276+h%27&QUANTITIES=%274%2C10%27&APPARENT=%27AIRLESS%27&TIME_TYPE=%27UT%27&CSV_FORMAT=%27YES%27&EXTRA_PREC=%27YES%27&ANG_FORMAT=%27DEG%27"
+    }
+  ]
+}

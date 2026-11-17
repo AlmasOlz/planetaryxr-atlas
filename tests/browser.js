@@ -58,6 +58,28 @@ button.addEventListener('click',async()=>{
     media.getUserMedia=()=>Promise.reject(new w.DOMException('Simulated by browser QA',name));click(d,'#start-camera');await until(()=>d.querySelector('#ar-status').textContent.includes(message));assert(!w.planetaryXR.snapshot().active&&!w.planetaryXR.snapshot().streamTracks,name+': қазақша қате, ағын жоқ');assert(!d.querySelector('#start-camera').disabled,name+': қайта қосуға болады');
    }assert(!Object.values(state().tasks||{}).some(x=>x.mode==='ar'),'Жасанды қате AR тапсырмасын орындамады');assert(!!d.querySelector('a[href="explore.html"]'),'AR балама 3D сілтемесі');}finally{media.getUserMedia=original;}
   });
+  await check('AR камерасының өлшемі (жасанды бейне, нақты AR.js)',async()=>{
+   const d=await load('ar.html');await until(()=>frame.contentWindow.planetaryXR);const w=frame.contentWindow,media=w.navigator.mediaDevices,original=media.getUserMedia,enumerate=media.enumerateDevices;
+   const source=d.createElement('canvas');source.width=640;source.height=480;const context=source.getContext('2d'),streams=[],paint=w.setInterval(()=>context.fillRect(0,0,640,480),100);
+   media.enumerateDevices=async()=>[{kind:'videoinput',deviceId:'layout-test',label:'Layout test camera'}];
+   media.getUserMedia=async()=>{const stream=source.captureStream(5);streams.push(stream);return stream;};
+   try{
+    click(d,'#start-camera');await until(()=>d.querySelector('#arjs-video')?.videoWidth>0&&w.planetaryXR.snapshot().streamTracks===1,30000);
+    for(const [width,height] of [[1280,850],[375,812],[812,375]]){
+     frame.style.width=width+'px';frame.style.height=height+'px';await delay(1200);
+     const body=d.body.getBoundingClientRect(),host=d.querySelector('#ar-host').getBoundingClientRect(),video=d.querySelector('#arjs-video').getBoundingClientRect(),canvas=d.querySelector('#ar-host canvas').getBoundingClientRect();
+     assert(Math.abs(body.width-d.documentElement.clientWidth)<1&&Math.abs(body.left)<1,`${width}: камера бүкіл бетті тарылтпайды және жылжытпайды`);
+     assert(d.documentElement.scrollWidth<=d.documentElement.clientWidth+1,`${width}: камера көлденең айналдыру қоспайды`);
+     assert(['left','top','width','height'].every(key=>Math.abs(video[key]-canvas[key])<1),`${width}: бейне мен 3D қабаты сәйкес`);
+     assert(video.left<=host.left+1&&video.right>=host.right-1&&video.top<=host.top+1&&video.bottom>=host.bottom-1,`${width}: камера аймағы толығымен жабылған`);
+    }
+    click(d,'#stop-camera');assert(streams.every(stream=>stream.getTracks().every(track=>track.readyState==='ended')),'Камера өшкенде жасанды бейненің барлық ағыны тоқтайды');
+    const start=d.querySelector('#start-camera'),rect=start.getBoundingClientRect();frame.contentWindow.scrollTo(0,0);start.scrollIntoView({block:'center'});const visible=start.getBoundingClientRect();
+    assert(rect.width>0&&start.contains(d.elementFromPoint(visible.left+visible.width/2,visible.top+visible.height/2)),'Қайта қосу батырмасын 3D қабаты жаппайды');
+    click(d,'#start-camera');await until(()=>!w.planetaryXR.snapshot().starting&&w.planetaryXR.snapshot().streamTracks===1);click(d,'#stop-camera');
+    assert(!Object.values(state().tasks||{}).some(task=>task.mode==='ar'),'Жасанды бейне AR тапсырмасын орындамайды');
+   }finally{w.clearInterval(paint);media.getUserMedia=original;media.enumerateDevices=enumerate;streams.forEach(stream=>stream.getTracks().forEach(track=>track.stop()));frame.style.width='1200px';frame.style.height='850px';}
+  });
   await check('VR қолдауы жоқ жағдай (жасанды API)',async()=>{
    const d=await load('vr.html');await until(()=>frame.contentWindow.planetaryXR?.snapshot().ready===9);const w=frame.contentWindow;
    const result=await vrCapability({secure:true,xr:{isSessionSupported:async()=>false}});assert(!result.supported&&result.message.includes('қолжетімсіз'),'immersive-vr жоқ деген түсінікті жауап');assert(w.planetaryXR.snapshot().mode==='3d','Шлемсіз қарау VR деп белгіленбейді');
@@ -66,12 +88,12 @@ button.addEventListener('click',async()=>{
   await check('Компьютер, телефон және көлденең экран орналасуы',async()=>{
    for(const [width,height] of [[1280,850],[768,1024],[375,812],[320,740],[812,375]]){
     frame.style.width=width+'px';frame.style.height=height+'px';
-    for(const route of ['index.html','explore.html','ar.html','vr.html','compare.html','learn.html','markers.html','guide.html']){
+    for(const route of ['index.html','moon.html','explore.html','ar.html','vr.html','compare.html','learn.html','markers.html','guide.html']){
      const d=await load(route);await until(()=>d.querySelector('nav a'));if(route==='explore.html'){
       await until(()=>PLANETS.some(p=>d.body.dataset.ready===p.id));click(d,'[data-body="saturn"]');await until(()=>d.body.dataset.ready==='saturn');const snap=()=>frame.contentWindow.planetaryXR.snapshot();
       assert(snap().ringBounds.length===64&&snap().ringBounds.every(([x,y])=>Math.abs(x)<1&&Math.abs(y)<1),`${width}: бастапқы Сатурн сақинасы түгел көрінеді`);
       click(d,'#inspect-ring');assert(snap().ringBounds.every(([x,y])=>Math.abs(x)<1&&Math.abs(y)<1),`${width}: сақинаны зерттеу бұрышы экранға сыяды`);
-     }if(route==='vr.html')await until(()=>d.body.dataset.ready==='vr');if(route==='markers.html')await until(()=>d.querySelectorAll('.marker-card img').length===9);await delay(100);
+     }if(route==='moon.html')await until(()=>d.body.dataset.ready==='moon');if(route==='vr.html')await until(()=>d.body.dataset.ready==='vr');if(route==='markers.html')await until(()=>d.querySelectorAll('.marker-card img').length===9);await delay(100);
      const viewport=d.documentElement.clientWidth;assert(d.documentElement.scrollWidth<=viewport+1,`${width}×${height} ${route}: бет ені аспайды`);
      if(width<=960){const toggle=d.querySelector('#menu-toggle'),nav=d.querySelector('#site-nav');assert(nav.getClientRects().length===0,`${width} ${route}: мәзір бастапқыда жабық`);click(d,'#menu-toggle');assert(toggle.getAttribute('aria-expanded')==='true'&&nav.getBoundingClientRect().height>0,`${width} ${route}: мәзір ашылды`);toggle.dispatchEvent(new frame.contentWindow.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));assert(toggle.getAttribute('aria-expanded')==='false'&&nav.getClientRects().length===0&&d.activeElement===toggle,`${width} ${route}: Escape мәзірді жапты және фокусты қайтарды`);}
      const clipped=[...d.querySelectorAll('h1,h2,h3,p,button,.button,dd,dt')].filter(el=>el.getClientRects().length&&!el.closest('nav,.body-picker,.table-scroll')).filter(el=>el.scrollWidth>el.clientWidth+2);

@@ -1,0 +1,152 @@
+import {$,status} from './common.js';
+import {validateObserver,moonDetails,moonPath,riseSet,wrap360,angleDelta} from './moon-astronomy.js';
+import {deviceZone,zonedParts,parseZoned,dayInterval,formatTime,createTimeline} from './moon-time.js';
+import {manualFrame,rotateHeading,frameHeading,calibrationOffset,effectiveFov,projectMoon,pathSegments} from './moon-projection.js';
+import {createDevices} from './moon-devices.js';
+
+const timeline=createTimeline(),localZone=deviceZone(),canvas=$('#sky-map'),video=$('#moon-video'),viewport=$('#sky-viewport'),context=canvas.getContext('2d'),abort=new AbortController();
+const listen=(target,event,fn)=>target.addEventListener(event,fn,{signal:abort.signal});
+const fmt=value=>new Intl.NumberFormat('kk-KZ',{maximumFractionDigits:1}).format(value);
+const setText=(selector,text)=>{const el=$(selector);if(el.textContent!==text)el.textContent=text;};
+let observer=validateObserver(0,0),source='Үлгі координаттары · өз орныңды енгіз',view='map',heading=0,pitch=0,fov=65,rawFrame=null,sensorAbsolute=false,calibrated=false,offset=0,details=null,path=[],events=null,cacheKey='',first=null,alive=true,locationGeneration=0,timeDraft=false;
+const devices=createDevices({video,onChange:(message,error)=>{status($('#device-status'),message,error);syncDeviceButtons();if(!devices.state.listening){rawFrame=null;calibrated=false;}renderOverlay();},onOrientation:reading=>{
+ rawFrame=reading.frame;sensorAbsolute=reading.absolute;
+ $('#sensor-mode').textContent=calibrated?'Датчик · қолмен шынайы азимутқа тураланған, жуық':sensorAbsolute?'Абсолют датчик · солтүстік тірегі құрылғыға тәуелді, жуық':'Салыстырмалы датчик · шынайы азимутпен туралау қажет; әзірге қолмен';
+ renderOverlay();
+}});
+function syncDeviceButtons(){
+ $('#enable-camera').disabled=devices.state.pending||devices.state.camera;
+ $('#enable-orientation').disabled=devices.state.listening||devices.state.orientationPending;
+}
+function frame(){return rawFrame&&(sensorAbsolute||calibrated)?rotateHeading(rawFrame,calibrated?offset:0):manualFrame(heading,pitch);}
+function renderOverlay(){
+ if(!details)return;
+ const marker=$('#moon-marker'),arrow=$('#moon-arrow');marker.hidden=true;arrow.hidden=true;
+ if(view==='map'){
+  video.hidden=true;
+  setText('#moon-guidance',details.aboveHorizon?'Ай көкжиектен жоғары · картадағы орны есептелген.':'Ай көкжиектен төмен');
+  return;
+ }
+ video.hidden=!devices.state.camera;
+ setText('#simulation-label',devices.state.camera?'Уақытты зерттеу · тірі бейне — қазіргі сәттікі':'Уақытты зерттеу · камера өшірулі');
+ $('#camera-reticle').hidden=!devices.state.camera;
+ $('#viewport-label').textContent=devices.state.camera?'Тікелей камера · жуық бағыттау':'Камера өшірулі · қолмен бағыттау алдын ала көрінісі';
+ const rect=viewport.getBoundingClientRect(),projection=projectMoon(details,frame(),effectiveFov(fov,rect.width,rect.height,video.videoWidth||rect.width,video.videoHeight||rect.height));
+ setText('#moon-guidance',projection.message);
+ if(projection.kind==='inside'||projection.kind==='edge'){
+  const el=projection.kind==='inside'?marker:arrow;el.hidden=false;el.style.left=`${50+projection.x*50}%`;el.style.top=`${50+projection.y*50}%`;
+  el.style.transform=`translate(-50%,-50%)${projection.kind==='edge'?` rotate(${projection.angle}deg)`:''}`;
+ }
+}
+function drawMap(){
+ if(view!=='map'||!details||!context)return;
+ const rect=viewport.getBoundingClientRect(),w=rect.width,h=rect.height,dpr=Math.min(devicePixelRatio||1,2);
+ if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}
+ context.setTransform(dpr,0,0,dpr,0,0);context.fillStyle='#080B10';context.fillRect(0,0,w,h);
+ const horizon=h*2/3;context.fillStyle='#1B1D1C';context.fillRect(0,horizon,w,h-horizon);
+ context.strokeStyle='#343A43';context.lineWidth=1;context.font='12px "Segoe UI", Arial';context.textAlign='left';
+ for(const alt of [-30,0,30,60]){const y=(90-alt)/135*h;context.beginPath();context.moveTo(0,y);context.lineTo(w,y);context.stroke();context.fillStyle=alt===0?'#F3F1EA':'#ABB3BE';context.fillText(`${alt}°${alt===0?' · көкжиек':''}`,8,y-6);}
+ context.textAlign='center';
+ const directions=w<420?[[0,'Солт.'],[90,'Шығ.'],[180,'Оңт.'],[270,'Бат.']]:[[0,'Солтүстік'],[90,'Шығыс'],[180,'Оңтүстік'],[270,'Батыс']],margin=w<420?24:38;
+ for(const [az,label]of directions){const x=w*(.5+angleDelta(az,heading)/360);context.strokeStyle='#343A43';context.beginPath();context.moveTo(x,55);context.lineTo(x,h);context.stroke();const tx=Math.max(margin,Math.min(w-margin,x));context.fillStyle='#F3F1EA';context.fillText(label,tx,h-16);}
+ if($('#show-path').checked){
+  for(const [a,b]of pathSegments(path,heading,w,h)){context.strokeStyle=a.above&&b.above?'#DE9C70':'#727A84';context.setLineDash(a.above&&b.above?[]:[4,4]);context.beginPath();context.moveTo(a.x,a.y);context.lineTo(b.x,b.y);context.stroke();}
+  context.setLineDash([]);
+  for(let i=0;i<path.length;i+=12){const p=path[i],x=w*(.5+angleDelta(p.azimuth,heading)/360),y=h*(90-p.altitude)/135;if(y>55&&y<h-44&&x>25&&x<w-25){context.fillStyle='#ABB3BE';context.font='10px "Segoe UI", Arial';context.fillText(formatTime(p.timestamp,timeline.state.zone,false),x,y-8);}}
+ }
+ const x=w*(.5+angleDelta(details.azimuth,heading)/360),actualY=h*(90-details.altitude)/135,y=Math.max(65,Math.min(h-48,actualY));
+ context.fillStyle=details.aboveHorizon?'#F3F1EA':'#ABB3BE';context.beginPath();context.arc(x,y,10,0,2*Math.PI);context.fill();context.strokeStyle='#DE9C70';context.beginPath();context.arc(x,y,16,0,2*Math.PI);context.stroke();context.font='13px "Segoe UI", Arial';context.fillText(actualY>h-48?'Ай ↓':'Ай',Math.max(25,Math.min(w-25,x)),y-24);
+ canvas.setAttribute('aria-label',`Ай: азимут ${fmt(details.azimuth)}°, биіктік ${fmt(details.altitude)}°. ${details.aboveHorizon?'Көкжиектен жоғары':'Ай көкжиектен төмен'}. Траектория: ${path.length} уақыт нүктесі.`);
+}
+function render(){
+ const s=timeline.state,p=zonedParts(s.timestamp,s.zone),day=dayInterval(p.date,s.zone),key=[observer.latitude,observer.longitude,observer.elevation,day.start,day.end].join(':');
+ details=moonDetails(s.timestamp,observer);
+ if(cacheKey!==key){cacheKey=key;events=riseSet(observer,day.start,day.end);}
+ const pathKey=[observer.latitude,observer.longitude,observer.elevation,s.interval.start,s.interval.end].join(':');
+ if(canvas.dataset.pathKey!==pathKey){path=moonPath(observer,s.interval.start,s.interval.end);canvas.dataset.pathKey=pathKey;}
+ $('#selected-time').textContent=`${formatTime(s.timestamp,s.zone)} · ${s.zone}`;
+ $('#moon-azimuth').textContent=`${fmt(details.azimuth)}°`;
+ $('#moon-altitude').textContent=`${fmt(details.altitude)}°`;
+ $('#moon-phase').textContent=details.phaseName;$('#moon-illumination').textContent=`${fmt(details.illuminated*100)}%`;
+ $('#moon-rise').textContent=events.rise===null?'Бұл тәулікте тумайды':formatTime(events.rise,s.zone,false);
+ $('#moon-set').textContent=events.set===null?'Бұл тәулікте батпайды':formatTime(events.set,s.zone,false);
+ $('#horizon-status').textContent=details.aboveHorizon?'Ай орталығы көкжиектен жоғары.':'Ай көкжиектен төмен';
+ if(!timeDraft){$('#moon-date').value=p.date;$('#moon-time').value=p.time;}
+ $('#time-mode').textContent=s.mode==='now'?'Қазіргі уақыт':'Уақытты зерттеу';
+ $('#simulation-label').hidden=view!=='camera'||s.mode==='now';
+ $('#timezone-label').textContent=`Көрсету белдеуі: ${s.zone} · есептеу: UTC`;
+ $('#interval-label').textContent=`${formatTime(s.interval.start,s.zone)} — ${formatTime(s.interval.end,s.zone)}`;
+ const slider=$('#moon-slider');slider.max=String((s.interval.end-s.interval.start)/60000);slider.value=String((s.timestamp-s.interval.start)/60000);
+ slider.setAttribute('aria-valuetext',`${formatTime(s.timestamp,s.zone)} · ${s.zone}`);
+ $('#moon-play').textContent=s.playing?'Кідірту':'Ойнату';$('#moon-play').setAttribute('aria-pressed',String(s.playing));
+ $('#active-observer').textContent=`${source} · ендік ${observer.latitude.toFixed(5)}°, бойлық ${observer.longitude.toFixed(5)}°, биіктік ${fmt(observer.elevation)} м`;
+ $('#heading-value').textContent=`${fmt(view==='camera'&&rawFrame&&(sensorAbsolute||calibrated)?frameHeading(frame()):heading)}°`;
+ $('#pitch-value').textContent=`${fmt(pitch)}°`;$('#fov-value').textContent=`${fov}°`;
+ renderOverlay();drawMap();
+}
+function changeView(next){
+ view=next;const camera=next==='camera';
+ if(!camera){devices.stop();rawFrame=null;calibrated=false;syncDeviceButtons();$('#sensor-mode').textContent='Қолмен туралау · жуық бағыт';}
+ for(const id of ['camera-controls','pitch-control','alignment-controls'])$('#'+id).hidden=!camera;
+ canvas.hidden=camera;video.hidden=true;$('#map-controls').hidden=camera;$('#camera-reticle').hidden=true;
+ $('#view-map').setAttribute('aria-pressed',String(!camera));$('#view-camera').setAttribute('aria-pressed',String(camera));
+ $('#viewport-label').textContent='Аспан картасы · есептелген орын';render();
+}
+listen($('#view-map'),'click',()=>changeView('map'));listen($('#view-camera'),'click',()=>changeView('camera'));
+listen($('#enable-camera'),'click',()=>{devices.startCamera();syncDeviceButtons();});
+listen($('#enable-orientation'),'click',()=>{devices.startOrientation();syncDeviceButtons();});
+listen($('#disable-devices'),'click',()=>{devices.stop();rawFrame=null;calibrated=false;syncDeviceButtons();$('#sensor-mode').textContent='Қолмен туралау · жуық бағыт';status($('#device-status'),'Камера мен датчиктер өшірілді.');renderOverlay();});
+listen(video,'loadedmetadata',renderOverlay);
+listen($('#calibrate-heading'),'click',()=>{
+ const value=$('#calibration-heading').value,n=Number(value);
+ if(value===''||!Number.isFinite(n)||n<0||n>360){status($('#device-status'),'Шынайы азимутты 0°–360° аралығында енгіз.',true);return;}
+ if(rawFrame){offset=calibrationOffset(rawFrame,n);calibrated=true;$('#sensor-mode').textContent='Датчик · қолмен шынайы азимутқа тураланған, жуық';}
+ else{heading=wrap360(n);$('#view-heading').value=String(heading);$('#sensor-mode').textContent='Қолмен тураланған · азимут пен еңкеюді өзің өзгерт';}
+ status($('#device-status'),'Белгілі шынайы азимутпен тураланды. Көрініс әлі де жуық.');render();
+});
+for(const [id,set]of [['view-heading',v=>heading=v],['view-pitch',v=>pitch=v]])listen($('#'+id),'input',event=>{
+ set(Number(event.target.value));if(view==='camera'){devices.stopOrientation();rawFrame=null;calibrated=false;syncDeviceButtons();$('#sensor-mode').textContent='Қолмен туралау · жуық бағыт';}render();
+});
+listen($('#camera-fov'),'input',event=>{fov=Number(event.target.value);$('#fov-value').textContent=`${fov}°`;renderOverlay();});
+listen($('#show-path'),'change',drawMap);listen($('#center-moon'),'click',()=>{heading=details.azimuth;$('#view-heading').value=String(Math.round(heading)%360);render();});
+let pointer=null;
+listen(canvas,'pointerdown',event=>{if(event.button!==0)return;pointer={id:event.pointerId,x:event.clientX,heading};canvas.setPointerCapture(event.pointerId);});
+listen(canvas,'pointermove',event=>{if(pointer&&pointer.id===event.pointerId){heading=wrap360(pointer.heading-(event.clientX-pointer.x)/canvas.clientWidth*360);$('#view-heading').value=String(Math.round(heading)%360);$('#heading-value').textContent=`${fmt(heading)}°`;drawMap();}});
+const release=()=>pointer=null;listen(canvas,'pointerup',release);listen(canvas,'pointercancel',release);listen(canvas,'lostpointercapture',release);
+listen($('#observer-form'),'submit',event=>{
+ event.preventDefault();try{observer=validateObserver($('#observer-lat').value,$('#observer-lon').value,$('#observer-height').value);locationGeneration++;source='Қолмен енгізілді';first=null;$('#compare-second').disabled=true;$('#activity-result').textContent='Бақылаушы өзгерді. Бірінші уақытты қайта белгіле.';status($('#location-status'),'Бақылаушы орны қолданылды.');render();}catch(error){status($('#location-status'),error.message,true);}
+});
+listen($('#locate-observer'),'click',()=>{
+ if(!window.isSecureContext){status($('#location-status'),'Геолокация үшін HTTPS керек. Орныңды қолмен енгіз.',true);return;}
+ if(!navigator.geolocation){status($('#location-status'),'Геолокация қолжетімсіз. Орныңды қолмен енгіз.',true);return;}
+ const token=++locationGeneration;status($('#location-status'),'Орныңды анықтауға рұқсат күтілуде…');
+ navigator.geolocation.getCurrentPosition(position=>{
+  if(!alive||token!==locationGeneration)return;
+  try{const c=position.coords;observer=validateObserver(c.latitude,c.longitude,Number.isFinite(c.altitude)?Math.max(-500,Math.min(10000,c.altitude)):0);source=`Геолокация · дәлдік шамамен ${Math.round(c.accuracy)} м${Number.isFinite(c.altitude)?'':' · биіктік белгісіз'}`;$('#observer-lat').value=String(observer.latitude);$('#observer-lon').value=String(observer.longitude);$('#observer-height').value=String(observer.elevation);first=null;$('#compare-second').disabled=true;status($('#location-status'),'Координаттар қолданылды; қала атауы болжанбайды.');render();}catch(error){status($('#location-status'),error.message,true);}
+ },error=>{if(alive&&token===locationGeneration)status($('#location-status'),({1:'Геолокацияға рұқсат берілмеді.',2:'Орныңды анықтау мүмкін болмады.',3:'Орынды анықтау уақыты аяқталды.'}[error.code]||'Геолокация қатесі.')+' Координаттарды қолмен енгіз.',true);},{enableHighAccuracy:true,timeout:10000,maximumAge:60000});
+});
+for(const id of ['moon-date','moon-time'])listen($('#'+id),'input',()=>{timeDraft=true;status($('#time-status'),'Жаңа уақыт енгізілді. Оны қолдану үшін «Уақытты көрсету» батырмасын бас.');});
+listen($('#moon-time-form'),'submit',event=>{
+ event.preventDefault();try{const result=parseZoned($('#moon-date').value,$('#moon-time').value,timeline.state.zone);timeline.select(result.timestamp);timeDraft=false;status($('#time-status'),result.ambiguous?'Сағат кері ауысатын екі мәнді уақыт: бірінші қайталануы таңдалды.':'Таңдалған уақыт көрсетілді. Камера суреті әрқашан қазіргі сәттікі.');render();}catch(error){status($('#time-status'),error.message,true);}
+});
+listen($('#moon-zone'),'change',event=>{timeDraft=false;timeline.setZone(event.target.value==='device'?localZone:'UTC');status($('#time-status'),'Белдеу өзгерді; UTC сәті сол күйінде сақталды.');render();});
+listen($('#moon-slider'),'input',event=>{timeDraft=false;timeline.slide(Number(event.target.value)/Number(event.target.max));status($('#time-status'),'Уақытты зерттеу · аралық тұрақты, түн ортасында күн ауысады.');render();});
+listen($('#moon-now'),'click',()=>{timeDraft=false;timeline.now();status($('#time-status'),'Қазіргі уақыт үздіксіз жаңарады.');render();});
+listen($('#moon-play'),'click',()=>{timeDraft=false;timeline.play();status($('#time-status'),'Уақытты зерттеу · таңдалған аралықтың соңында ойнату тоқтайды.');render();});
+listen($('#moon-speed'),'change',event=>timeline.setSpeed(Number(event.target.value)));
+listen($('#remember-first'),'click',()=>{first={...details};$('#compare-second').disabled=false;$('#activity-result').textContent=`Бірінші өлшем: ${formatTime(first.timestamp,timeline.state.zone)}, азимут ${fmt(first.azimuth)}°, биіктік ${fmt(first.altitude)}°. Екінші уақытты таңда.`;});
+listen($('#compare-second'),'click',()=>{if(first)$('#activity-result').textContent=`${formatTime(first.timestamp,timeline.state.zone)} → ${formatTime(details.timestamp,timeline.state.zone)}: азимут өзгерісі ${fmt(angleDelta(details.azimuth,first.azimuth))}°, биіктік өзгерісі ${fmt(details.altitude-first.altitude)}°. Оқу барысы өзгерген жоқ.`;});
+const resize=new ResizeObserver(()=>{drawMap();renderOverlay();});resize.observe(viewport);
+let lastTick=performance.now(),lastRender=0;
+const timer=setInterval(()=>{
+ if(!alive||document.hidden){lastTick=performance.now();return;}
+ const now=performance.now(),elapsed=now-lastTick;lastTick=now;const before=timeline.state;
+ timeline.tick(elapsed);
+ if(devices.state.listening&&devices.state.lastReading&&Date.now()-devices.state.lastReading>5000){devices.stopOrientation();rawFrame=null;calibrated=false;syncDeviceButtons();$('#sensor-mode').textContent='Датчик дерегі ескірді · қолмен туралау';status($('#device-status'),'Датчик дерегі ескірді. Қайта қос немесе қолмен турала.',true);}
+ if(before.playing||timeline.state.mode==='now'&&now-lastRender>=1000){lastRender=now;render();}
+},250);
+listen(document,'visibilitychange',()=>{if(document.hidden){devices.stop();rawFrame=null;calibrated=false;syncDeviceButtons();if(timeline.state.playing)timeline.play();status($('#device-status'),'Бет жасырылғанда камера мен датчиктер өшірілді.');renderOverlay();}});
+listen(window,'pagehide',()=>{alive=false;locationGeneration++;clearInterval(timer);resize.disconnect();devices.dispose();abort.abort();});
+// Read-only diagnostics support reproducible browser checks; no permissions or learning events.
+window.planetaryMoon={snapshot:()=>({observer:{...observer},...timeline.state,details:{...details},events:{...events},path:path.map(p=>({...p})),view,heading,pitch,fov,devices:devices.state,projection:details?projectMoon(details,frame(),effectiveFov(fov,viewport.clientWidth,viewport.clientHeight,video.videoWidth||viewport.clientWidth,video.videoHeight||viewport.clientHeight)):null})};
+render();document.body.dataset.ready='moon';
