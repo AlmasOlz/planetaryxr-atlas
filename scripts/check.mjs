@@ -25,9 +25,7 @@ const testVendor=JSON.parse(await readFile('tests/vendor/versions.json','utf8'))
 for(const file of testVendor.files){const bytes=await readFile('tests/vendor/'+file.file);check(createHash('sha256').update(bytes).digest('hex')===file.sha256,'Test-only vendor integrity '+file.file);}
 const license=await readFile('LICENSE.md');check(createHash('sha256').update(license).digest('hex')===vendor.originalLicenseSha256,'Original license preserved');
 for(const name of ['aframe-1.6.0.min.js','ar-3.4.7.js'])try{new Script(await readFile('vendor/'+name,'utf8'));check(true,'Classic browser script syntax '+name);}catch{check(false,'Classic browser script syntax '+name);}
-const baseline=(await readdir('backups')).find(n=>n.startsWith('hashes-')&&n.endsWith('.json'));
-if(baseline)for(const item of JSON.parse(await readFile('backups/'+baseline,'utf8'))){
- const at=item.Path.toLowerCase().indexOf('\\assets\\');if(at<0)continue;
- const relative=item.Path.slice(at+1).replaceAll('\\','/');const bytes=await readFile(relative);check(createHash('sha256').update(bytes).digest('hex').toUpperCase()===item.Hash,'Original asset preserved '+relative);
+for(const item of JSON.parse(await readFile('assets/original-checksums.json','utf8'))){
+ const bytes=await readFile(item.path);check(createHash('sha256').update(bytes).digest('hex')===item.sha256,'Original asset preserved '+item.path);
 }
 console.log(`${checks-failures}/${checks} checks passed`);process.exitCode=failures?1:0;

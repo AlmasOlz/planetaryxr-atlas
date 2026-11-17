@@ -1,0 +1,82 @@
+[
+  {
+    "path": "assets/markers/earth.pat",
+    "sha256": "6a7a53b0cec24e270d8f137ed2f5733693a42f9adeebdf18ef2103f67f11e071"
+  },
+  {
+    "path": "assets/markers/jupiter.pat",
+    "sha256": "e9b6c1042ba85546200f403a4c49ed072564b3e49bc6e931cceb6347009f06bc"
+  },
+  {
+    "path": "assets/markers/mars.pat",
+    "sha256": "369a33d757165130af9e54de5354c33f95faa1c562b62187f81a81c3014c321b"
+  },
+  {
+    "path": "assets/markers/mercury.pat",
+    "sha256": "edea370fa15b9ec3d1c8b7085b0d37b5d9764daa45a112b3daffc76d87b8a871"
+  },
+  {
+    "path": "assets/markers/neptune.pat",
+    "sha256": "817e6c2e3d7675d4caf2362231a1d548c4629fd6d63dbce6ecde7c59eb7259fd"
+  },
+  {
+    "path": "assets/markers/pluto.pat",
+    "sha256": "fb9230cc17cf9fb324fb8e284fb14ace1251f0004dbc6b2ce75a055b59ffc786"
+  },
+  {
+    "path": "assets/markers/saturn.pat",
+    "sha256": "cff7ce8389191e2cfe33a93da921762a2321f05c48267e7bed78b0170ef4540b"
+  },
+  {
+    "path": "assets/markers/uranus.pat",
+    "sha256": "4d958e01d3ebd1e64dda736679edbd3aa7715baacc61784c4bcb55143e58d3e3"
+  },
+  {
+    "path": "assets/markers/venus.pat",
+    "sha256": "c56f839c8ce78e7447d2fb6e04b3b38be8c585fa3e9a09b6118e4eeccbfd1129"
+  },
+  {
+    "path": "assets/textures/earth.jpg",
+    "sha256": "83dc693ab80ea37008795ad9411e92bb315998a91d99f78146e8ef6096786934"
+  },
+  {
+    "path": "assets/textures/jupiter.jpg",
+    "sha256": "a768b54cf6ea958c0afc20ceddef98edc86764cda3ff39bb3dcb825552041eea"
+  },
+  {
+    "path": "assets/textures/mars.jpg",
+    "sha256": "60fd50cc4c4a8fb4fd0c0460ecf5add8397ccf2823bafc64db85a8813a7998aa"
+  },
+  {
+    "path": "assets/textures/mercury.jpg",
+    "sha256": "b3dd2b34899b33e6597feb2f0eea603296f34f7bcdae0dc9c1099473aa0e28f6"
+  },
+  {
+    "path": "assets/textures/neptune.jpg",
+    "sha256": "c51ccaa7a4c84fb9f99b92cb12d4961336365ddc5ee0d426dab2f939d6c98f58"
+  },
+  {
+    "path": "assets/textures/pluto.jpg",
+    "sha256": "579d23640ff97856e0415791d889e33cd3914a4f9f32c8c7e7b171cd7972d639"
+  },
+  {
+    "path": "assets/textures/saturn-ring.png",
+    "sha256": "8acf84d49290a5147893987868a4534d600869754729e7618e66312fff543b4d"
+  },
+  {
+    "path": "assets/textures/saturn.jpg",
+    "sha256": "d428dab57be3bf5e130add7a352a0531a64514d49e2fcd1b0893706a09a8ae79"
+  },
+  {
+    "path": "assets/textures/star-map.jpg",
+    "sha256": "8aa86bed4dba21956fa4ac596e0a65661a6c573f5adaf89d7db25a17cad666c2"
+  },
+  {
+    "path": "assets/textures/uranus.jpg",
+    "sha256": "a61f5ca881368e47071f147790af5328c90f9b6dc25ddd1dfadf31a70bcef302"
+  },
+  {
+    "path": "assets/textures/venus.jpg",
+    "sha256": "ab2e7e1b179a1065558cf42dbce52da0c86ff9987d2379b456da3b5bc7ecea82"
+  }
+]
