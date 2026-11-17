@@ -1,0 +1,8 @@
+* text=auto eol=lf
+
+# Preserve checksummed third-party files and original project materials byte for byte.
+vendor/** -text
+tests/vendor/** -text
+assets/markers/* -text linguist-vendored
+LICENSE.md -text
+docs/ORIGINAL-README.md -text

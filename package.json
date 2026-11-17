@@ -1,0 +1,20 @@
+{
+  "name": "planetaryxr-learning",
+  "description": "AR / VR 3D maps and models of planetary bodies",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "start:https": "node scripts/serve.mjs --https",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "author": "CodeMacabre",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "bugs": {
+    "url": "https://github.com/CodeMacabre/planetaryar/issues"
+  },
+  "homepage": "http://codemacabre.com/prj/planetaryar/",
+  "engines": { "node": ">=22" }
+}

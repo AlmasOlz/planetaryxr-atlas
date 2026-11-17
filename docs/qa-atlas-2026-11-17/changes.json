@@ -1,0 +1,35 @@
+{
+  "backup": "backups/pre-atlas-20261117-124205.zip",
+  "modified": [
+    "css/learning.css",
+    "js/ar-app.js",
+    "js/boot.js",
+    "js/common.js",
+    "js/compare.js",
+    "js/explore.js",
+    "js/learn.js",
+    "js/space.js",
+    "js/vr-app.js",
+    "tests/browser.js",
+    "tests/ui.test.mjs",
+    "scripts/create-pages.mjs",
+    "docs/VERIFICATION.md",
+    "ar.html",
+    "compare.html",
+    "explore.html",
+    "guide.html",
+    "index.html",
+    "learn.html",
+    "markers.html",
+    "vr.html",
+    "README.md"
+  ],
+  "faviconBackup": "backups/pre-atlas-favicon.svg",
+  "unchangedModules": [
+    "js/data.js",
+    "js/learning.js",
+    "js/store.js",
+    "js/model.js"
+  ],
+  "dependenciesAdded": 0
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "label": "Негізгі мәтін",
+    "foreground": "#202020",
+    "background": "#F3F1EA",
+    "ratio": 14.42
+  },
+  {
+    "label": "Қосымша мәтін",
+    "foreground": "#66645F",
+    "background": "#F3F1EA",
+    "ratio": 5.23
+  },
+  {
+    "label": "Ұсақ акцент мәтіні",
+    "foreground": "#A94313",
+    "background": "#F3F1EA",
+    "ratio": 5.31
+  },
+  {
+    "label": "Негізгі батырма",
+    "foreground": "#FFFFFF",
+    "background": "#B94D16",
+    "ratio": 5.08
+  },
+  {
+    "label": "3D қосымша мәтін",
+    "foreground": "#ABB3BE",
+    "background": "#080B10",
+    "ratio": 9.31
+  }
+]

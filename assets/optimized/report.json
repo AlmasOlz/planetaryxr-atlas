@@ -1,0 +1,145 @@
+[
+  {
+    "file": "earth.jpg",
+    "sourceBytes": 7495782,
+    "optimizedBytes": 565866,
+    "sourceSize": [
+      4096,
+      2048
+    ],
+    "size": [
+      2048,
+      1024
+    ]
+  },
+  {
+    "file": "jupiter.jpg",
+    "sourceBytes": 5515683,
+    "optimizedBytes": 130424,
+    "sourceSize": [
+      4096,
+      2048
+    ],
+    "size": [
+      2048,
+      1024
+    ]
+  },
+  {
+    "file": "mars.jpg",
+    "sourceBytes": 7349412,
+    "optimizedBytes": 420552,
+    "sourceSize": [
+      4096,
+      2048
+    ],
+    "size": [
+      2048,
+      1024
+    ]
+  },
+  {
+    "file": "mercury.jpg",
+    "sourceBytes": 5429026,
+    "optimizedBytes": 446254,
+    "sourceSize": [
+      4096,
+      2048
+    ],
+    "size": [
+      2048,
+      1024
+    ]
+  },
+  {
+    "file": "neptune.jpg",
+    "sourceBytes": 2023660,
+    "optimizedBytes": 25852,
+    "sourceSize": [
+      4096,
+      2048
+    ],
+    "size": [
+      2048,
+      1024
+    ]
+  },
+  {
+    "file": "pluto.jpg",
+    "sourceBytes": 4080755,
+    "optimizedBytes": 177296,
+    "sourceSize": [
+      4096,
+      2048
+    ],
+    "size": [
+      2048,
+      1024
+    ]
+  },
+  {
+    "file": "saturn-ring.png",
+    "sourceBytes": 2346135,
+    "optimizedBytes": 184016,
+    "sourceSize": [
+      2048,
+      2048
+    ],
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  {
+    "file": "saturn.jpg",
+    "sourceBytes": 4337013,
+    "optimizedBytes": 40060,
+    "sourceSize": [
+      4096,
+      2048
+    ],
+    "size": [
+      2048,
+      1024
+    ]
+  },
+  {
+    "file": "star-map.jpg",
+    "sourceBytes": 1476408,
+    "optimizedBytes": 55002,
+    "sourceSize": [
+      4096,
+      2048
+    ],
+    "size": [
+      2048,
+      1024
+    ]
+  },
+  {
+    "file": "uranus.jpg",
+    "sourceBytes": 437134,
+    "optimizedBytes": 10078,
+    "sourceSize": [
+      4096,
+      2048
+    ],
+    "size": [
+      2048,
+      1024
+    ]
+  },
+  {
+    "file": "venus.jpg",
+    "sourceBytes": 5681952,
+    "optimizedBytes": 703084,
+    "sourceSize": [
+      4096,
+      2048
+    ],
+    "size": [
+      2048,
+      1024
+    ]
+  }
+]

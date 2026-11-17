@@ -1,0 +1,54 @@
+{
+  "compatibility": "AR.js official docs pair A-Frame 1.6.0 with AR.js 3.4.7. AR page uses AFRAME.THREE exclusively; 3D/VR pages share Three.js 0.180.0.",
+  "originalLicenseSha256": "e0882ee48f60b854e3dfcc6935a134f634530eaa855dfd6461e904090fddbc70",
+  "files": [
+    {
+      "file": "three.module.js",
+      "library": "Three.js",
+      "version": "0.180.0",
+      "url": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+      "bytes": 603113,
+      "sha256": "c8211c69345d2e9949dc7a8ac969380497aa0600a5a8ac6a459c8cd02dd9cb8a"
+    },
+    {
+      "file": "three.core.js",
+      "library": "Three.js",
+      "version": "0.180.0",
+      "url": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.core.js",
+      "bytes": 1403455,
+      "sha256": "eb077d2417f61d3e6d9264c317cabc4ea35769ed6b0ab533067292a550784c20"
+    },
+    {
+      "file": "OrbitControls.js",
+      "library": "Three.js OrbitControls",
+      "version": "0.180.0",
+      "url": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/controls/OrbitControls.js",
+      "bytes": 38703,
+      "sha256": "b97879c748170baadeb3fb84cea1ffdf4674e283dc06042f34e2acb95a76042c"
+    },
+    {
+      "file": "aframe-1.6.0.min.js",
+      "library": "A-Frame",
+      "version": "1.6.0",
+      "url": "https://aframe.io/releases/1.6.0/aframe.min.js",
+      "bytes": 1405369,
+      "sha256": "09bb15fb7da164dc911faaf036d60299e57939c5f53b4c82397e190ee019aacd"
+    },
+    {
+      "file": "ar-3.4.7.js",
+      "library": "AR.js",
+      "version": "3.4.7",
+      "url": "https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@3.4.7/aframe/build/aframe-ar.js",
+      "bytes": 1679591,
+      "sha256": "2354601ca0d01f37cb390b672178ec88890faa08da661cdd8ee76e3b5a8732ed"
+    },
+    {
+      "file": "camera_para.dat",
+      "library": "ARToolKit camera calibration",
+      "version": "AR.js 3.4.7",
+      "url": "https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@3.4.7/data/data/camera_para.dat",
+      "bytes": 176,
+      "sha256": "dc0487240de94aafab0f6106c6d9faf79b70f22de0faf3281d341e33edd777ed"
+    }
+  ]
+}
