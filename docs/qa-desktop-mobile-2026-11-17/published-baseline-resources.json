@@ -1,0 +1,1307 @@
+{
+  "errors": [],
+  "resources": [
+    {
+      "page": "/index.html",
+      "url": "https://planetaryxr-atlas.vercel.app/css/learning.css",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/index.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/boot.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/index.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/common.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/index.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/store.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/index.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/data.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/index.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/learning.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/index.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/css/learning.css",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/boot.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/common.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/data.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/store.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/learning.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/explore.js",
+      "status": 200,
+      "bytes": 3746
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/space.js",
+      "status": 200,
+      "bytes": 2521
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/vendor/three.module.js",
+      "status": 200,
+      "bytes": 123638
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/vendor/OrbitControls.js",
+      "status": 200,
+      "bytes": 9158
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/model.js",
+      "status": 200,
+      "bytes": 1179
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/vendor/three.core.js",
+      "status": 200,
+      "bytes": 279000
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/mercury.webp",
+      "status": 200,
+      "bytes": 446554
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/mercury.webp",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/venus.webp",
+      "status": 200,
+      "bytes": 703384
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/jupiter.webp",
+      "status": 200,
+      "bytes": 130724
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/uranus.webp",
+      "status": 200,
+      "bytes": 10378
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 40360
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/neptune.webp",
+      "status": 200,
+      "bytes": 26152
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/mars.webp",
+      "status": 200,
+      "bytes": 420852
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/pluto.webp",
+      "status": 200,
+      "bytes": 177596
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/venus.webp",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/mars.webp",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/jupiter.webp",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/saturn-ring.webp",
+      "status": 200,
+      "bytes": 184316
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/uranus.webp",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/neptune.webp",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/pluto.webp",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/compare.html",
+      "url": "https://planetaryxr-atlas.vercel.app/css/learning.css",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/compare.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/boot.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/compare.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/common.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/compare.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/data.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/compare.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/store.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/compare.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/learning.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/compare.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/compare.js",
+      "status": 200,
+      "bytes": 1815
+    },
+    {
+      "page": "/compare.html",
+      "url": "https://planetaryxr-atlas.vercel.app/css/learning.css",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/compare.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/boot.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/compare.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/common.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/compare.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/data.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/compare.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/store.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/compare.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/learning.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/compare.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/compare.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/css/learning.css",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/boot.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/common.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/data.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/store.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/learning.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/ar-app.js",
+      "status": 200,
+      "bytes": 5936
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/capabilities.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/model.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/learn.html",
+      "url": "https://planetaryxr-atlas.vercel.app/css/learning.css",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/learn.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/boot.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/learn.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/common.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/learn.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/data.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/learn.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/store.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/learn.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/learning.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/learn.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/learn.js",
+      "status": 200,
+      "bytes": 2914
+    },
+    {
+      "page": "/learn.html",
+      "url": "https://planetaryxr-atlas.vercel.app/css/learning.css",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/learn.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/boot.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/learn.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/common.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/learn.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/data.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/learn.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/store.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/learn.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/learning.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/learn.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/learn.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/learn.html",
+      "url": "https://planetaryxr-atlas.vercel.app/css/learning.css",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/learn.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/boot.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/learn.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/common.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/learn.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/store.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/learn.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/data.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/learn.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/learning.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/learn.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/learn.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/learn.html",
+      "url": "https://planetaryxr-atlas.vercel.app/css/learning.css",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/learn.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/boot.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/learn.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/common.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/learn.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/data.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/learn.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/store.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/learn.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/learning.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/learn.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/learn.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/css/learning.css",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/boot.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/common.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/data.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/store.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/learning.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/ar-app.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/capabilities.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/model.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/css/learning.css",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/boot.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/common.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/data.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/store.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/learning.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/ar-app.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/capabilities.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/model.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/vendor/aframe-1.6.0.min.js",
+      "status": 200,
+      "bytes": 382776
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/vendor/ar-3.4.7.js",
+      "status": 200,
+      "bytes": 621323
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/vendor/camera_para.dat",
+      "status": 200,
+      "bytes": 476
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/markers/jupiter.pat",
+      "status": 200,
+      "bytes": 3737
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/markers/saturn.pat",
+      "status": 200,
+      "bytes": 4113
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/markers/uranus.pat",
+      "status": 200,
+      "bytes": 3872
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/markers/neptune.pat",
+      "status": 200,
+      "bytes": 3714
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/markers/pluto.pat",
+      "status": 200,
+      "bytes": 3832
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/markers/mercury.pat",
+      "status": 200,
+      "bytes": 4058
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/markers/venus.pat",
+      "status": 200,
+      "bytes": 4022
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/markers/earth.pat",
+      "status": 200,
+      "bytes": 4046
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/markers/mars.pat",
+      "status": 200,
+      "bytes": 3923
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/css/learning.css",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/boot.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/common.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/store.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/data.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/learning.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/vr-app.js",
+      "status": 200,
+      "bytes": 4596
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/capabilities.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/space.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/vendor/three.module.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/vendor/OrbitControls.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/model.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/vendor/three.core.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/mercury.webp",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/mars.webp",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/venus.webp",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/jupiter.webp",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/uranus.webp",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/neptune.webp",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/pluto.webp",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/saturn-ring.webp",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/index.html",
+      "url": "https://planetaryxr-atlas.vercel.app/css/learning.css",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/index.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/boot.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/index.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/common.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/index.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/data.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/index.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/store.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/index.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/index.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/learning.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/moon.html",
+      "url": "https://planetaryxr-atlas.vercel.app/css/learning.css",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/moon.html",
+      "url": "https://planetaryxr-atlas.vercel.app/css/moon.css",
+      "status": 200,
+      "bytes": 2075
+    },
+    {
+      "page": "/moon.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/boot.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/moon.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/common.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/moon.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/data.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/moon.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/store.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/moon.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/learning.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/moon.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/moon-app.js",
+      "status": 200,
+      "bytes": 6943
+    },
+    {
+      "page": "/moon.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/moon-astronomy.js",
+      "status": 200,
+      "bytes": 1780
+    },
+    {
+      "page": "/moon.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/moon-time.js",
+      "status": 200,
+      "bytes": 2308
+    },
+    {
+      "page": "/moon.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/moon-devices.js",
+      "status": 200,
+      "bytes": 2515
+    },
+    {
+      "page": "/moon.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/moon-projection.js",
+      "status": 200,
+      "bytes": 1813
+    },
+    {
+      "page": "/moon.html",
+      "url": "https://planetaryxr-atlas.vercel.app/vendor/astronomy-2.1.19.js",
+      "status": 200,
+      "bytes": 111400
+    },
+    {
+      "page": "/moon.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/capabilities.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/css/learning.css",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/boot.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/common.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/data.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/store.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/learning.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/explore.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/space.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/model.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/vendor/OrbitControls.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/vendor/three.module.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/vendor/three.core.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/explore.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/saturn-ring.webp",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/css/learning.css",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/boot.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/common.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/data.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/store.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/ar.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/learning.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/css/learning.css",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/boot.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/common.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/data.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/store.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/learning.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/vr-app.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/capabilities.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/space.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/vendor/three.module.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/vendor/OrbitControls.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/model.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/vendor/three.core.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/mercury.webp",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/venus.webp",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/mars.webp",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/jupiter.webp",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/uranus.webp",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/neptune.webp",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/pluto.webp",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/vr.html",
+      "url": "https://planetaryxr-atlas.vercel.app/assets/optimized/saturn-ring.webp",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/compare.html",
+      "url": "https://planetaryxr-atlas.vercel.app/css/learning.css",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/compare.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/boot.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/compare.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/common.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/compare.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/data.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/compare.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/store.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/compare.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/learning.js",
+      "status": 200,
+      "bytes": 300
+    },
+    {
+      "page": "/compare.html",
+      "url": "https://planetaryxr-atlas.vercel.app/js/compare.js",
+      "status": 200,
+      "bytes": 300
+    }
+  ]
+}

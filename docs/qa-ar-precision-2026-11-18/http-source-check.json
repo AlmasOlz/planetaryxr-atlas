@@ -1,0 +1,20 @@
+{
+  "checkedAt": "2026-11-18T09:03:51.847Z",
+  "method": "HTTP source inspection only; no browser, WebGL, camera or deployment",
+  "results": [
+    {
+      "url": "http://localhost:3000/js/ar-app.js",
+      "status": 200,
+      "mime": "text/javascript; charset=utf-8",
+      "precision": "medium",
+      "sha256": "6d0b4ea99844604a42f754b74c34590895237cb95f174c2d6311ea495233a484"
+    },
+    {
+      "url": "https://planetaryxr-atlas.vercel.app/js/ar-app.js",
+      "status": 200,
+      "mime": "application/javascript; charset=utf-8",
+      "precision": "mediump",
+      "sha256": "59e505b5dfc1c7db75b5caf34a801c8ed31bf974892c3fb0338b418230ff54fc"
+    }
+  ]
+}

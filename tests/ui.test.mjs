@@ -62,3 +62,34 @@ test('AR button handles a rejected camera promise without opening a stream or co
  doc.querySelector('#start-camera').click();await new Promise(r=>setImmediate(r));assert.equal(requests,1);assert.match(doc.querySelector('#ar-status').textContent,/рұқсат берілмеді/);assert.equal(window.planetaryXR.snapshot().active,false);assert.equal(window.planetaryXR.snapshot().streamTracks,0);
  const {store}=await import('../js/store.js');assert.deepEqual(store.state.tasks,{});
 });
+
+test('AR scene precision follows the bundled A-Frame renderer schema and maps to mediump',async()=>{
+ const doc=await page('ar.html');
+ const createElement=doc.createElement.bind(doc);
+ // This is a DOM/configuration test: no camera, renderer, shader or GPU is created.
+ doc.createElement=tag=>{
+  const el=createElement(tag);
+  if(tag==='a-scene'){el.pause=()=>{};el.play=()=>{};}
+  if(tag==='a-marker')el.object3D={visible:false};
+  return el;
+ };
+ const three={},components={};let requests=0,stops=0;
+ Object.defineProperty(window,'AFRAME',{configurable:true,value:{version:'1.6.0',THREE:three,components,registerComponent(name,definition){components[name]=definition;}}});
+ Object.defineProperty(window,'THREE',{configurable:true,value:three});
+ Object.defineProperty(window,'ARjs',{configurable:true,value:{}});
+ Object.defineProperty(window,'navigator',{configurable:true,value:{mediaDevices:{getUserMedia:async()=>{requests++;return {getTracks:()=>[{stop(){stops++;}}]};}}}});
+ globalThis.ResizeObserver=class{observe(){}disconnect(){}};globalThis.MutationObserver=class{observe(){}disconnect(){}};
+ await import('../js/ar-app.js?dom-test=renderer-precision');
+ assert.equal(requests,0,'Scene setup does not request a camera before a click');
+ doc.querySelector('#start-camera').click();await new Promise(r=>setImmediate(r));
+ const scene=doc.querySelector('#marker-scene');assert.ok(scene,'The real AR start handler created its scene');
+ const config=Object.fromEntries(scene.getAttribute('renderer').split(';').map(part=>part.trim().split(':').map(value=>value.trim())));
+ const bundled=await readFile(new URL('../vendor/aframe-1.6.0.min.js',import.meta.url),'utf8');
+ const schema=bundled.match(/precision:\{default:"high",oneOf:(\[[^\]]+\])\}/);
+ assert.ok(schema,'Read the precision enum from the pinned A-Frame bundle');
+ assert.ok(JSON.parse(schema[1]).includes(config.precision),`A-Frame must accept the application's precision: ${config.precision}`);
+ assert.match(bundled,/\.precision=[\w$]+\.precision\+"p"/,'The bundled renderer appends p for Three.js');
+ assert.equal(config.precision+'p','mediump','Medium precision must not become mediumpp and fall back to lowp');
+ assert.equal(stops,1,'The simulated preflight stream was stopped');
+ doc.querySelector('#stop-camera').click();assert.equal(window.planetaryXR.snapshot().active,false);
+});

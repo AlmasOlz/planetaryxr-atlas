@@ -1,0 +1,63 @@
+
+> planetaryxr-learning@1.0.0 test
+> node --test tests/*.test.mjs
+
+✔ optimized texture report is complete and substantially smaller than originals (9.3485ms)
+✔ marker patterns retain all four orientations and generated previews are PNG files (45.1439ms)
+✔ 9 bodies contain 8 planets and correctly classified Pluto (4.6767ms)
+✔ comparison uses numeric source data and distinguishes solar/sidereal days (1.4112ms)
+✔ opening a page alone never completes a task (3.6793ms)
+✔ Earth requires both a ready model and an explicit information action (0.641ms)
+✔ AR completion requires an actually visible marker, not a selected id (0.5091ms)
+✔ Saturn requires the ring action; preview records 3D not VR (0.5586ms)
+✔ task completion is idempotent and preserves the first mode (0.4934ms)
+✔ comparison task only accepts Earth/Mars in either order (0.4997ms)
+✔ gas giant answer requires exact two distinct bodies; Pluto requires dwarf category (0.8011ms)
+✔ quiz has ten unique questions with four choices and one valid correct index (0.5753ms)
+✔ partial scoring, final percentage and one attempt per completed quiz (8.1998ms)
+✔ invalid answers and ids cannot change score (0.5832ms)
+✔ retry clears answers while preserving tasks and previous results (0.6703ms)
+✔ storage roundtrip restores partial answers and task modes; reset only removes app key (1.3647ms)
+✔ corrupt and unavailable storage degrade without crashing (1.137ms)
+✔ browser QA storage cannot overwrite or clear the ordinary learning state (0.7997ms)
+✔ malformed stored values are discarded (0.3928ms)
+✔ observation and attempt history are bounded (1.2923ms)
+✔ VR unsupported, insecure, rejected capability and supported device are distinct (1.0666ms)
+✔ permission denied, absent camera and busy camera have localized explanations (0.329ms)
+✔ all nine bodies produce real Three.js sphere geometry with their matching texture (32.5314ms)
+✔ Saturn ring uses alpha texture, double side and preserved square UV mapping (4.2471ms)
+✔ a missing ring rejects the model and releases an already loaded body texture (1.5604ms)
+✔ a missing planet texture cannot produce a ready model (0.6986ms)
+✔ disposal removes a mesh from its parent and releases geometry and materials (2.2261ms)
+✔ observer validates blanks, nonfinite and bounds; optional elevation defaults to sea level (4.0348ms)
+✔ azimuth wraps clockwise N/E/S/W and uses shortest signed angle (0.8046ms)
+✔ Moon airless topocentric coordinates and illuminated fraction agree with 15 saved NASA/JPL Horizons samples (29.4884ms)
+✔ elevation and observer parallax affect position; lunar phases retain documented meanings (1.1225ms)
+✔ rise/set excludes next local day and preserves genuine missing events (2.5077ms)
+✔ trajectory samples actual inclusive timestamps and does not bridge panoramic seam (7.9805ms)
+✔ UTC instant round trips in Kazakhstan and across midnight without double offset (46.4454ms)
+✔ local days follow DST, missing local times reject and folds are explicit (17.6054ms)
+✔ timeline separates current/simulation, keeps interval stable at midnight and stops playback at end (3.3877ms)
+✔ rear camera W3C matrix uses full alpha/beta/gamma, screen rotation changes right/up but not rear axis (1.2646ms)
+✔ calibration rotates a relative reference to known true bearing with wrap (0.6835ms)
+✔ camera perspective handles roll, cover crop, edge, behind and below without false marker (0.8281ms)
+✔ camera activation is opt-in, repeated calls share stream and cleanup stops every track (1.4228ms)
+✔ late camera permission after disable/page exit immediately closes stream (0.3543ms)
+✔ denied/missing/front camera and play failures keep manual map fallback (1.0034ms)
+✔ orientation listener lifecycle: one set, screen transforms, relative flag, timeout and cleanup (1.2004ms)
+✔ sensor permission requires activation, deduplicates pending requests and cannot attach after disposal (0.8272ms)
+✔ static server serves pages, local libraries and correct MIME; blocks private paths (45.8045ms)
+✔ shared navigation, source links and all marker cards render in the real application DOM (78.1621ms)
+✔ mobile menu exposes its state and closes with Escape (5.3086ms)
+✔ comparison form renders both selected data columns and rejects an identical pair (15.9371ms)
+✔ learning DOM handles wrong and right tasks, quiz explanations, score, retry and reset (50.8059ms)
+✔ AR button handles a rejected camera promise without opening a stream or completing a task (13.9898ms)
+✔ AR scene precision follows the bundled A-Frame renderer schema and maps to mediump (14.5067ms)
+ℹ tests 51
+ℹ suites 0
+ℹ pass 51
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 439.2943

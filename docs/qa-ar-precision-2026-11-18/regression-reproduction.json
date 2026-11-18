@@ -1,0 +1,29 @@
+{
+  "recordedAt": "2026-11-18T09:06:04.656Z",
+  "environment": {
+    "node": "v24.16.0",
+    "platform": "win32",
+    "osRelease": "10.0.26300",
+    "method": "Node.js test runner with Linkedom; simulated camera and A-Frame registration only; no browser or GPU"
+  },
+  "command": "node --test --test-name-pattern=\"AR scene precision\" tests/ui.test.mjs",
+  "beforeFix": {
+    "status": "FAIL",
+    "exitCode": 1,
+    "message": "A-Frame must accept the application's precision: mediump",
+    "applicationPrecision": "mediump",
+    "aframeAllowed": [
+      "high",
+      "medium",
+      "low"
+    ],
+    "threePrecision": "mediumpp"
+  },
+  "afterFix": {
+    "status": "PASS",
+    "exitCode": 0,
+    "applicationPrecision": "medium",
+    "threePrecision": "mediump",
+    "log": "precision-regression.txt"
+  }
+}

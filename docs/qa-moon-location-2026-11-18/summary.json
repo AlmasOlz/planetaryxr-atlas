@@ -1,0 +1,62 @@
+{
+  "recordedAt": "2026-11-18T09:19:48.629Z",
+  "node": "v24.16.0",
+  "os": "10.0.26300",
+  "method": "Node.js logic + Linkedom integration; canvas, geolocation and clock are simulated; no browser or real-device permission request",
+  "results": {
+    "locationTests": {
+      "passed": 12,
+      "failed": 0
+    },
+    "allNodeTests": {
+      "passed": 63,
+      "failed": 0,
+      "skipped": 0
+    },
+    "integrity": {
+      "passed": 179,
+      "failed": 0
+    }
+  },
+  "locationBehavior": {
+    "initialRequest": {
+      "enableHighAccuracy": false,
+      "timeout": 10000,
+      "maximumAge": 0
+    },
+    "retryForCodes": [
+      2,
+      3
+    ],
+    "retry": {
+      "enableHighAccuracy": true,
+      "timeout": 30000,
+      "maximumAge": 0
+    },
+    "noCallbackDeadlineMs": 45000,
+    "permissionDeniedAutoRetry": false
+  },
+  "independentReference": {
+    "observer": {
+      "id": "greenwich",
+      "latitude": 51.4779,
+      "longitude": 0,
+      "elevation": 46
+    },
+    "timestamp": "2026-11-17T12:00:00.000Z",
+    "expected": {
+      "azimuth": 97.512272929,
+      "altitude": -11.698143095,
+      "illuminated": 0.504841
+    },
+    "toleranceDegrees": 0.002,
+    "source": "tests/fixtures/moon-horizons/reference.json"
+  },
+  "notTested": [
+    "real browser layout and geolocation",
+    "actual phone GPS and permission dialogs",
+    "new browser regression scenarios"
+  ],
+  "deployment": "not performed",
+  "privacy": "Only synthetic public reference coordinates used; user progress and existing AR changes preserved"
+}

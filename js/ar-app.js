@@ -69,7 +69,9 @@ async function loadLibraries(){
 }
 function createScene(){
  if(!window.AFRAME.components['learning-planets'])window.AFRAME.registerComponent('learning-planets',{tick(_time,delta){if(!active)return;for(const [id,slot] of slots)if(slot.visible&&slot.model&&!slot.paused)slot.model.userData.spin.rotation.y+=Math.min(delta,50)/1000*.2*(BY_ID[id].rotationHours<0?-1:1);}});
- scene=document.createElement('a-scene');scene.id='marker-scene';scene.setAttribute('embedded','');scene.setAttribute('vr-mode-ui','enabled:false');scene.setAttribute('loading-screen','enabled:false');scene.setAttribute('device-orientation-permission-ui','enabled:false');scene.setAttribute('renderer','antialias:true; alpha:true; precision:mediump');
+ scene=document.createElement('a-scene');scene.id='marker-scene';scene.setAttribute('embedded','');scene.setAttribute('vr-mode-ui','enabled:false');scene.setAttribute('loading-screen','enabled:false');scene.setAttribute('device-orientation-permission-ui','enabled:false');
+ // A-Frame appends "p" for Three.js: medium becomes mediump, not mediumpp.
+ scene.setAttribute('renderer','antialias:true; alpha:true; precision:medium');
  scene.setAttribute('arjs','sourceType:webcam; debugUIEnabled:false; detectionMode:mono; patternRatio:0.5; cameraParametersUrl:vendor/camera_para.dat; sourceWidth:640; sourceHeight:480; maxDetectionRate:30');scene.setAttribute('learning-planets','');
  for(const p of PLANETS){
   const marker=document.createElement('a-marker');marker.id=`marker-${p.id}`;marker.setAttribute('type','pattern');marker.setAttribute('url',p.marker);marker.setAttribute('emitevents','true');

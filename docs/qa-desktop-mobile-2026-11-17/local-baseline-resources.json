@@ -1,0 +1,3869 @@
+{
+  "errors": [],
+  "resources": [
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/js/home.js",
+      "status": 200,
+      "bytes": 607
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/explore.js",
+      "status": 200,
+      "bytes": 8274
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/space.js",
+      "status": 200,
+      "bytes": 4782
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/model.js",
+      "status": 200,
+      "bytes": 1894
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/vendor/OrbitControls.js",
+      "status": 200,
+      "bytes": 39003
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/vendor/three.module.js",
+      "status": 200,
+      "bytes": 603413
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/vendor/three.core.js",
+      "status": 200,
+      "bytes": 1403755
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/assets/optimized/mercury.webp",
+      "status": 200,
+      "bytes": 446554
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/assets/optimized/mercury.webp",
+      "status": 200,
+      "bytes": 446554
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/assets/optimized/venus.webp",
+      "status": 200,
+      "bytes": 703384
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/assets/optimized/jupiter.webp",
+      "status": 200,
+      "bytes": 130724
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/assets/optimized/mars.webp",
+      "status": 200,
+      "bytes": 420852
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 40360
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/assets/optimized/uranus.webp",
+      "status": 200,
+      "bytes": 10378
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/assets/optimized/neptune.webp",
+      "status": 200,
+      "bytes": 26152
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/assets/optimized/pluto.webp",
+      "status": 200,
+      "bytes": 177596
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/assets/optimized/venus.webp",
+      "status": 200,
+      "bytes": 703384
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/assets/optimized/mars.webp",
+      "status": 200,
+      "bytes": 420852
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/assets/optimized/jupiter.webp",
+      "status": 200,
+      "bytes": 130724
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 40360
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/assets/optimized/saturn-ring.webp",
+      "status": 200,
+      "bytes": 184316
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/assets/optimized/uranus.webp",
+      "status": 200,
+      "bytes": 10378
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/assets/optimized/neptune.webp",
+      "status": 200,
+      "bytes": 26152
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/assets/optimized/pluto.webp",
+      "status": 200,
+      "bytes": 177596
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/compare.js",
+      "status": 200,
+      "bytes": 3344
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/compare.js",
+      "status": 200,
+      "bytes": 3344
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/ar-app.js",
+      "status": 200,
+      "bytes": 15182
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/capabilities.js",
+      "status": 200,
+      "bytes": 2775
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/model.js",
+      "status": 200,
+      "bytes": 1894
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/learn.js",
+      "status": 200,
+      "bytes": 6064
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/learn.js",
+      "status": 200,
+      "bytes": 6064
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/learn.js",
+      "status": 200,
+      "bytes": 6064
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/learn.js",
+      "status": 200,
+      "bytes": 6064
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/ar-app.js",
+      "status": 200,
+      "bytes": 15182
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/model.js",
+      "status": 200,
+      "bytes": 1894
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/capabilities.js",
+      "status": 200,
+      "bytes": 2775
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/ar-app.js",
+      "status": 200,
+      "bytes": 15182
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/capabilities.js",
+      "status": 200,
+      "bytes": 2775
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/model.js",
+      "status": 200,
+      "bytes": 1894
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/vendor/aframe-1.6.0.min.js",
+      "status": 200,
+      "bytes": 1405669
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/vendor/ar-3.4.7.js",
+      "status": 200,
+      "bytes": 1679891
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/vendor/camera_para.dat",
+      "status": 200,
+      "bytes": 476
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/assets/markers/pluto.pat",
+      "status": 200,
+      "bytes": 12784
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/assets/markers/mercury.pat",
+      "status": 200,
+      "bytes": 12784
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/assets/markers/venus.pat",
+      "status": 200,
+      "bytes": 12784
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/assets/markers/earth.pat",
+      "status": 200,
+      "bytes": 12784
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/assets/markers/mars.pat",
+      "status": 200,
+      "bytes": 12784
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/assets/markers/jupiter.pat",
+      "status": 200,
+      "bytes": 12784
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/assets/markers/saturn.pat",
+      "status": 200,
+      "bytes": 12784
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/assets/markers/uranus.pat",
+      "status": 200,
+      "bytes": 12784
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/assets/markers/neptune.pat",
+      "status": 200,
+      "bytes": 12784
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/vr-app.js",
+      "status": 200,
+      "bytes": 10603
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/capabilities.js",
+      "status": 200,
+      "bytes": 2775
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/space.js",
+      "status": 200,
+      "bytes": 4782
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/model.js",
+      "status": 200,
+      "bytes": 1894
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/vendor/OrbitControls.js",
+      "status": 200,
+      "bytes": 39003
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/vendor/three.module.js",
+      "status": 200,
+      "bytes": 603413
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/vendor/three.core.js",
+      "status": 200,
+      "bytes": 1403755
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/mercury.webp",
+      "status": 200,
+      "bytes": 446554
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/mars.webp",
+      "status": 200,
+      "bytes": 420852
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/venus.webp",
+      "status": 200,
+      "bytes": 703384
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 40360
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/jupiter.webp",
+      "status": 200,
+      "bytes": 130724
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/uranus.webp",
+      "status": 200,
+      "bytes": 10378
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/neptune.webp",
+      "status": 200,
+      "bytes": 26152
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/pluto.webp",
+      "status": 200,
+      "bytes": 177596
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/saturn-ring.webp",
+      "status": 200,
+      "bytes": 184316
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/js/home.js",
+      "status": 200,
+      "bytes": 607
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/css/moon.css",
+      "status": 200,
+      "bytes": 5569
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/moon-app.js",
+      "status": 200,
+      "bytes": 19433
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/moon-astronomy.js",
+      "status": 200,
+      "bytes": 3569
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/moon-time.js",
+      "status": 200,
+      "bytes": 4767
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/moon-devices.js",
+      "status": 200,
+      "bytes": 5916
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/moon-projection.js",
+      "status": 200,
+      "bytes": 3403
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/vendor/astronomy-2.1.19.js",
+      "status": 200,
+      "bytes": 412325
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/capabilities.js",
+      "status": 200,
+      "bytes": 2775
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/explore.js",
+      "status": 200,
+      "bytes": 8274
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/space.js",
+      "status": 200,
+      "bytes": 4782
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/vendor/three.module.js",
+      "status": 200,
+      "bytes": 603413
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/vendor/OrbitControls.js",
+      "status": 200,
+      "bytes": 39003
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/model.js",
+      "status": 200,
+      "bytes": 1894
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/vendor/three.core.js",
+      "status": 200,
+      "bytes": 1403755
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 40360
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/assets/optimized/saturn-ring.webp",
+      "status": 200,
+      "bytes": 184316
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/ar-app.js",
+      "status": 200,
+      "bytes": 15182
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/capabilities.js",
+      "status": 200,
+      "bytes": 2775
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/model.js",
+      "status": 200,
+      "bytes": 1894
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/vr-app.js",
+      "status": 200,
+      "bytes": 10603
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/capabilities.js",
+      "status": 200,
+      "bytes": 2775
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/space.js",
+      "status": 200,
+      "bytes": 4782
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/vendor/three.module.js",
+      "status": 200,
+      "bytes": 603413
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/vendor/OrbitControls.js",
+      "status": 200,
+      "bytes": 39003
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/model.js",
+      "status": 200,
+      "bytes": 1894
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/vendor/three.core.js",
+      "status": 200,
+      "bytes": 1403755
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/mercury.webp",
+      "status": 200,
+      "bytes": 446554
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/venus.webp",
+      "status": 200,
+      "bytes": 703384
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/mars.webp",
+      "status": 200,
+      "bytes": 420852
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/jupiter.webp",
+      "status": 200,
+      "bytes": 130724
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 40360
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/uranus.webp",
+      "status": 200,
+      "bytes": 10378
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/neptune.webp",
+      "status": 200,
+      "bytes": 26152
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/pluto.webp",
+      "status": 200,
+      "bytes": 177596
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/saturn-ring.webp",
+      "status": 200,
+      "bytes": 184316
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/compare.js",
+      "status": 200,
+      "bytes": 3344
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/assets/optimized/mars.webp",
+      "status": 200,
+      "bytes": 420852
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/learn.js",
+      "status": 200,
+      "bytes": 6064
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3000/js/markers.js",
+      "status": 200,
+      "bytes": 750
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3000/js/guide.js",
+      "status": 200,
+      "bytes": 1904
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/js/home.js",
+      "status": 200,
+      "bytes": 607
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/css/moon.css",
+      "status": 200,
+      "bytes": 5569
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/moon-app.js",
+      "status": 200,
+      "bytes": 19433
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/moon-astronomy.js",
+      "status": 200,
+      "bytes": 3569
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/moon-time.js",
+      "status": 200,
+      "bytes": 4767
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/moon-projection.js",
+      "status": 200,
+      "bytes": 3403
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/moon-devices.js",
+      "status": 200,
+      "bytes": 5916
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/vendor/astronomy-2.1.19.js",
+      "status": 200,
+      "bytes": 412325
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/capabilities.js",
+      "status": 200,
+      "bytes": 2775
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/explore.js",
+      "status": 200,
+      "bytes": 8274
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/space.js",
+      "status": 200,
+      "bytes": 4782
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/model.js",
+      "status": 200,
+      "bytes": 1894
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/vendor/OrbitControls.js",
+      "status": 200,
+      "bytes": 39003
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/vendor/three.module.js",
+      "status": 200,
+      "bytes": 603413
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/vendor/three.core.js",
+      "status": 200,
+      "bytes": 1403755
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 40360
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/assets/optimized/saturn-ring.webp",
+      "status": 200,
+      "bytes": 184316
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 40360
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/ar-app.js",
+      "status": 200,
+      "bytes": 15182
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/capabilities.js",
+      "status": 200,
+      "bytes": 2775
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/model.js",
+      "status": 200,
+      "bytes": 1894
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/vr-app.js",
+      "status": 200,
+      "bytes": 10603
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/capabilities.js",
+      "status": 200,
+      "bytes": 2775
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/space.js",
+      "status": 200,
+      "bytes": 4782
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/vendor/OrbitControls.js",
+      "status": 200,
+      "bytes": 39003
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/model.js",
+      "status": 200,
+      "bytes": 1894
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/vendor/three.module.js",
+      "status": 200,
+      "bytes": 603413
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/vendor/three.core.js",
+      "status": 200,
+      "bytes": 1403755
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/mercury.webp",
+      "status": 200,
+      "bytes": 446554
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/venus.webp",
+      "status": 200,
+      "bytes": 703384
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/mars.webp",
+      "status": 200,
+      "bytes": 420852
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/jupiter.webp",
+      "status": 200,
+      "bytes": 130724
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 40360
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/uranus.webp",
+      "status": 200,
+      "bytes": 10378
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/neptune.webp",
+      "status": 200,
+      "bytes": 26152
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/pluto.webp",
+      "status": 200,
+      "bytes": 177596
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/saturn-ring.webp",
+      "status": 200,
+      "bytes": 184316
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/compare.js",
+      "status": 200,
+      "bytes": 3344
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/assets/optimized/mars.webp",
+      "status": 200,
+      "bytes": 420852
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/learn.js",
+      "status": 200,
+      "bytes": 6064
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3000/js/markers.js",
+      "status": 200,
+      "bytes": 750
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3000/js/guide.js",
+      "status": 200,
+      "bytes": 1904
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/js/home.js",
+      "status": 200,
+      "bytes": 607
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/css/moon.css",
+      "status": 200,
+      "bytes": 5569
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/moon-app.js",
+      "status": 200,
+      "bytes": 19433
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/moon-astronomy.js",
+      "status": 200,
+      "bytes": 3569
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/moon-time.js",
+      "status": 200,
+      "bytes": 4767
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/moon-projection.js",
+      "status": 200,
+      "bytes": 3403
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/moon-devices.js",
+      "status": 200,
+      "bytes": 5916
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/vendor/astronomy-2.1.19.js",
+      "status": 200,
+      "bytes": 412325
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/capabilities.js",
+      "status": 200,
+      "bytes": 2775
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/explore.js",
+      "status": 200,
+      "bytes": 8274
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/space.js",
+      "status": 200,
+      "bytes": 4782
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/model.js",
+      "status": 200,
+      "bytes": 1894
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/vendor/OrbitControls.js",
+      "status": 200,
+      "bytes": 39003
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/vendor/three.module.js",
+      "status": 200,
+      "bytes": 603413
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/vendor/three.core.js",
+      "status": 200,
+      "bytes": 1403755
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 40360
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/assets/optimized/saturn-ring.webp",
+      "status": 200,
+      "bytes": 184316
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/ar-app.js",
+      "status": 200,
+      "bytes": 15182
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/capabilities.js",
+      "status": 200,
+      "bytes": 2775
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/model.js",
+      "status": 200,
+      "bytes": 1894
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/vr-app.js",
+      "status": 200,
+      "bytes": 10603
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/capabilities.js",
+      "status": 200,
+      "bytes": 2775
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/space.js",
+      "status": 200,
+      "bytes": 4782
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/vendor/three.module.js",
+      "status": 200,
+      "bytes": 603413
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/model.js",
+      "status": 200,
+      "bytes": 1894
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/vendor/OrbitControls.js",
+      "status": 200,
+      "bytes": 39003
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/vendor/three.core.js",
+      "status": 200,
+      "bytes": 1403755
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/mercury.webp",
+      "status": 200,
+      "bytes": 446554
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/venus.webp",
+      "status": 200,
+      "bytes": 703384
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/mars.webp",
+      "status": 200,
+      "bytes": 420852
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/jupiter.webp",
+      "status": 200,
+      "bytes": 130724
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 40360
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/uranus.webp",
+      "status": 200,
+      "bytes": 10378
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/neptune.webp",
+      "status": 200,
+      "bytes": 26152
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/pluto.webp",
+      "status": 200,
+      "bytes": 177596
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/saturn-ring.webp",
+      "status": 200,
+      "bytes": 184316
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/compare.js",
+      "status": 200,
+      "bytes": 3344
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/assets/optimized/mars.webp",
+      "status": 200,
+      "bytes": 420852
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/learn.js",
+      "status": 200,
+      "bytes": 6064
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3000/js/markers.js",
+      "status": 200,
+      "bytes": 750
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3000/assets/marker-images/mercury.png",
+      "status": 200,
+      "bytes": 4216
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3000/assets/marker-images/venus.png",
+      "status": 200,
+      "bytes": 4107
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3000/assets/marker-images/mars.png",
+      "status": 200,
+      "bytes": 4105
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3000/assets/marker-images/earth.png",
+      "status": 200,
+      "bytes": 4164
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3000/assets/marker-images/jupiter.png",
+      "status": 200,
+      "bytes": 3954
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3000/assets/marker-images/saturn.png",
+      "status": 200,
+      "bytes": 4151
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3000/js/guide.js",
+      "status": 200,
+      "bytes": 1904
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/js/home.js",
+      "status": 200,
+      "bytes": 607
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/css/moon.css",
+      "status": 200,
+      "bytes": 5569
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/moon-app.js",
+      "status": 200,
+      "bytes": 19433
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/moon-astronomy.js",
+      "status": 200,
+      "bytes": 3569
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/moon-time.js",
+      "status": 200,
+      "bytes": 4767
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/moon-projection.js",
+      "status": 200,
+      "bytes": 3403
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/moon-devices.js",
+      "status": 200,
+      "bytes": 5916
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/vendor/astronomy-2.1.19.js",
+      "status": 200,
+      "bytes": 412325
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/capabilities.js",
+      "status": 200,
+      "bytes": 2775
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/explore.js",
+      "status": 200,
+      "bytes": 8274
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/space.js",
+      "status": 200,
+      "bytes": 4782
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/vendor/three.module.js",
+      "status": 200,
+      "bytes": 603413
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/vendor/OrbitControls.js",
+      "status": 200,
+      "bytes": 39003
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/model.js",
+      "status": 200,
+      "bytes": 1894
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/vendor/three.core.js",
+      "status": 200,
+      "bytes": 1403755
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 40360
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/assets/optimized/saturn-ring.webp",
+      "status": 200,
+      "bytes": 184316
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 40360
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/ar-app.js",
+      "status": 200,
+      "bytes": 15182
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/capabilities.js",
+      "status": 200,
+      "bytes": 2775
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/model.js",
+      "status": 200,
+      "bytes": 1894
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/vr-app.js",
+      "status": 200,
+      "bytes": 10603
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/capabilities.js",
+      "status": 200,
+      "bytes": 2775
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/space.js",
+      "status": 200,
+      "bytes": 4782
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/vendor/three.module.js",
+      "status": 200,
+      "bytes": 603413
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/model.js",
+      "status": 200,
+      "bytes": 1894
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/vendor/OrbitControls.js",
+      "status": 200,
+      "bytes": 39003
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/vendor/three.core.js",
+      "status": 200,
+      "bytes": 1403755
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/mercury.webp",
+      "status": 200,
+      "bytes": 446554
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/venus.webp",
+      "status": 200,
+      "bytes": 703384
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/mars.webp",
+      "status": 200,
+      "bytes": 420852
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/jupiter.webp",
+      "status": 200,
+      "bytes": 130724
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 40360
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/uranus.webp",
+      "status": 200,
+      "bytes": 10378
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/neptune.webp",
+      "status": 200,
+      "bytes": 26152
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/pluto.webp",
+      "status": 200,
+      "bytes": 177596
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/saturn-ring.webp",
+      "status": 200,
+      "bytes": 184316
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/compare.js",
+      "status": 200,
+      "bytes": 3344
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/assets/optimized/mars.webp",
+      "status": 200,
+      "bytes": 420852
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/learn.js",
+      "status": 200,
+      "bytes": 6064
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3000/js/markers.js",
+      "status": 200,
+      "bytes": 750
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3000/js/guide.js",
+      "status": 200,
+      "bytes": 1904
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/js/home.js",
+      "status": 200,
+      "bytes": 607
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3000/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/css/moon.css",
+      "status": 200,
+      "bytes": 5569
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/moon-app.js",
+      "status": 200,
+      "bytes": 19433
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/moon-astronomy.js",
+      "status": 200,
+      "bytes": 3569
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/moon-time.js",
+      "status": 200,
+      "bytes": 4767
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/moon-projection.js",
+      "status": 200,
+      "bytes": 3403
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/moon-devices.js",
+      "status": 200,
+      "bytes": 5916
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/vendor/astronomy-2.1.19.js",
+      "status": 200,
+      "bytes": 412325
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3000/js/capabilities.js",
+      "status": 200,
+      "bytes": 2775
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/explore.js",
+      "status": 200,
+      "bytes": 8274
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/space.js",
+      "status": 200,
+      "bytes": 4782
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/vendor/OrbitControls.js",
+      "status": 200,
+      "bytes": 39003
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/vendor/three.module.js",
+      "status": 200,
+      "bytes": 603413
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/js/model.js",
+      "status": 200,
+      "bytes": 1894
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/vendor/three.core.js",
+      "status": 200,
+      "bytes": 1403755
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 40360
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/assets/optimized/saturn-ring.webp",
+      "status": 200,
+      "bytes": 184316
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3000/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 40360
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/ar-app.js",
+      "status": 200,
+      "bytes": 15182
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/capabilities.js",
+      "status": 200,
+      "bytes": 2775
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3000/js/model.js",
+      "status": 200,
+      "bytes": 1894
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/vr-app.js",
+      "status": 200,
+      "bytes": 10603
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/capabilities.js",
+      "status": 200,
+      "bytes": 2775
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/space.js",
+      "status": 200,
+      "bytes": 4782
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/vendor/three.module.js",
+      "status": 200,
+      "bytes": 603413
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/vendor/OrbitControls.js",
+      "status": 200,
+      "bytes": 39003
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/js/model.js",
+      "status": 200,
+      "bytes": 1894
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/vendor/three.core.js",
+      "status": 200,
+      "bytes": 1403755
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/mercury.webp",
+      "status": 200,
+      "bytes": 446554
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/venus.webp",
+      "status": 200,
+      "bytes": 703384
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/mars.webp",
+      "status": 200,
+      "bytes": 420852
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/jupiter.webp",
+      "status": 200,
+      "bytes": 130724
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 40360
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/uranus.webp",
+      "status": 200,
+      "bytes": 10378
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/neptune.webp",
+      "status": 200,
+      "bytes": 26152
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/pluto.webp",
+      "status": 200,
+      "bytes": 177596
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3000/assets/optimized/saturn-ring.webp",
+      "status": 200,
+      "bytes": 184316
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/js/compare.js",
+      "status": 200,
+      "bytes": 3344
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3000/assets/optimized/mars.webp",
+      "status": 200,
+      "bytes": 420852
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/learn.html",
+      "url": "http://localhost:3000/js/learn.js",
+      "status": 200,
+      "bytes": 6064
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3000/js/markers.js",
+      "status": 200,
+      "bytes": 750
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3000/css/learning.css",
+      "status": 200,
+      "bytes": 26428
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3000/js/boot.js",
+      "status": 200,
+      "bytes": 2119
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3000/js/common.js",
+      "status": 200,
+      "bytes": 4336
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3000/js/store.js",
+      "status": 200,
+      "bytes": 654
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3000/js/data.js",
+      "status": 200,
+      "bytes": 9912
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3000/js/learning.js",
+      "status": 200,
+      "bytes": 3985
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3000/js/guide.js",
+      "status": 200,
+      "bytes": 1904
+    }
+  ]
+}

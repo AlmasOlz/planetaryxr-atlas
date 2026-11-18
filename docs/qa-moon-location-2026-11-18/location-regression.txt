@@ -1,0 +1,20 @@
+✔ location is opt-in, reports pending immediately and deduplicates repeated clicks (2.1096ms)
+✔ unavailable/timeout retries high accuracy once, ignores late first callbacks and then applies coordinates (0.3245ms)
+✔ permission denial is explained without automatic retry; user can explicitly retry (0.3633ms)
+✔ second GPS error ends the request without loops or replacing a previous result (0.2109ms)
+✔ insecure context, missing API and permissions policy have distinct visible errors (0.4184ms)
+✔ synchronous browser exceptions become a message rather than a silent unhandled error (0.2852ms)
+✔ invalid browser coordinates cannot masquerade as 0,0 and unknown accuracy/elevation are explicit (0.2835ms)
+✔ cancelling for manual entry and disposing reject late GPS callbacks and clear the deadline (0.1839ms)
+✔ a browser that calls neither callback produces an error after 45 seconds without duplicate permission requests (0.2271ms)
+✔ geolocation provider is resolved per explicit request, including test and embedded-browser replacements (0.2853ms)
+✔ Moon UI immediately reports the request and recalculates position/path/events with successful GPS coordinates (119.6363ms)
+✔ Moon UI catches a synchronous permission error, exposes help and safely ignores results after leaving (20.2511ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 302.3993
