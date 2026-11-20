@@ -14,7 +14,21 @@ button.addEventListener('click',async()=>{
  button.disabled=true;passed=0;failed=0;errors=[];resources=[];output.textContent='';const progress=localStorage.getItem('planetaryxr.learning.v1'),qaProgress=localStorage.getItem('planetaryxr.learning.v1.qa');
  try{
   await section('Карта, координаттар және уақыт',async()=>{
-   await load();assert(snap().mode==='now'&&!snap().devices.camera&&!snap().devices.listening,'Бет рұқсат сұрамай, қазіргі уақыт картасымен ашылады');assert(d().querySelector('nav a[href="moon.html"]').getAttribute('aria-current')==='page','Ортақ навигация Ай бетін көрсетеді');assert(snap().observer.latitude===0&&d().querySelector('#active-observer').textContent.includes('Үлгі'),'Бастапқы орын үлгі ретінде белгіленеді; қала ойдан шығарылмайды');
+   await load();assert(snap().mode==='now'&&!snap().devices.camera&&!snap().devices.listening,'Бет рұқсат сұрамай, қазіргі уақыт картасымен ашылады');assert(d().querySelector('nav a[href="moon.html"]').getAttribute('aria-current')==='page','Ортақ навигация Ай бетін көрсетеді');assert(snap().observer===null&&snap().details===null&&d().querySelector('.moon-workspace').hidden,'Орын анықталмай тұрып Ай бағыты көрсетілмейді');
+   assert(d().querySelector('#view-camera').getClientRects().length>0,'Камера режимі бастапқы экранда көрінеді');
+   click('#view-camera');
+   const w=frame.contentWindow,source=d().createElement('canvas'),stream=source.captureStream(1);
+   const original=w.navigator.mediaDevices.getUserMedia;
+   let requests=0;
+   w.navigator.mediaDevices.getUserMedia=async()=>{requests++;return stream;};
+   try{
+    assert(d().querySelector('#enable-camera').getClientRects().length>0&&d().querySelector('#enable-orientation').getClientRects().length>0,'Камера мен датчик батырмалары орынсыз қолжетімді');
+    source.getContext('2d').fillRect(0,0,20,20);
+    click('#enable-camera');await until(()=>snap().devices.camera&&!snap().devices.pending);
+    assert(requests===1&&!d().querySelector('#moon-video').hidden&&snap().projection===null&&d().querySelector('#moon-marker').hidden,'Орынсыз камера бейнесі ашылады, Ай белгісі жасырын');
+   }finally{click('#view-map');w.navigator.mediaDevices.getUserMedia=original;}
+   assert(stream.getTracks().every(track=>track.readyState==='ended')&&d().querySelector('.moon-workspace').hidden,'Картаға оралғанда камера жабылады және карта орынды күтеді');
+   click('#observer-title');assert(d().querySelector('#manual-observer').open,'Қолмен енгізу ашылды');
    input('#observer-lat',51.4779);input('#observer-lon',0);input('#observer-height',46);d().querySelector('#observer-form').requestSubmit();assert(snap().observer.latitude===51.4779&&snap().observer.elevation===46,'Қолмен ендік, бойлық және биіктік қолданылды');
    input('#observer-lat',91);assert(!d().querySelector('#observer-lat').checkValidity(),'Жарамсыз ендік native валидациядан өтпейді');d().querySelector('#observer-form').requestSubmit();assert(snap().observer.latitude===51.4779,'Қате енгізу белсенді орынды өзгертпейді');input('#observer-lat',51.4779);
    input('#moon-zone','UTC','change');input('#moon-date','2026-11-17');input('#moon-time','12:00');await delay(1250);assert(d().querySelector('#moon-time').value==='12:00','Қазіргі уақыт таймері өңделіп жатқан уақытты қайта жазбайды');d().querySelector('#moon-time-form').requestSubmit();assert(snap().timestamp===Date.parse('2026-11-17T12:00Z')&&snap().mode==='simulation','Таңдалған UTC сәті екі рет ығыспайды');
@@ -38,8 +52,9 @@ button.addEventListener('click',async()=>{
    input('#view-heading',(snap().details.azimuth+45)%360);input('#camera-fov',35);assert(snap().projection.kind==='edge'&&!d().querySelector('#moon-arrow').hidden,'Кадрдан тыс Ай: шеткі бағыттау жебесі');
    input('#moon-time','00:00');d().querySelector('#moon-time-form').requestSubmit();assert(!snap().details.aboveHorizon&&snap().projection.kind==='below'&&d().querySelector('#moon-marker').hidden&&d().querySelector('#moon-arrow').hidden,'Көкжиектен төмен: маркер мен жебе жасырылды');assert(d().querySelector('#moon-guidance').textContent==='Ай көкжиектен төмен','Көкжиек туралы нақты қазақша хабарлама');
    click('#moon-now');assert(d().querySelector('#simulation-label').hidden,'Қазір режимінде симуляция белгісі өшеді');
+   input('#moon-date','2026-11-17');input('#moon-time','18:00');d().querySelector('#moon-time-form').requestSubmit();
    const synthetic=d().createElement('canvas');synthetic.width=1920;synthetic.height=1080;synthetic.getContext('2d').fillRect(0,0,1920,1080);const generated=synthetic.captureStream(1);w.navigator.mediaDevices.getUserMedia=async()=>generated;
-   click('#enable-camera');await until(()=>snap().devices.camera&&!snap().devices.pending);assert(d().querySelector('#moon-video').videoWidth===1920,'Жасанды canvas бейнеағыны нақты video элементінде ойнатылды');assert(!d().querySelector('#moon-video').hidden,'Жасанды камера қосылғанда ғана video көрсетіледі');click('#view-map');assert(generated.getTracks().every(t=>t.readyState==='ended'),'Картаға қайтуда жасанды бейненің барлық трегі тоқтады');
+   click('#enable-camera');await until(()=>snap().devices.camera&&!snap().devices.pending);assert(d().querySelector('#moon-video').videoWidth===1920,'Жасанды canvas бейнеағыны нақты video элементінде ойнатылды');assert(!d().querySelector('#moon-video').hidden,'Жасанды камера қосылғанда ғана video көрсетіледі');assert(snap().details.aboveHorizon&&snap().projection===null&&d().querySelector('#moon-marker').hidden&&d().querySelector('#moon-arrow').hidden,'Тірі камера бағыты белгісіз кезде маркер жоқ');input('#view-pitch',snap().details.altitude);input('#calibration-heading',snap().details.azimuth);click('#calibrate-heading');assert(snap().projection.kind==='inside'&&!d().querySelector('#moon-marker').hidden,'Қолмен тураланған камера Айды кадрда көрсетеді');click('#view-map');assert(generated.getTracks().every(t=>t.readyState==='ended'),'Картаға қайтуда жасанды бейненің барлық трегі тоқтады');
    w.navigator.mediaDevices.getUserMedia=original;assert(!snap().devices.listening&&!snap().devices.camera&&!d().querySelector('#sky-map').hidden,'Картаға қайту барлық құрылғы ресурсын тоқтатады');assert(calls===1&&stops===0,'Физикалық камера ашылған жоқ');
    Object.defineProperty(w.navigator,'geolocation',{configurable:true,value:{getCurrentPosition(_ok,fail){fail({code:1});}}});click('#locate-observer');assert(d().querySelector('#location-status').textContent.includes('рұқсат берілмеді'),'Жасанды геолокация тыйымында қолмен орын енгізу қалады');
    assert(!d().querySelector('#location-help').hidden&&d().querySelector('.observer-prompt').contains(d().querySelector('#location-status')),'Геолокация қатесі мен көмек карта алдында көрінеді');

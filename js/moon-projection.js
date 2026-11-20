@@ -32,8 +32,12 @@ export function projectMoon(position,frame,fov){
  const scale=Math.max(Math.abs(x)/.84,Math.abs(y)/.78,1);
  return {kind:'edge',x:x/scale,y:y/scale,angle:Math.atan2(y,x)/rad,message:`Көріністен тыс: ${Math.abs(x)>Math.abs(y)?(x>0?'оңға':'солға'):(y>0?'төмен':'жоғары')} бағытта.`};
 }
+// Reserve space for the caption and bearings outside the altitude grid.
+export function mapPoint(position,heading,width,height){
+ return {x:width*(.5+angleDelta(position.azimuth,heading)/360),y:64+(height-108)*(90-position.altitude)/180};
+}
 export function pathSegments(points,heading,width,height){
- const xy=p=>({x:width*(.5+angleDelta(p.azimuth,heading)/360),y:height*(90-p.altitude)/135,above:p.aboveHorizon,timestamp:p.timestamp});
+ const xy=p=>({...mapPoint(p,heading,width,height),above:p.aboveHorizon,timestamp:p.timestamp});
  const segments=[];let previous=null;
  for(const p of points){const current=xy(p);if(previous&&Math.abs(current.x-previous.x)<width/2)segments.push([previous,current]);previous=current;}
  return segments;

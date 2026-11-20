@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {validateObserver,wrap360,angleDelta,moonDetails,moonPosition,moonPath,riseSet,phaseName} from '../js/moon-astronomy.js';
 import {zonedParts,parseZoned,dayInterval,createTimeline,formatTime} from '../js/moon-time.js';
-import {skyVector,manualFrame,sensorFrame,frameHeading,rotateHeading,calibrationOffset,effectiveFov,projectMoon,pathSegments} from '../js/moon-projection.js';
+import {skyVector,manualFrame,sensorFrame,frameHeading,rotateHeading,calibrationOffset,effectiveFov,projectMoon,pathSegments,mapPoint} from '../js/moon-projection.js';
 import {createDevices} from '../js/moon-devices.js';
 const near=(a,b,tolerance=1e-8)=>assert.ok(Math.abs(a-b)<tolerance,`${a} ≈ ${b}`);
 test('observer validates blanks, nonfinite and bounds; optional elevation defaults to sea level',()=>{
@@ -38,6 +38,18 @@ test('trajectory samples actual inclusive timestamps and does not bridge panoram
  const p=moonPath(validateObserver(43,77),0,86400000,96);assert.equal(p.length,97);assert.equal(p[96].timestamp,86400000);assert.ok(p.every((v,i)=>v.timestamp===i*900000));
  const seam=[{azimuth:179,altitude:20,aboveHorizon:true},{azimuth:181,altitude:20,aboveHorizon:true},{azimuth:190,altitude:21,aboveHorizon:true}];
  const lines=pathSegments(seam,0,1000,400);assert.equal(lines.length,1);assert.ok(lines.every(([a,b])=>Math.abs(a.x-b.x)<500));
+});
+test('panorama plots the marker and path on the same altitude grid from zenith to nadir',()=>{
+ const points=[90,80,0,-60,-90].map(altitude=>({azimuth:32,altitude,aboveHorizon:altitude>=0}));
+ for(const [width,height] of [[320,390],[900,470]]){
+  const grid=points.map(p=>mapPoint(p,32,width,height));
+  assert.ok(grid[0].y>0&&grid.at(-1).y<height);
+  for(const [i,[a,b]] of pathSegments(points,32,width,height).entries()){
+   near(a.x,width/2);near(a.y,grid[i].y);near(b.y,grid[i+1].y);
+   assert.ok(a.y<b.y);
+  }
+  near(grid[2].y,(grid[0].y+grid.at(-1).y)/2);
+ }
 });
 test('UTC instant round trips in Kazakhstan and across midnight without double offset',()=>{
  const parsed=parseZoned('2026-11-18','00:30','Asia/Qyzylorda');assert.equal(new Date(parsed.timestamp).toISOString(),'2026-11-17T19:30:00.000Z');
