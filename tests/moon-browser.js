@@ -54,7 +54,19 @@ button.addEventListener('click',async()=>{
    click('#moon-now');assert(d().querySelector('#simulation-label').hidden,'Қазір режимінде симуляция белгісі өшеді');
    input('#moon-date','2026-11-17');input('#moon-time','18:00');d().querySelector('#moon-time-form').requestSubmit();
    const synthetic=d().createElement('canvas');synthetic.width=1920;synthetic.height=1080;synthetic.getContext('2d').fillRect(0,0,1920,1080);const generated=synthetic.captureStream(1);w.navigator.mediaDevices.getUserMedia=async()=>generated;
-   click('#enable-camera');await until(()=>snap().devices.camera&&!snap().devices.pending);assert(d().querySelector('#moon-video').videoWidth===1920,'Жасанды canvas бейнеағыны нақты video элементінде ойнатылды');assert(!d().querySelector('#moon-video').hidden,'Жасанды камера қосылғанда ғана video көрсетіледі');assert(snap().details.aboveHorizon&&snap().projection===null&&d().querySelector('#moon-marker').hidden&&d().querySelector('#moon-arrow').hidden,'Тірі камера бағыты белгісіз кезде маркер жоқ');input('#view-pitch',snap().details.altitude);input('#calibration-heading',snap().details.azimuth);click('#calibrate-heading');assert(snap().projection.kind==='inside'&&!d().querySelector('#moon-marker').hidden,'Қолмен тураланған камера Айды кадрда көрсетеді');click('#view-map');assert(generated.getTracks().every(t=>t.readyState==='ended'),'Картаға қайтуда жасанды бейненің барлық трегі тоқтады');
+   click('#enable-camera');await until(()=>snap().devices.camera&&!snap().devices.pending);assert(d().querySelector('#moon-video').videoWidth===1920,'Жасанды canvas бейнеағыны нақты video элементінде ойнатылды');assert(!d().querySelector('#moon-video').hidden,'Жасанды камера қосылғанда ғана video көрсетіледі');assert(snap().details.aboveHorizon&&snap().projection===null&&d().querySelector('#moon-marker').hidden&&d().querySelector('#moon-arrow').hidden,'Тірі камера бағыты белгісіз кезде маркер жоқ');input('#view-pitch',snap().details.altitude);input('#calibration-heading',snap().details.azimuth);click('#calibrate-heading');assert(snap().projection.kind==='inside'&&!d().querySelector('#moon-marker').hidden,'Қолмен тураланған камера Айды кадрда көрсетеді');assert(d().querySelector('#moon-sighting').hidden,'Симуляция кезінде тірі Ай бойынша туралау жасырын');
+   const realNow=w.Date.now;
+   try{
+    const instant=snap().timestamp;w.Date.now=()=>instant;click('#moon-now');
+    assert(d().querySelector('#align-to-moon').disabled,'Туралау датчик көрсеткішін күтеді');
+    click('#enable-orientation');await until(()=>snap().devices.listening);w.dispatchEvent(reading);
+    assert(!d().querySelector('#moon-sighting').hidden&&!d().querySelector('#align-to-moon').disabled,'Тірі камера мен датчик дайын кезде Ай бойынша туралау қолжетімді');
+    click('#align-to-moon');
+    const p=snap().projection;assert(p.kind==='inside'&&Math.hypot(p.x,p.y)<1e-8,'Ай бойынша туралау маркерді екі осьте де ортаға келтіреді');
+    const turn=new w.Event('deviceorientation');Object.assign(turn,{alpha:250,beta:90,gamma:0,absolute:false});w.dispatchEvent(turn);
+    assert(Math.abs(snap().projection.x)>.05,'Телефон бұрылғанда белгі кадр ортасынан жылжиды');
+   }finally{w.Date.now=realNow;}
+   click('#view-map');assert(generated.getTracks().every(t=>t.readyState==='ended'),'Картаға қайтуда жасанды бейненің барлық трегі тоқтады');
    w.navigator.mediaDevices.getUserMedia=original;assert(!snap().devices.listening&&!snap().devices.camera&&!d().querySelector('#sky-map').hidden,'Картаға қайту барлық құрылғы ресурсын тоқтатады');assert(calls===1&&stops===0,'Физикалық камера ашылған жоқ');
    Object.defineProperty(w.navigator,'geolocation',{configurable:true,value:{getCurrentPosition(_ok,fail){fail({code:1});}}});click('#locate-observer');assert(d().querySelector('#location-status').textContent.includes('рұқсат берілмеді'),'Жасанды геолокация тыйымында қолмен орын енгізу қалады');
    assert(!d().querySelector('#location-help').hidden&&d().querySelector('.observer-prompt').contains(d().querySelector('#location-status')),'Геолокация қатесі мен көмек карта алдында көрінеді');

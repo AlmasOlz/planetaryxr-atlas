@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {validateObserver,wrap360,angleDelta,moonDetails,moonPosition,moonPath,riseSet,phaseName} from '../js/moon-astronomy.js';
 import {zonedParts,parseZoned,dayInterval,createTimeline,formatTime} from '../js/moon-time.js';
-import {skyVector,manualFrame,sensorFrame,frameHeading,rotateHeading,calibrationOffset,effectiveFov,projectMoon,pathSegments,mapPoint} from '../js/moon-projection.js';
+import {skyVector,manualFrame,sensorFrame,frameHeading,moonAlignment,rotateHeading,calibrationOffset,effectiveFov,projectMoon,pathSegments,mapPoint} from '../js/moon-projection.js';
 import {createDevices} from '../js/moon-devices.js';
 const near=(a,b,tolerance=1e-8)=>assert.ok(Math.abs(a-b)<tolerance,`${a} ≈ ${b}`);
 test('observer validates blanks, nonfinite and bounds; optional elevation defaults to sea level',()=>{
@@ -82,6 +82,16 @@ test('rear camera W3C matrix uses full alpha/beta/gamma, screen rotation changes
 });
 test('calibration rotates a relative reference to known true bearing with wrap',()=>{
  const raw=manualFrame(359,30),correction=calibrationOffset(raw,1);near(correction,2);const calibrated=rotateHeading(raw,correction);near(frameHeading(calibrated),1);near(calibrated.forward[2],.5);
+});
+test('sighting the Moon corrects yaw and elevation, preserves camera roll and follows later turns',()=>{
+ const target={azimuth:190.8,altitude:43.1,aboveHorizon:true},fov=effectiveFov(65,400,800);
+ const raw=manualFrame(179.1,38.9),rolled={forward:raw.forward,right:raw.up,up:raw.right.map(v=>-v)};
+ const align=moonAlignment(rolled,target),corrected=align(rolled),p=projectMoon(target,corrected,fov);
+ near(p.x,0);near(p.y,0);
+ corrected.right.forEach((v,i)=>near(v,manualFrame(target.azimuth,target.altitude).up[i]));
+ const turned=projectMoon(target,align(manualFrame(200,38.9)),fov);
+ assert.ok(turned.x<0);
+ near(projectMoon(target,align(rolled),fov).x,0);
 });
 test('camera perspective handles roll, cover crop, edge, behind and below without false marker',()=>{
  const frame=manualFrame(0,20),fov=effectiveFov(65,400,800,1920,1080),pos={azimuth:0,altitude:20,aboveHorizon:true};

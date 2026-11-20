@@ -1,7 +1,7 @@
 import {$,status} from './common.js';
-import {validateObserver,moonDetails,moonPath,riseSet,wrap360,angleDelta} from './moon-astronomy.js';
+import {validateObserver,moonDetails,moonPosition,moonPath,riseSet,wrap360,angleDelta} from './moon-astronomy.js';
 import {deviceZone,zonedParts,parseZoned,dayInterval,formatTime,createTimeline} from './moon-time.js';
-import {manualFrame,rotateHeading,frameHeading,calibrationOffset,effectiveFov,projectMoon,pathSegments,mapPoint} from './moon-projection.js';
+import {manualFrame,rotateHeading,frameHeading,framePitch,moonAlignment,calibrationOffset,effectiveFov,projectMoon,pathSegments,mapPoint} from './moon-projection.js';
 import {createDevices} from './moon-devices.js';
 import {createObserverLocator,geolocationAllowed,locationError} from './moon-location.js';
 
@@ -9,7 +9,7 @@ const timeline=createTimeline(),localZone=deviceZone(),canvas=$('#sky-map'),vide
 const listen=(target,event,fn)=>target.addEventListener(event,fn,{signal:abort.signal});
 const fmt=value=>new Intl.NumberFormat('kk-KZ',{maximumFractionDigits:1}).format(value);
 const setText=(selector,text)=>{const el=$(selector);if(el.textContent!==text)el.textContent=text;};
-let observer=null,source='',observerSource=null,locationState={status:'idle',errorCode:null},view='map',heading=0,pitch=0,fov=65,rawFrame=null,sensorAbsolute=false,calibrated=false,manualAligned=false,offset=0,details=null,path=[],events=null,cacheKey='',first=null,alive=true,timeDraft=false;
+let observer=null,source='',observerSource=null,locationState={status:'idle',errorCode:null},view='map',heading=0,pitch=0,fov=65,rawFrame=null,sensorAbsolute=false,alignment=null,manualAligned=false,details=null,path=[],events=null,cacheKey='',first=null,alive=true,timeDraft=false;
 const locator=createObserverLocator({geolocation:()=>navigator.geolocation,secure:window.isSecureContext,policyAllowed:geolocationAllowed(document),onState:state=>{
  if(!alive)return;locationState=state;if(state.status==='error')$('#location-help').open=true;renderLocation();
 },onLocation:result=>{
@@ -20,6 +20,7 @@ const locator=createObserverLocator({geolocation:()=>navigator.geolocation,secur
 }});
 function observerChanged(){
  resetActivity();
+ alignment=null;
  manualAligned=false;
  if(view==='map'){heading=moonDetails(timeline.state.timestamp,observer).azimuth;$('#view-heading').value=String(Math.round(heading)%360);}
  render();
@@ -34,24 +35,33 @@ function renderLocation(){
  const message=error?(locationState.message||locationError(locationState.errorCode)):locationState.status==='locating'?'Орныңды анықтауға рұқсат күтілуде…':locationState.status==='precise'?'Алғашқы сұрау орын анықтамады. Дәлірек орынды қайта іздеуде, 30 секундқа дейін күтуі мүмкін…':observerSource==='geolocation'?'Координаттар қолданылды. Ай бағыты, тууы/батуы және траектория осы орынға қайта есептелді.':observerSource==='manual'?'Бақылаушы орны қолданылды.':'Геолокация тек батырманы басқанда сұралады.';
  const el=$('#location-status');if(el.textContent!==message||el.classList.contains('error')!==error)status(el,message,error);
 }
-const devices=createDevices({video,onChange:(message,error)=>{status($('#device-status'),message,error);syncDeviceButtons();if(!devices.state.listening){rawFrame=null;calibrated=false;}renderOverlay();},onOrientation:reading=>{
- if(rawFrame&&sensorAbsolute!==reading.absolute)calibrated=false;
+const devices=createDevices({video,onChange:(message,error)=>{status($('#device-status'),message,error);syncDeviceButtons();if(!devices.state.listening){rawFrame=null;alignment=null;}renderOverlay();},onOrientation:reading=>{
+ if(rawFrame&&sensorAbsolute!==reading.absolute)alignment=null;
  rawFrame=reading.frame;sensorAbsolute=reading.absolute;
- $('#sensor-mode').textContent=calibrated?'Датчик · қолмен шынайы азимутқа тураланған, жуық':sensorAbsolute?'Абсолют датчик · солтүстік тірегі құрылғыға тәуелді, жуық':'Салыстырмалы датчик · шынайы азимутпен туралау қажет; әзірге қолмен';
+ $('#sensor-mode').textContent=alignment?'Датчик · қолмен шынайы азимутқа тураланған, жуық':sensorAbsolute?'Абсолют датчик · солтүстік тірегі құрылғыға тәуелді, жуық':'Салыстырмалы датчик · шынайы азимутпен туралау қажет; әзірге қолмен';
  renderOverlay();
 }});
 function syncDeviceButtons(){
  $('#enable-camera').disabled=devices.state.pending||devices.state.camera;
  $('#enable-orientation').disabled=devices.state.listening||devices.state.orientationPending;
 }
-function frame(){return rawFrame&&(sensorAbsolute||calibrated)?rotateHeading(rawFrame,calibrated?offset:0):manualFrame(heading,pitch);}
+function frame(){
+ if(rawFrame&&alignment)return alignment(rawFrame);
+ return rawFrame&&sensorAbsolute?rawFrame:manualFrame(heading,pitch);
+}
+function canSightMoon(){
+ return view==='camera'&&devices.state.camera&&!devices.state.pending&&timeline.state.mode==='now'&&details?.aboveHorizon;
+}
 function cameraProjection(){
  if(!details)return null;
- if(details.aboveHorizon&&devices.state.camera&&!(rawFrame&&(sensorAbsolute||calibrated))&&!manualAligned)return null;
+ if(details.aboveHorizon&&devices.state.camera&&!(rawFrame&&(sensorAbsolute||alignment))&&!manualAligned)return null;
  const rect=viewport.getBoundingClientRect();
  return projectMoon(details,frame(),effectiveFov(fov,rect.width,rect.height,video.videoWidth||rect.width,video.videoHeight||rect.height));
 }
 function renderOverlay(){
+ $('#moon-sighting').hidden=!canSightMoon();
+ $('#align-to-moon').disabled=!rawFrame||Date.now()-devices.state.lastReading>5000;
+ if(!alignment)setText('#sighting-status',rawFrame?'':'Туралау үшін «Датчиктерді қосу» батырмасын бас.');
  const marker=$('#moon-marker'),arrow=$('#moon-arrow');marker.hidden=true;arrow.hidden=true;
  if(view==='map'){
   video.hidden=true;
@@ -66,7 +76,7 @@ function renderOverlay(){
  $('#viewport-label').textContent=devices.state.camera?'Тікелей камера · жуық бағыттау':'Камера өшірулі · қолмен бағыттау алдын ала көрінісі';
  const basis=frame();
  setText('#heading-value',`${fmt(frameHeading(basis))}°`);
- setText('#pitch-value',`${fmt(Math.asin(Math.max(-1,Math.min(1,basis.forward[2])))*180/Math.PI)}°`);
+ setText('#pitch-value',`${fmt(framePitch(basis))}°`);
  const projection=cameraProjection();
  if(!projection){
   setText('#moon-guidance',observer?'Датчиктерді қос немесе «Камераны туралау» бөлімінде камера бағытын раста.':'Айдың бағытын көру үшін «Орнымды анықтау» батырмасын бас немесе координаттарды енгіз.');
@@ -131,7 +141,7 @@ function render(){
 function changeView(next){
  if(next!==view)manualAligned=false;
  view=next;const camera=next==='camera';
- if(!camera){devices.stop();rawFrame=null;calibrated=false;syncDeviceButtons();$('#sensor-mode').textContent='Қолмен туралау · жуық бағыт';}
+ if(!camera){devices.stop();rawFrame=null;alignment=null;syncDeviceButtons();$('#sensor-mode').textContent='Қолмен туралау · жуық бағыт';}
  for(const id of ['camera-controls','pitch-control','alignment-controls'])$('#'+id).hidden=!camera;
  canvas.hidden=camera;video.hidden=true;$('#map-controls').hidden=camera;$('#camera-reticle').hidden=true;
  $('#view-map').setAttribute('aria-pressed',String(!camera));$('#view-camera').setAttribute('aria-pressed',String(camera));
@@ -140,17 +150,27 @@ function changeView(next){
 listen($('#view-map'),'click',()=>changeView('map'));listen($('#view-camera'),'click',()=>changeView('camera'));
 listen($('#enable-camera'),'click',()=>{manualAligned=false;devices.startCamera();syncDeviceButtons();});
 listen($('#enable-orientation'),'click',()=>{manualAligned=false;devices.startOrientation();syncDeviceButtons();});
-listen($('#disable-devices'),'click',()=>{devices.stop();rawFrame=null;calibrated=false;syncDeviceButtons();$('#sensor-mode').textContent='Қолмен туралау · жуық бағыт';status($('#device-status'),'Камера мен датчиктер өшірілді.');renderOverlay();});
+listen($('#disable-devices'),'click',()=>{devices.stop();rawFrame=null;alignment=null;syncDeviceButtons();$('#sensor-mode').textContent='Қолмен туралау · жуық бағыт';status($('#device-status'),'Камера мен датчиктер өшірілді.');renderOverlay();});
 listen(video,'loadedmetadata',renderOverlay);
+listen($('#align-to-moon'),'click',()=>{
+ if(!canSightMoon()||!rawFrame||Date.now()-devices.state.lastReading>5000)return;
+ const target=moonPosition(Date.now(),observer);
+ if(!target.aboveHorizon)return;
+ alignment=moonAlignment(rawFrame,target);
+ setText('#sighting-status','Ай бойынша тураланды. Телефонды бұрып, Айға қайта бағыттап тексер.');
+ setText('#sensor-mode','Датчик · Ай бойынша тураланған, жуық');
+ renderOverlay();
+});
 listen($('#calibrate-heading'),'click',()=>{
  const value=$('#calibration-heading').value,n=Number(value);
  if(value===''||!Number.isFinite(n)||n<0||n>360){status($('#device-status'),'Шынайы азимутты 0°–360° аралығында енгіз.',true);return;}
- if(rawFrame){offset=calibrationOffset(rawFrame,n);calibrated=true;$('#sensor-mode').textContent='Датчик · қолмен шынайы азимутқа тураланған, жуық';}
+ setText('#sighting-status','');
+ if(rawFrame){const offset=calibrationOffset(rawFrame,n);alignment=reading=>rotateHeading(reading,offset);$('#sensor-mode').textContent='Датчик · қолмен шынайы азимутқа тураланған, жуық';}
  else{heading=wrap360(n);manualAligned=true;$('#view-heading').value=String(heading);$('#sensor-mode').textContent='Қолмен тураланған · азимут пен еңкеюді өзің өзгерт';}
  status($('#device-status'),'Белгілі шынайы азимутпен тураланды. Көрініс әлі де жуық.');render();
 });
 for(const [id,set]of [['view-heading',v=>heading=v],['view-pitch',v=>pitch=v]])listen($('#'+id),'input',event=>{
- set(Number(event.target.value));if(view==='camera'){devices.stopOrientation();rawFrame=null;calibrated=false;syncDeviceButtons();$('#sensor-mode').textContent='Қолмен туралау · жуық бағыт';}render();
+ set(Number(event.target.value));if(view==='camera'){devices.stopOrientation();rawFrame=null;alignment=null;syncDeviceButtons();$('#sensor-mode').textContent='Қолмен туралау · жуық бағыт';}render();
 });
 listen($('#camera-fov'),'input',event=>{fov=Number(event.target.value);$('#fov-value').textContent=`${fov}°`;renderOverlay();});
 listen($('#show-path'),'change',drawMap);listen($('#center-moon'),'click',()=>{heading=details.azimuth;$('#view-heading').value=String(Math.round(heading)%360);render();});
@@ -186,10 +206,10 @@ const timer=setInterval(()=>{
  if(!alive||document.hidden){lastTick=performance.now();return;}
  const now=performance.now(),elapsed=now-lastTick;lastTick=now;const before=timeline.state;
  timeline.tick(elapsed);
- if(devices.state.listening&&devices.state.lastReading&&Date.now()-devices.state.lastReading>5000){devices.stopOrientation();rawFrame=null;calibrated=false;syncDeviceButtons();$('#sensor-mode').textContent='Датчик дерегі ескірді · қолмен туралау';status($('#device-status'),'Датчик дерегі ескірді. Қайта қос немесе қолмен турала.',true);}
+ if(devices.state.listening&&devices.state.lastReading&&Date.now()-devices.state.lastReading>5000){devices.stopOrientation();rawFrame=null;alignment=null;syncDeviceButtons();$('#sensor-mode').textContent='Датчик дерегі ескірді · қолмен туралау';status($('#device-status'),'Датчик дерегі ескірді. Қайта қос немесе қолмен турала.',true);}
  if(before.playing||timeline.state.mode==='now'&&now-lastRender>=1000){lastRender=now;render();}
 },250);
-listen(document,'visibilitychange',()=>{if(document.hidden){devices.stop();rawFrame=null;calibrated=false;syncDeviceButtons();if(timeline.state.playing)timeline.play();status($('#device-status'),'Бет жасырылғанда камера мен датчиктер өшірілді.');renderOverlay();}});
+listen(document,'visibilitychange',()=>{if(document.hidden){devices.stop();rawFrame=null;alignment=null;syncDeviceButtons();if(timeline.state.playing)timeline.play();status($('#device-status'),'Бет жасырылғанда камера мен датчиктер өшірілді.');renderOverlay();}});
 listen(window,'pagehide',()=>{alive=false;locator.dispose();clearInterval(timer);resize.disconnect();devices.dispose();abort.abort();});
 // Read-only diagnostics support reproducible browser checks; no permissions or learning events.
 window.planetaryMoon={snapshot:()=>({observer:observer?{...observer}:null,observerSource,location:locator.state,...timeline.state,details:details?{...details}:null,events:events?{...events}:null,path:path.map(p=>({...p})),view,heading,pitch,fov,devices:devices.state,projection:cameraProjection()})};

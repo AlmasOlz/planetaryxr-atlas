@@ -15,6 +15,11 @@
     <span id="viewport-label" class="sky-caption">Аспан картасы · есептелген орын</span><span id="simulation-label" class="simulation-label" hidden>Уақытты зерттеу · камера өшірулі</span>
    </div>
    <p id="moon-guidance" class="moon-guidance" role="status" aria-live="polite"></p>
+   <div id="moon-sighting" hidden>
+    <p class="moon-note" id="sighting-help">Нақты Айды кадр ортасындағы «+» белгісіне келтір. Телефонды сол қалыпта ұстап, батырманы бас.</p>
+    <button id="align-to-moon" aria-describedby="sighting-help">Ай бойынша туралау</button>
+    <p id="sighting-status" class="status" role="status"></p>
+   </div>
    <div class="row map-controls" id="map-controls"><button id="center-moon" class="small">Ай бағытына қарау</button><label class="check-label"><input type="checkbox" id="show-path" checked> Тәуліктік траектория</label><span class="muted">Бағытты өзгерту үшін картаны сүйре.</span></div>
    <div class="direction-controls"><label>Көру азимуты <output id="heading-value">0°</output><input id="view-heading" type="range" min="0" max="359" step="1" value="0"></label><label id="pitch-control" hidden>Көру еңкеюі <output id="pitch-value">0°</output><input id="view-pitch" type="range" min="-90" max="90" step="1" value="0"></label></div>
    <details id="alignment-controls" hidden><summary>Камераны туралау және көру бұрышы</summary><p>Телефонның артқы камерасын белгілі бағытқа қарат. Датчиксіз қолдансаң, камераның еңкеюін сырғытпамен қой да, төмендегі батырмамен азимутты раста. Телефонды бұрған сайын мәндерді жаңарт. Шынайы солтүстікке бағыттасаң, 0° енгіз. Магниттік компас ауытқуын ескер; бұл бағдарлама оны автоматты есептемейді.</p><div class="row"><label>Белгілі шынайы азимут, °<input id="calibration-heading" type="number" min="0" max="360" step="0.1" value="0"></label><button id="calibrate-heading">Осы бағытпен туралау</button></div><label class="fov-control">Камера кадрының болжамды көлденең бұрышы <output id="fov-value">65°</output><input id="camera-fov" type="range" min="35" max="110" value="65"></label><p>Көру бұрышы — болжам. Кадрдың қиюы ескеріледі, бірақ линза бұрмалануы мен оптикалық калибрлеу жоқ. Пиксель дәлдігіне кепілдік берілмейді.</p></details>

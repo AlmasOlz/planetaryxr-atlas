@@ -11,6 +11,18 @@ export function rotateHeading(frame,degrees){
 }
 export const frameHeading=frame=>wrap360(Math.atan2(frame.forward[0],frame.forward[1])/rad);
 export const calibrationOffset=(frame,trueHeading)=>angleDelta(trueHeading,frameHeading(frame));
+export const framePitch=frame=>Math.asin(Math.max(-1,Math.min(1,frame.forward[2])))/rad;
+// The user sights the Moon through the centre crosshair. Keep the measured
+// roll and apply this fixed rotation to subsequent sensor frames.
+export function moonAlignment(measured,position){
+ const from=manualFrame(frameHeading(measured),framePitch(measured));
+ const to=manualFrame(position.azimuth,position.altitude);
+ function rotate(v){
+  const x=dot(v,from.right),y=dot(v,from.up),z=dot(v,from.forward);
+  return to.forward.map((_,i)=>x*to.right[i]+y*to.up[i]+z*to.forward[i]);
+ }
+ return frame=>({right:rotate(frame.right),up:rotate(frame.up),forward:rotate(frame.forward)});
+}
 export function sensorFrame({alpha,beta,gamma},screenAngle=0){
  if(![alpha,beta,gamma,screenAngle].every(Number.isFinite))return null;
  const a=alpha*rad,b=beta*rad,g=gamma*rad,cA=Math.cos(a),sA=Math.sin(a),cB=Math.cos(b),sB=Math.sin(b),cG=Math.cos(g),sG=Math.sin(g);
