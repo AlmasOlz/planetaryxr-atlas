@@ -3,6 +3,7 @@ import {validateObserver,moonDetails,moonPosition,moonPath,riseSet,wrap360,angle
 import {deviceZone,zonedParts,parseZoned,dayInterval,formatTime,createTimeline} from './moon-time.js';
 import {manualFrame,rotateHeading,frameHeading,framePitch,moonAlignment,calibrationOffset,effectiveFov,projectMoon,pathSegments,mapPoint} from './moon-projection.js';
 import {createDevices} from './moon-devices.js';
+import {createDiskTracker} from './moon-image.js';
 import {createObserverLocator,geolocationAllowed,locationError} from './moon-location.js';
 
 const timeline=createTimeline(),localZone=deviceZone(),canvas=$('#sky-map'),video=$('#moon-video'),viewport=$('#sky-viewport'),context=canvas.getContext('2d'),abort=new AbortController();
@@ -19,6 +20,7 @@ const locator=createObserverLocator({geolocation:()=>navigator.geolocation,secur
  observerChanged();
 }});
 function observerChanged(){
+ disk.clear();
  resetActivity();
  alignment=null;
  manualAligned=false;
@@ -52,14 +54,25 @@ function frame(){
 function canSightMoon(){
  return view==='camera'&&devices.state.camera&&!devices.state.pending&&timeline.state.mode==='now'&&details?.aboveHorizon;
 }
-function cameraProjection(){
+function cameraFov(){
+ const rect=viewport.getBoundingClientRect();
+ return effectiveFov(fov,rect.width,rect.height,video.videoWidth||rect.width,video.videoHeight||rect.height);
+}
+function cameraProjection(lens=cameraFov()){
  if(!details)return null;
  if(details.aboveHorizon&&devices.state.camera&&!(rawFrame&&(sensorAbsolute||alignment))&&!manualAligned)return null;
- const rect=viewport.getBoundingClientRect();
- return projectMoon(details,frame(),effectiveFov(fov,rect.width,rect.height,video.videoWidth||rect.width,video.videoHeight||rect.height));
+ return projectMoon(details,frame(),lens);
 }
+const disk=createDiskTracker(video,viewport,()=>{
+ const lens=cameraFov();
+ return {projected:cameraProjection(lens),tanH:lens.tanH};
+},renderOverlay);
+let missedTapUntil=0;
 function renderOverlay(){
- $('#moon-sighting').hidden=!canSightMoon();
+ const liveSighting=!!canSightMoon();
+ disk.setActive(liveSighting);
+ if(!liveSighting)missedTapUntil=0;
+ $('#moon-sighting').hidden=!liveSighting;
  $('#align-to-moon').disabled=!rawFrame||Date.now()-devices.state.lastReading>5000;
  if(!alignment)setText('#sighting-status',rawFrame?'':'Туралау үшін «Датчиктерді қосу» батырмасын бас.');
  const marker=$('#moon-marker'),arrow=$('#moon-arrow');marker.hidden=true;arrow.hidden=true;
@@ -77,12 +90,23 @@ function renderOverlay(){
  const basis=frame();
  setText('#heading-value',`${fmt(frameHeading(basis))}°`);
  setText('#pitch-value',`${fmt(framePitch(basis))}°`);
- const projection=cameraProjection();
- if(!projection){
-  setText('#moon-guidance',observer?'Датчиктерді қос немесе «Камераны туралау» бөлімінде камера бағытын раста.':'Айдың бағытын көру үшін «Орнымды анықтау» батырмасын бас немесе координаттарды енгіз.');
+ const spot=disk.point;
+ marker.classList.toggle('image-spot',!!spot);
+ if(spot){
+  marker.hidden=false;marker.style.left=`${50+spot.x*50}%`;marker.style.top=`${50+spot.y*50}%`;
+  marker.style.transform='translate(-50%,-50%)';
+  setText('#moon-guidance',disk.confirmed?'Сақина кадрда өзің таңдаған жарық нысанды қадағалап тұр.':'Сақина есептелген бағыт маңындағы жарық дақты көрсетеді. Ай болса, оны түртіп раста.');
   return;
  }
- setText('#moon-guidance',projection.message);
+ const projection=cameraProjection();
+ const missedTap=liveSighting&&performance.now()<missedTapUntil;
+ const missMessage='Түрткен жерде жеке жарық дақ ажыратылмады. Ай анық көрінгенде қайта түрт.';
+ if(!projection){
+  setText('#moon-guidance',missedTap?missMessage:observer?'Бағыттау үшін датчиктерді қос немесе камераны қолмен турала. Ай кадрда көрінсе, оны түрт.':'Айдың бағытын көру үшін «Орнымды анықтау» батырмасын бас немесе координаттарды енгіз.');
+  return;
+ }
+ const guidance=liveSighting&&projection.kind==='inside'?'Үзік сақина — есептелген бағыт. Ай кадрда көрінсе, бейнедегі Айды түрт.':projection.message;
+ setText('#moon-guidance',missedTap?missMessage:guidance);
  if(projection.kind==='inside'||projection.kind==='edge'){
   const el=projection.kind==='inside'?marker:arrow;el.hidden=false;el.style.left=`${50+projection.x*50}%`;el.style.top=`${50+projection.y*50}%`;
   el.style.transform=`translate(-50%,-50%)${projection.kind==='edge'?` rotate(${projection.angle}deg)`:''}`;
@@ -152,6 +176,13 @@ listen($('#enable-camera'),'click',()=>{manualAligned=false;devices.startCamera(
 listen($('#enable-orientation'),'click',()=>{manualAligned=false;devices.startOrientation();syncDeviceButtons();});
 listen($('#disable-devices'),'click',()=>{devices.stop();rawFrame=null;alignment=null;syncDeviceButtons();$('#sensor-mode').textContent='Қолмен туралау · жуық бағыт';status($('#device-status'),'Камера мен датчиктер өшірілді.');renderOverlay();});
 listen(video,'loadedmetadata',renderOverlay);
+listen(video,'click',event=>{
+ if(!canSightMoon())return;
+ const rect=video.getBoundingClientRect();
+ const found=disk.select(2*(event.clientX-rect.left)/rect.width-1,2*(event.clientY-rect.top)/rect.height-1);
+ missedTapUntil=found?0:performance.now()+2500;
+ renderOverlay();
+});
 listen($('#align-to-moon'),'click',()=>{
  if(!canSightMoon()||!rawFrame||Date.now()-devices.state.lastReading>5000)return;
  const target=moonPosition(Date.now(),observer);
@@ -210,7 +241,7 @@ const timer=setInterval(()=>{
  if(before.playing||timeline.state.mode==='now'&&now-lastRender>=1000){lastRender=now;render();}
 },250);
 listen(document,'visibilitychange',()=>{if(document.hidden){devices.stop();rawFrame=null;alignment=null;syncDeviceButtons();if(timeline.state.playing)timeline.play();status($('#device-status'),'Бет жасырылғанда камера мен датчиктер өшірілді.');renderOverlay();}});
-listen(window,'pagehide',()=>{alive=false;locator.dispose();clearInterval(timer);resize.disconnect();devices.dispose();abort.abort();});
+listen(window,'pagehide',()=>{alive=false;disk.setActive(false);locator.dispose();clearInterval(timer);resize.disconnect();devices.dispose();abort.abort();});
 // Read-only diagnostics support reproducible browser checks; no permissions or learning events.
 window.planetaryMoon={snapshot:()=>({observer:observer?{...observer}:null,observerSource,location:locator.state,...timeline.state,details:details?{...details}:null,events:events?{...events}:null,path:path.map(p=>({...p})),view,heading,pitch,fov,devices:devices.state,projection:cameraProjection()})};
 render();document.body.dataset.ready='moon';

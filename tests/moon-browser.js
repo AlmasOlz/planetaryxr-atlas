@@ -53,7 +53,7 @@ button.addEventListener('click',async()=>{
    input('#moon-time','00:00');d().querySelector('#moon-time-form').requestSubmit();assert(!snap().details.aboveHorizon&&snap().projection.kind==='below'&&d().querySelector('#moon-marker').hidden&&d().querySelector('#moon-arrow').hidden,'Көкжиектен төмен: маркер мен жебе жасырылды');assert(d().querySelector('#moon-guidance').textContent==='Ай көкжиектен төмен','Көкжиек туралы нақты қазақша хабарлама');
    click('#moon-now');assert(d().querySelector('#simulation-label').hidden,'Қазір режимінде симуляция белгісі өшеді');
    input('#moon-date','2026-11-17');input('#moon-time','18:00');d().querySelector('#moon-time-form').requestSubmit();
-   const synthetic=d().createElement('canvas');synthetic.width=1920;synthetic.height=1080;synthetic.getContext('2d').fillRect(0,0,1920,1080);const generated=synthetic.captureStream(1);w.navigator.mediaDevices.getUserMedia=async()=>generated;
+   const synthetic=d().createElement('canvas');synthetic.width=1920;synthetic.height=1080;synthetic.getContext('2d').fillRect(0,0,1920,1080);const generated=synthetic.captureStream(30);w.navigator.mediaDevices.getUserMedia=async()=>generated;
    click('#enable-camera');await until(()=>snap().devices.camera&&!snap().devices.pending);assert(d().querySelector('#moon-video').videoWidth===1920,'Жасанды canvas бейнеағыны нақты video элементінде ойнатылды');assert(!d().querySelector('#moon-video').hidden,'Жасанды камера қосылғанда ғана video көрсетіледі');assert(snap().details.aboveHorizon&&snap().projection===null&&d().querySelector('#moon-marker').hidden&&d().querySelector('#moon-arrow').hidden,'Тірі камера бағыты белгісіз кезде маркер жоқ');input('#view-pitch',snap().details.altitude);input('#calibration-heading',snap().details.azimuth);click('#calibrate-heading');assert(snap().projection.kind==='inside'&&!d().querySelector('#moon-marker').hidden,'Қолмен тураланған камера Айды кадрда көрсетеді');assert(d().querySelector('#moon-sighting').hidden,'Симуляция кезінде тірі Ай бойынша туралау жасырын');
    const realNow=w.Date.now;
    try{
@@ -63,6 +63,29 @@ button.addEventListener('click',async()=>{
     assert(!d().querySelector('#moon-sighting').hidden&&!d().querySelector('#align-to-moon').disabled,'Тірі камера мен датчик дайын кезде Ай бойынша туралау қолжетімді');
     click('#align-to-moon');
     const p=snap().projection;assert(p.kind==='inside'&&Math.hypot(p.x,p.y)<1e-8,'Ай бойынша туралау маркерді екі осьте де ортаға келтіреді');
+    const rect=d().querySelector('#moon-video').getBoundingClientRect(),marker=d().querySelector('#moon-marker');
+    const cover=Math.max(rect.width/synthetic.width,rect.height/synthetic.height),ctx=synthetic.getContext('2d');
+    let lights=[[.41,.47]];
+    const paint=w.setInterval(()=>{
+     ctx.fillStyle='black';ctx.fillRect(0,0,synthetic.width,synthetic.height);
+     ctx.fillStyle='white';
+     for(const [x,y] of lights){
+      ctx.beginPath();ctx.arc(synthetic.width/2+(x-.5)*rect.width/cover,synthetic.height/2+(y-.5)*rect.height/cover,4/cover,0,2*Math.PI);ctx.fill();
+     }
+    },35);
+    const at=(x,y)=>marker.classList.contains('image-spot')&&Math.abs(parseFloat(marker.style.left)/100-x)<.006&&Math.abs(parseFloat(marker.style.top)/100-y)<.006;
+    try{
+     await until(()=>at(.41,.47));
+     assert(true,'Сақина есептелген орталықтан ығысқан бейне дискісіне дәл түсті');
+     lights=[[.42,.46]];await until(()=>at(.42,.46));
+     lights=[];await until(()=>!marker.classList.contains('image-spot'));
+     lights=[[.41,.47],[.55,.49]];await delay(400);
+     assert(!marker.classList.contains('image-spot'),'Екі жарық нысан болса, автоматты растау жоқ');
+     d().querySelector('#moon-video').dispatchEvent(new w.MouseEvent('click',{clientX:rect.left+.41*rect.width,clientY:rect.top+.47*rect.height,bubbles:true}));
+     await until(()=>at(.41,.47));
+     assert(d().querySelector('#moon-guidance').textContent.includes('өзің таңдаған'),'Түрту арқылы кадрдағы екі нысанның біреуі таңдалды');
+     lights=[];await until(()=>!marker.classList.contains('image-spot'));
+    }finally{w.clearInterval(paint);}
     const turn=new w.Event('deviceorientation');Object.assign(turn,{alpha:250,beta:90,gamma:0,absolute:false});w.dispatchEvent(turn);
     assert(Math.abs(snap().projection.x)>.05,'Телефон бұрылғанда белгі кадр ортасынан жылжиды');
    }finally{w.Date.now=realNow;}
