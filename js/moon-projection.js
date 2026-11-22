@@ -12,10 +12,15 @@ export function rotateHeading(frame,degrees){
 export const frameHeading=frame=>wrap360(Math.atan2(frame.forward[0],frame.forward[1])/rad);
 export const calibrationOffset=(frame,trueHeading)=>angleDelta(trueHeading,frameHeading(frame));
 export const framePitch=frame=>Math.asin(Math.max(-1,Math.min(1,frame.forward[2])))/rad;
-// The user sights the Moon through the centre crosshair. Keep the measured
-// roll and apply this fixed rotation to subsequent sensor frames.
-export function moonAlignment(measured,position){
- const from=manualFrame(frameHeading(measured),framePitch(measured));
+// A confirmed image point defines a ray through the cropped video frame.
+// Centre-crosshair calibration uses the optical axis directly.
+export function moonAlignment(measured,position,spot,lens){
+ let ray=measured.forward;
+ if(spot){
+  const x=spot.x*lens.tanH,y=-spot.y*lens.tanV,length=Math.hypot(1,x,y);
+  ray=ray.map((v,i)=>(v+x*measured.right[i]+y*measured.up[i])/length);
+ }
+ const from=manualFrame(frameHeading({forward:ray}),framePitch({forward:ray}));
  const to=manualFrame(position.azimuth,position.altitude);
  function rotate(v){
   const x=dot(v,from.right),y=dot(v,from.up),z=dot(v,from.forward);
@@ -31,16 +36,18 @@ export function sensorFrame({alpha,beta,gamma},screenAngle=0){
  const c=Math.cos(screenAngle*rad),s=Math.sin(screenAngle*rad);
  return {right:x.map((v,i)=>v*c-y[i]*s),up:x.map((v,i)=>v*s+y[i]*c),forward:z.map(v=>-v)};
 }
-export function effectiveFov(horizontal,width,height,videoWidth=width,videoHeight=height){
- const scale=Math.max(width/videoWidth,height/videoHeight),tan=Math.tan(horizontal*rad/2);
- return {tanH:tan*width/(videoWidth*scale),tanV:tan*height/(videoWidth*scale)};
+export function effectiveFov(longSideDegrees,width,height,videoWidth=width,videoHeight=height){
+ const scale=Math.max(width/videoWidth,height/videoHeight);
+ const longSide=Math.max(videoWidth,videoHeight)*scale;
+ const tan=Math.tan(longSideDegrees*rad/2);
+ return {tanH:tan*width/longSide,tanV:tan*height/longSide};
 }
 export function projectMoon(position,frame,fov){
  if(!position.aboveHorizon)return {kind:'below',message:'Ай көкжиектен төмен'};
  const v=skyVector(position.azimuth,position.altitude),depth=dot(v,frame.forward),right=dot(v,frame.right),up=dot(v,frame.up);
  if(depth<=0)return {kind:'behind',message:`Ай артыңда: ${angleDelta(position.azimuth,frameHeading(frame))>=0?'оңға':'солға'} бұрыл.`};
  const x=right/(depth*fov.tanH),y=-up/(depth*fov.tanV);
- if(Math.abs(x)<=.88&&Math.abs(y)<=.82)return {kind:'inside',x,y,message:'Ай осы бағытта · есептелген орын'};
+ if(Math.abs(x)<=1&&Math.abs(y)<=1)return {kind:'inside',x,y,message:'Ай осы бағытта · есептелген орын'};
  const scale=Math.max(Math.abs(x)/.84,Math.abs(y)/.78,1);
  return {kind:'edge',x:x/scale,y:y/scale,angle:Math.atan2(y,x)/rad,message:`Көріністен тыс: ${Math.abs(x)>Math.abs(y)?(x>0?'оңға':'солға'):(y>0?'төмен':'жоғары')} бағытта.`};
 }

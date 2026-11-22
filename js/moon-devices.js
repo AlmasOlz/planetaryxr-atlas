@@ -20,9 +20,18 @@ export function createDevices({host=window,media=navigator.mediaDevices,video,on
  const publish=()=>{if(latest)onOrientation({frame:sensorFrame(latest,screenAngle()),absolute:latest.absolute===true,screenAngle:screenAngle()});};
  const screenChanged=()=>publish();
  function reading(event){
-  if(!listening||![event.alpha,event.beta,event.gamma].every(Number.isFinite))return;
+  if(!listening)return;
+  if(![event.alpha,event.beta,event.gamma].every(Number.isFinite)){
+   // A quiet device may be stationary. Only invalidate a published pose
+   // when its own event source explicitly loses the required angles.
+   if(latest?.type===event.type){
+    stopOrientation();
+    changed('Датчик бағытты бере алмады. Қайта қос немесе қолмен турала.',true);
+   }
+   return;
+  }
   const now=Date.now();if(event.absolute)absoluteAt=now;else if(absoluteAt&&now-absoluteAt<1000)return;
-  latest={alpha:event.alpha,beta:event.beta,gamma:event.gamma,absolute:event.absolute===true};lastReading=now;
+  latest={type:event.type,alpha:event.alpha,beta:event.beta,gamma:event.gamma,absolute:event.absolute===true};lastReading=now;
   if(timeout!==null)host.clearTimeout(timeout);timeout=null;publish();
  }
  return {

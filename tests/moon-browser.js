@@ -63,6 +63,9 @@ button.addEventListener('click',async()=>{
     assert(!d().querySelector('#moon-sighting').hidden&&!d().querySelector('#align-to-moon').disabled,'Тірі камера мен датчик дайын кезде Ай бойынша туралау қолжетімді');
     click('#align-to-moon');
     const p=snap().projection;assert(p.kind==='inside'&&Math.hypot(p.x,p.y)<1e-8,'Ай бойынша туралау маркерді екі осьте де ортаға келтіреді');
+    w.Date.now=()=>instant+6100;
+    await delay(500);
+    assert(snap().devices.listening&&!d().querySelector('#align-to-moon').disabled,'Телефон қозғалыссыз тұрғанда датчик пен туралау сақталады');
     const rect=d().querySelector('#moon-video').getBoundingClientRect(),marker=d().querySelector('#moon-marker');
     const cover=Math.max(rect.width/synthetic.width,rect.height/synthetic.height),ctx=synthetic.getContext('2d');
     let lights=[[.41,.47]];
@@ -85,6 +88,8 @@ button.addEventListener('click',async()=>{
      await until(()=>at(.41,.47));
      assert(d().querySelector('#moon-guidance').textContent.includes('өзің таңдаған'),'Түрту арқылы кадрдағы екі нысанның біреуі таңдалды');
      lights=[];await until(()=>!marker.classList.contains('image-spot'));
+     const fallback=snap().projection;
+     assert(fallback.kind==='inside'&&Math.abs(fallback.x+.18)<.012&&Math.abs(fallback.y+.06)<.012,'Бейне дискісі жоғалғанда есептелген белгі түртілген орынға қайтады');
     }finally{w.clearInterval(paint);}
     const turn=new w.Event('deviceorientation');Object.assign(turn,{alpha:250,beta:90,gamma:0,absolute:false});w.dispatchEvent(turn);
     assert(Math.abs(snap().projection.x)>.05,'Телефон бұрылғанда белгі кадр ортасынан жылжиды');

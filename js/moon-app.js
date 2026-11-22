@@ -37,7 +37,14 @@ function renderLocation(){
  const message=error?(locationState.message||locationError(locationState.errorCode)):locationState.status==='locating'?'Орныңды анықтауға рұқсат күтілуде…':locationState.status==='precise'?'Алғашқы сұрау орын анықтамады. Дәлірек орынды қайта іздеуде, 30 секундқа дейін күтуі мүмкін…':observerSource==='geolocation'?'Координаттар қолданылды. Ай бағыты, тууы/батуы және траектория осы орынға қайта есептелді.':observerSource==='manual'?'Бақылаушы орны қолданылды.':'Геолокация тек батырманы басқанда сұралады.';
  const el=$('#location-status');if(el.textContent!==message||el.classList.contains('error')!==error)status(el,message,error);
 }
-const devices=createDevices({video,onChange:(message,error)=>{status($('#device-status'),message,error);syncDeviceButtons();if(!devices.state.listening){rawFrame=null;alignment=null;}renderOverlay();},onOrientation:reading=>{
+const devices=createDevices({video,onChange:(message,error)=>{
+ status($('#device-status'),message,error);syncDeviceButtons();
+ if(!devices.state.listening){
+  if(rawFrame)setText('#sensor-mode','Қолмен туралау · жуық бағыт');
+  rawFrame=null;alignment=null;
+ }
+ renderOverlay();
+},onOrientation:reading=>{
  if(rawFrame&&sensorAbsolute!==reading.absolute)alignment=null;
  rawFrame=reading.frame;sensorAbsolute=reading.absolute;
  $('#sensor-mode').textContent=alignment?'Датчик · қолмен шынайы азимутқа тураланған, жуық':sensorAbsolute?'Абсолют датчик · солтүстік тірегі құрылғыға тәуелді, жуық':'Салыстырмалы датчик · шынайы азимутпен туралау қажет; әзірге қолмен';
@@ -73,7 +80,7 @@ function renderOverlay(){
  disk.setActive(liveSighting);
  if(!liveSighting)missedTapUntil=0;
  $('#moon-sighting').hidden=!liveSighting;
- $('#align-to-moon').disabled=!rawFrame||Date.now()-devices.state.lastReading>5000;
+ $('#align-to-moon').disabled=!rawFrame;
  if(!alignment)setText('#sighting-status',rawFrame?'':'Туралау үшін «Датчиктерді қосу» батырмасын бас.');
  const marker=$('#moon-marker'),arrow=$('#moon-arrow');marker.hidden=true;arrow.hidden=true;
  if(view==='map'){
@@ -176,20 +183,24 @@ listen($('#enable-camera'),'click',()=>{manualAligned=false;devices.startCamera(
 listen($('#enable-orientation'),'click',()=>{manualAligned=false;devices.startOrientation();syncDeviceButtons();});
 listen($('#disable-devices'),'click',()=>{devices.stop();rawFrame=null;alignment=null;syncDeviceButtons();$('#sensor-mode').textContent='Қолмен туралау · жуық бағыт';status($('#device-status'),'Камера мен датчиктер өшірілді.');renderOverlay();});
 listen(video,'loadedmetadata',renderOverlay);
+function alignSighting(spot){
+ if(!canSightMoon()||!rawFrame)return;
+ const target=moonPosition(Date.now(),observer);
+ if(!target.aboveHorizon)return;
+ alignment=moonAlignment(rawFrame,target,spot,cameraFov());
+ setText('#sighting-status','Ай бойынша тураланды. Телефонды бұрып, Айға қайта бағыттап тексер.');
+ setText('#sensor-mode','Датчик · Ай бойынша тураланған, жуық');
+}
 listen(video,'click',event=>{
  if(!canSightMoon())return;
  const rect=video.getBoundingClientRect();
  const found=disk.select(2*(event.clientX-rect.left)/rect.width-1,2*(event.clientY-rect.top)/rect.height-1);
+ if(found)alignSighting(disk.point);
  missedTapUntil=found?0:performance.now()+2500;
  renderOverlay();
 });
 listen($('#align-to-moon'),'click',()=>{
- if(!canSightMoon()||!rawFrame||Date.now()-devices.state.lastReading>5000)return;
- const target=moonPosition(Date.now(),observer);
- if(!target.aboveHorizon)return;
- alignment=moonAlignment(rawFrame,target);
- setText('#sighting-status','Ай бойынша тураланды. Телефонды бұрып, Айға қайта бағыттап тексер.');
- setText('#sensor-mode','Датчик · Ай бойынша тураланған, жуық');
+ alignSighting(null);
  renderOverlay();
 });
 listen($('#calibrate-heading'),'click',()=>{
@@ -237,7 +248,6 @@ const timer=setInterval(()=>{
  if(!alive||document.hidden){lastTick=performance.now();return;}
  const now=performance.now(),elapsed=now-lastTick;lastTick=now;const before=timeline.state;
  timeline.tick(elapsed);
- if(devices.state.listening&&devices.state.lastReading&&Date.now()-devices.state.lastReading>5000){devices.stopOrientation();rawFrame=null;alignment=null;syncDeviceButtons();$('#sensor-mode').textContent='Датчик дерегі ескірді · қолмен туралау';status($('#device-status'),'Датчик дерегі ескірді. Қайта қос немесе қолмен турала.',true);}
  if(before.playing||timeline.state.mode==='now'&&now-lastRender>=1000){lastRender=now;render();}
 },250);
 listen(document,'visibilitychange',()=>{if(document.hidden){devices.stop();rawFrame=null;alignment=null;syncDeviceButtons();if(timeline.state.playing)timeline.play();status($('#device-status'),'Бет жасырылғанда камера мен датчиктер өшірілді.');renderOverlay();}});

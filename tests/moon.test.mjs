@@ -93,6 +93,23 @@ test('sighting the Moon corrects yaw and elevation, preserves camera roll and fo
  assert.ok(turned.x<0);
  near(projectMoon(target,align(rolled),fov).x,0);
 });
+test('the lens spans the same long edge when a camera rotates between portrait and landscape',()=>{
+ const landscape=effectiveFov(65,800,450,1920,1080);
+ const portrait=effectiveFov(65,450,800,1080,1920);
+ near(landscape.tanH,portrait.tanV);near(landscape.tanV,portrait.tanH);
+ const pos={azimuth:30,altitude:0,aboveHorizon:true};
+ assert.equal(projectMoon(pos,manualFrame(),landscape).kind,'inside');
+ assert.equal(projectMoon({...pos,azimuth:33},manualFrame(),landscape).kind,'edge');
+});
+test('off-centre sighting at a measured pixel calibrates the projected ray through a cropped, rolled view',()=>{
+ const target={azimuth:1.2,altitude:43,aboveHorizon:true};
+ const lens=effectiveFov(65,395,440,1080,1920),measured=sensorFrame({alpha:20,beta:130,gamma:25},90);
+ for(const spot of [{x:-.42,y:.29},{x:.89,y:-.72},{x:0,y:0}]){
+  const aligned=moonAlignment(measured,target,spot,lens);
+  const pixel=projectMoon(target,aligned(measured),lens);
+  assert.equal(pixel.kind,'inside');near(pixel.x,spot.x);near(pixel.y,spot.y);
+ }
+});
 test('camera perspective handles roll, cover crop, edge, behind and below without false marker',()=>{
  const frame=manualFrame(0,20),fov=effectiveFov(65,400,800,1920,1080),pos={azimuth:0,altitude:20,aboveHorizon:true};
  const inside=projectMoon(pos,frame,fov);assert.equal(inside.kind,'inside');near(inside.x,0);near(inside.y,0);
@@ -137,6 +154,15 @@ test('orientation listener lifecycle: one set, screen transforms, relative flag,
  r.screen.angle=90;r.screen.dispatchEvent(new Event('change'));assert.equal(r.readings.at(-1).screenAngle,90);
  r.devices.stopOrientation();assert.equal(r.host.count,0);assert.equal(r.screen.count,0);r.host.dispatchEvent(event);assert.equal(r.readings.length,2);
  await r.devices.startOrientation();const timeout=[...r.timers.values()][0];timeout();assert.equal(r.host.count,0);assert.equal(r.devices.state.listening,false);assert.ok(r.messages.at(-1)[0].includes('дерек келмеді'));
+});
+test('an explicit loss of angles invalidates only the active orientation source',async()=>{
+ const r=rig();await r.devices.startOrientation();
+ const event=(type,angles)=>Object.assign(new Event(type),angles);
+ r.host.dispatchEvent(event('deviceorientationabsolute',{alpha:0,beta:90,gamma:0,absolute:true}));
+ const missing={alpha:null,beta:null,gamma:null};
+ r.host.dispatchEvent(event('deviceorientation',missing));assert.ok(r.devices.state.listening);
+ r.host.dispatchEvent(event('deviceorientationabsolute',missing));assert.equal(r.devices.state.listening,false);
+ assert.equal(r.host.count,0);assert.equal(r.devices.state.lastReading,0);
 });
 test('sensor permission requires activation, deduplicates pending requests and cannot attach after disposal',async()=>{
  const r=rig();let finish,calls=0;r.host.DeviceOrientationEvent.requestPermission=()=>{calls++;return new Promise(resolve=>finish=resolve);};
