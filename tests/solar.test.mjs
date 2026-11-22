@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import * as THREE from '../vendor/three.module.js';
 import {BY_ID} from '../js/data.js';
-import {PLANET_ORDER,SOLAR_PLANETS,SYSTEM_MARKER,ORBIT_RADII,orderFromSun,orderLabel,positionFor,simulationStep} from '../js/solar-data.js';
+import {PLANET_ORDER,SOLAR_PLANETS,SYSTEM_MARKER,ORBIT_RADII,ORBIT_COLORS,orbitPoint,orderFromSun,orderLabel,positionFor,simulationStep} from '../js/solar-data.js';
 import {AR_TARGETS,markerTitle} from '../js/ar-targets.js';
 import {buildSolarSystem} from '../js/solar-model.js';
-import {fullSystemPose,selectionGesture} from '../js/solar-view.js';
+import {fullSystemPose,ORBIT_VIEW_TILT,selectionGesture} from '../js/solar-view.js';
 function adapter(fail){
  const textures=[];
  class TextureLoader{load(url,done,_progress,error){queueMicrotask(()=>{if(url===fail){error();return;}const t=new THREE.Texture();let count=0;t.addEventListener('dispose',()=>count++);t.userData.disposalCount=()=>count;textures.push(t);done(t);});}}
@@ -20,8 +20,23 @@ test('Solar System uses the existing eight planets in the exact order, without m
 test('full-system tilted camera frames every planet and the Sun at phone and desktop aspect ratios',async()=>{
  const a=adapter(),system=await buildSolarSystem(a.library,{labels:false});
  try{for(const mode of ['orbits','order']){system.setMode(mode);for(const [width,height]of [[320,390],[390,430],[820,540],[1280,560]]){
-  const pose=fullSystemPose({width,height,radius:system.bounds().radius,mode}),camera=new THREE.PerspectiveCamera(42,width/height,.05,pose.far);camera.position.set(pose.x,pose.y,pose.z);camera.lookAt(0,0,0);camera.updateMatrixWorld();assert.ok(camera.position.y>0);
-  const s=system.snapshot();for(const xyz of [s.sun,...s.planets.map(p=>p.position)]){const v=new THREE.Vector3(...xyz).project(camera);assert.ok(Math.abs(v.x)<1&&Math.abs(v.y)<1&&v.z>-1&&v.z<1,`${width}x${height} ${mode} stays in frame`);}
+  const pose=fullSystemPose({width,height,mode}),camera=new THREE.PerspectiveCamera(42,width/height,.05,pose.far);camera.position.set(pose.x,pose.y,pose.z);camera.lookAt(0,0,0);camera.updateMatrixWorld();assert.ok(camera.position.y>0);
+  const project=(x,y,z)=>{
+   const point=new THREE.Vector3(x,y,z);
+   if(mode==='orbits')point.applyAxisAngle(new THREE.Vector3(0,0,1),ORBIT_VIEW_TILT);
+   return point.project(camera);
+  };
+  const s=system.snapshot();
+  const positions=[s.sun,...s.planets.map(p=>p.position)];
+  if(mode==='orbits'){
+   for(let i=0;i<8;i++)for(let step=0;step<64;step++){
+    const {x,y,z}=orbitPoint(i,step*Math.PI*2/64);
+    positions.push([x,y,z]);
+   }
+   const left=orbitPoint(7,Math.PI),right=orbitPoint(7,0);
+   assert.ok(project(left.x,left.y,left.z).y>project(right.x,right.y,right.z).y,'The orbital view slopes downward to the right');
+  }
+  for(const xyz of positions){const v=project(...xyz);assert.ok(Math.abs(v.x)<.97&&Math.abs(v.y)<.97&&v.z>-1&&v.z<1,`${width}x${height} ${mode} stays in frame`);}
  }}}finally{system.dispose();}
 });
 test('pointer selection accepts a tap, but suppresses drag, pinch, right-click and cancelled gestures',()=>{
@@ -33,8 +48,17 @@ test('pointer selection accepts a tap, but suppresses drag, pinch, right-click a
  gesture.begin(point(1,10,10));gesture.cancel();assert.equal(gesture.end(point(1,10,10)),false);
  gesture.begin(point(1,10,10));assert.equal(gesture.end(point(1,10,10)),true);
 });
-test('each orbit is centered on the Sun and circles increase outward',()=>{
- for(let i=0;i<8;i++){if(i)assert.ok(ORBIT_RADII[i]>ORBIT_RADII[i-1]);for(const time of [0,1,100]){const p=positionFor(i,time);assert.ok(Math.abs(Math.hypot(p.x,p.z)-ORBIT_RADII[i])<1e-10);assert.equal(p.y,0);}}
+test('elliptic orbits stay nested and every moving body follows the ellipse with the Sun at one focus',()=>{
+ let previousAphelion=0;
+ for(let i=0;i<8;i++){
+  const nearest=orbitPoint(i,0),furthest=orbitPoint(i,Math.PI),otherFocus=nearest.x+furthest.x;
+  assert.ok(nearest.x>previousAphelion&&-furthest.x>nearest.x);
+  previousAphelion=-furthest.x;
+  for(const time of [0,1,100,1000]){
+   const {x,y,z}=positionFor(i,time);
+   assert.ok(Math.abs(Math.hypot(x,y,z)+Math.hypot(x-otherFocus,y,z)-2*ORBIT_RADII[i])<1e-10);
+  }
+ }
 });
 test('row is an ordered educational diagram, with no orbital displacement',()=>{
  let previous=-Infinity;for(let i=0;i<8;i++){const a=positionFor(i,0,'order'),b=positionFor(i,50,'order');assert.deepEqual(a,b);assert.ok(a.x>previous);assert.equal(a.y,0);assert.equal(a.z,0);previous=a.x;}
@@ -51,6 +75,21 @@ test('complete model has the Sun, eight selectable planets and the original Satu
 test('all eight selections highlight only their own orbit and unknown ids are rejected',async()=>{
  const a=adapter(),system=await buildSolarSystem(a.library,{labels:false});
  try{for(const id of PLANET_ORDER){assert.equal(system.select(id),true);const s=system.snapshot();assert.equal(s.selected,id);assert.deepEqual(s.planets.filter(p=>p.orbitSelected).map(p=>p.id),[id]);}assert.equal(system.select('pluto'),false);assert.equal(system.select('sun'),false);}finally{system.dispose();}
+});
+test('rendered tracks use eight dashed colors and the moving trail ends on its planet',async()=>{
+ const a=adapter(),system=await buildSolarSystem(a.library,{labels:false});
+ try{
+  system.update(.07);
+  for(const [index,id] of PLANET_ORDER.entries()){
+   const orbit=system.group.getObjectByName(`orbit-${id}`),trail=system.group.getObjectByName(`trail-${id}`);
+   assert.equal(orbit.material.isLineDashedMaterial,true);
+   assert.ok(orbit.material.color.equals(new THREE.Color(ORBIT_COLORS[index])));
+   assert.ok(orbit.geometry.getAttribute('lineDistance').getX(192)>0);
+   const points=trail.geometry.getAttribute('position'),last=points.count-1,body=system.bodies.get(id);
+   assert.ok(Math.hypot(points.getX(last)-body.position.x,points.getY(last)-body.position.y-.035,points.getZ(last)-body.position.z)<1e-5);
+  }
+  assert.equal(system.sun.material.map.isDataTexture,true);
+ }finally{system.dispose();}
 });
 test('all planets move around a stationary Sun, pause freezes both orbit and spin, speed changes time',async()=>{
  const a=adapter(),system=await buildSolarSystem(a.library,{labels:false});

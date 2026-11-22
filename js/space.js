@@ -3,8 +3,8 @@ import {OrbitControls} from 'three/addons/OrbitControls.js';
 import {buildPlanet} from './model.js';
 
 export {THREE,OrbitControls};
-export function createWorld(host,{vr=false}={}){
- const scene=new THREE.Scene();scene.background=new THREE.Color('#080B10');
+export function createWorld(host,{vr=false,solar=false}={}){
+ const scene=new THREE.Scene();scene.background=new THREE.Color(solar?'#010207':'#080B10');
  const camera=new THREE.PerspectiveCamera(42,1,0.05,300);camera.position.set(0,0.6,6.4);
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});
  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
@@ -14,10 +14,20 @@ export function createWorld(host,{vr=false}={}){
  const key=new THREE.DirectionalLight(0xffefd9,2.7);key.position.set(-4,4,6);scene.add(key);
  const rim=new THREE.DirectionalLight(0x6a9fff,1);rim.position.set(4,-2,-3);scene.add(rim);
  const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=0.08;controls.enablePan=false;controls.minDistance=2.6;controls.maxDistance=13;
- const points=new Float32Array(900*3);let seed=42;const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
- for(let i=0;i<900;i++){const a=random()*Math.PI*2,z=random()*2-1,r=35+random()*80;points[i*3]=Math.sqrt(1-z*z)*Math.cos(a)*r;points[i*3+1]=z*r;points[i*3+2]=Math.sqrt(1-z*z)*Math.sin(a)*r;}
+ const count=solar?14000:900,points=new Float32Array(count*3),colors=solar?new Float32Array(count*3):null;
+ let seed=42;const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+ for(let i=0;i<count;i++){
+  const a=random()*Math.PI*2,z=random()*2-1,r=solar?150+random()*55:35+random()*80,offset=i*3,radius=Math.sqrt(1-z*z)*r;
+  points[offset]=radius*Math.cos(a);points[offset+1]=z*r;points[offset+2]=radius*Math.sin(a);
+  if(colors){
+   const light=.014+random()**3*.39,tint=random();
+   colors[offset]=light*(.70+.30*tint);colors[offset+1]=light*.84;colors[offset+2]=light*(1-.26*tint);
+  }
+ }
  const starsGeo=new THREE.BufferGeometry();starsGeo.setAttribute('position',new THREE.BufferAttribute(points,3));
- const stars=new THREE.Points(starsGeo,new THREE.PointsMaterial({color:0x99b8e1,size:0.09,sizeAttenuation:true}));scene.add(stars);
+ if(colors)starsGeo.setAttribute('color',new THREE.BufferAttribute(colors,3));
+ const starsMaterial=solar?{vertexColors:true,size:1,sizeAttenuation:false}:{color:0x99b8e1,size:.09,sizeAttenuation:true};
+ scene.add(new THREE.Points(starsGeo,new THREE.PointsMaterial(starsMaterial)));
  const resize=()=>{const w=host.clientWidth,h=host.clientHeight;if(w&&h){camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);}};
  const observer=new ResizeObserver(resize);observer.observe(host);resize();
  const onLost=e=>{e.preventDefault();host.dispatchEvent(new CustomEvent('rendererror',{detail:'3D байланысы үзілді. Бетті жаңартып көр.'}));};renderer.domElement.addEventListener('webglcontextlost',onLost);

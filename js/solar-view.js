@@ -1,8 +1,28 @@
-export function fullSystemPose({width,height,radius,mode='orbits',fov=42}){
- const aspect=Math.max(1,width)/Math.max(1,height),vertical=fov*Math.PI/180,horizontal=2*Math.atan(Math.tan(vertical/2)*aspect);
- const distance=radius/Math.sin(Math.min(vertical,horizontal)/2)*1.08;
- const dx=mode==='order'?.08:.38,dy=mode==='order'?.6:.78,length=Math.hypot(dx,dy,1);
- return {x:dx/length*distance,y:dy/length*distance,z:distance/length,distance,far:Math.max(300,distance*4)};
+import {MODEL_RADII,orbitPoint,orderPositions} from './solar-data.js';
+
+export const ORBIT_VIEW_TILT=-Math.PI/10;
+const sine=Math.sin(ORBIT_VIEW_TILT),cosine=Math.cos(ORBIT_VIEW_TILT);
+const orbitFrame=MODEL_RADII.flatMap((radius,index)=>{
+ const margin=radius*(index===5?2.325:1)+.4;
+ return Array.from({length:40},(_,step)=>{
+  const point=orbitPoint(index,step*Math.PI*2/40);
+  return {x:point.x*cosine-point.y*sine,y:point.x*sine+point.y*cosine,z:point.z,margin};
+ });
+});
+const rowFrame=orderPositions().map(x=>({x,y:0,z:0,margin:1.9}));
+
+export function fullSystemPose({width,height,mode='orbits',fov=42}){
+ const aspect=Math.max(1,width)/Math.max(1,height),tangent=Math.tan(fov*Math.PI/360);
+ const slope=mode==='order'?.48:.76,length=Math.hypot(slope,1),y=slope/length,z=1/length;
+ const points=mode==='order'?rowFrame:orbitFrame;
+ let distance=0;
+ for(const point of points){
+  const depth=point.y*y+point.z*z;
+  const horizontal=(Math.abs(point.x)+point.margin)/(tangent*aspect*.91);
+  const vertical=(Math.abs(point.y*z-point.z*y)+point.margin)/(tangent*.88);
+  distance=Math.max(distance,depth+point.margin+Math.max(horizontal,vertical));
+ }
+ return {x:0,y:y*distance,z:z*distance,distance,far:Math.max(420,distance*4)};
 }
 
 // One finger/mouse click selects; rotation, panning, pinch and cancellation never do.

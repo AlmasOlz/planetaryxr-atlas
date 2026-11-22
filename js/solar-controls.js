@@ -1,12 +1,12 @@
 import {BY_ID,fmt} from './data.js';
-import {SOLAR_PLANETS,orderFromSun,orderLabel} from './solar-data.js';
+import {SOLAR_PLANETS,ORBIT_COLORS,orderFromSun,orderLabel} from './solar-data.js';
 import {$,showInfo,status} from './common.js';
 import {store} from './store.js';
 
 // DOM controls are independent of WebGL, so the same actual handlers can be tested.
 export function createSolarControls({onReset=()=>{},onZoom=()=>{},reducedMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||false}={}){
  let model=null,ready=false,paused=reducedMotion;const abort=new AbortController(),signal=abort.signal,list=$('#solar-planet-list');
- list.innerHTML='<span class="solar-sun-label">☀ Күн →</span>'+SOLAR_PLANETS.map(p=>`<button data-solar-body="${p.id}" aria-pressed="false" disabled><span class="solar-list-number">${orderFromSun(p.id)}</span><span>${p.name}</span></button>`).join('');
+ list.innerHTML='<span class="solar-sun-label">☀ Күн →</span>'+SOLAR_PLANETS.map((p,index)=>`<button data-solar-body="${p.id}" aria-pressed="false" style="--orbit-color:${ORBIT_COLORS[index]}" disabled><span class="solar-list-number">${orderFromSun(p.id)}</span><span>${p.name}</span></button>`).join('');
  function sync(){
   $('#solar-play').textContent=paused?'Қозғалысты жалғастыру':'Қозғалысты тоқтату';$('#solar-play').setAttribute('aria-pressed',String(paused));
   for(const el of document.querySelectorAll('[data-solar-body], [data-solar-mode], #solar-play, #solar-reset, #solar-speed, #solar-trails, #solar-zoom-out, #solar-zoom-in'))el.disabled=!ready;
@@ -27,7 +27,7 @@ export function createSolarControls({onReset=()=>{},onZoom=()=>{},reducedMotion=
  function mode(value){
   if(!ready)return;model.setMode(value);
   document.querySelectorAll('[data-solar-mode]').forEach(b=>{const active=b.dataset.solarMode===value;b.setAttribute('aria-pressed',String(active));b.classList.toggle('primary',active);});
-  $('#solar-mode-description').textContent=value==='order'?'Оқу сызбасы: Күннен басталатын қатар. Өлшемдер мен қашықтықтар жеңілдетілген.':'Күн орталықта қозғалмайды. Планеталар оның айналасында қозғалады.';
+  $('#solar-mode-description').textContent=value==='order'?'Оқу сызбасы: Күннен басталатын қатар. Өлшемдер мен қашықтықтар жеңілдетілген.':'Күн орнында қалады. Сегіз планета түрлі түсті эллипстік орбиталармен қозғалады.';
   $('#solar-trails').closest('label').classList.toggle('muted',value==='order');document.body.dataset.solarMode=value;sync();onReset();
  }
  list.addEventListener('click',event=>{const button=event.target.closest('[data-solar-body]');if(button)select(button.dataset.solarBody);},{signal});
