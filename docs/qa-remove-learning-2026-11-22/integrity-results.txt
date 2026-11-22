@@ -1,0 +1,5 @@
+
+> planetaryxr-learning@1.0.0 check
+> node scripts/check.mjs
+
+197/197 checks passed

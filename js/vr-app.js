@@ -1,6 +1,5 @@
 import {PLANETS,BY_ID,fmt} from './data.js';
 import {$,options,showInfo,status} from './common.js';
-import {store} from './store.js';
 import {vrCapability} from './capabilities.js';
 import {THREE,createWorld,createPlanet,disposeObject,canvasPanel} from './space.js';
 let world,gallery,session=null,selected='earth',paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches,disposed=false,infoPanel,previewPose,previewTarget;
@@ -9,13 +8,12 @@ const raycaster=new THREE.Raycaster(),rotationMatrix=new THREE.Matrix4(),origin=
 let gazeObject=null,gazeSince=0,gazeDone=false,supported=false;
 $('#vr-body').innerHTML=options('earth');
 function updateEntry(){const btn=$('#enter-vr');btn.hidden=!supported;btn.disabled=!objects.size||disposed;btn.textContent=session?'VR-дан шығу':'VR режиміне кіру';}
-function showSelection(id,interacted=true){
+function showSelection(id){
  const obj=objects.get(id);if(!obj)return;selected=id;const p=BY_ID[id];$('#vr-body').value=id;$('#vr-selection').textContent=p.name;showInfo(p,$('#vr-info'));
  disposeObject(infoPanel);
  infoPanel=canvasPanel([`${p.name} · ${p.type}`,`Диаметрі: ${fmt(p.diameterKm)} км`,`Күннен: ${fmt(p.distanceMillionKm)} млн км`,p.fact,'Шартты масштаб · нақты сандар: NASA']);
  infoPanel.position.set(0,1.5,-3.5);gallery.add(infoPanel);
  for(const [body,group] of objects)group.scale.setScalar(body===id?1.13:1);
- if(interacted)store.dispatch({type:'inspect',body:id,mode:world.renderer.xr.isPresenting?'vr':'3d',modelReady:true,infoOpened:true,ringViewed:id==='saturn'&&obj.userData.ringReady});
  status($('#vr-load-status'),`${p.name} таңдалды · ${world.renderer.xr.isPresenting?'VR':'3D қарау'} · Шартты масштаб`);
 }
 function nextBody(step){const i=PLANETS.findIndex(p=>p.id===selected);for(let n=1;n<=PLANETS.length;n++){const id=PLANETS[(i+step*n+PLANETS.length*2)%PLANETS.length].id;if(objects.has(id)){showSelection(id);break;}}}
@@ -77,6 +75,6 @@ try{
   const label=canvasPanel([p.name],{width:512,height:128,color:p.color});label.scale.setScalar(.7);label.position.copy(obj.position);label.position.y-=radius+.35;gallery.add(label);labels.push(label);
   loaded++;status($('#vr-load-status'),`Нысандар жүктелді: ${loaded} / ${PLANETS.length}`);updateEntry();
  }catch(e){status($('#vr-load-status'),`${p.name} ресурсын жүктеу мүмкін болмады. Қалған нысандарды зерттей аласың.`,true);console.error(e);}}));
- if(!disposed&&objects.size){showSelection(objects.has('earth')?'earth':objects.keys().next().value,false);document.body.dataset.ready='vr';}
+ if(!disposed&&objects.size){showSelection(objects.has('earth')?'earth':objects.keys().next().value);document.body.dataset.ready='vr';}
  window.planetaryXR=Object.freeze({snapshot:()=>({mode:world.renderer.xr.isPresenting?'vr':'3d',selected,ready:objects.size,supported,controllers:controllers.length,gazeEnabled:$('#gaze-enabled').checked,rendererRevision:THREE.REVISION})});
 }catch(e){status($('#vr-load-status'),'3D ғарыш көрінісі ашылмады. WebGL қолдайтын браузерді пайдалан.',true);status($('#xr-status'),'VR үшін жұмыс істейтін 3D көрініс қажет.',true);console.error(e);}

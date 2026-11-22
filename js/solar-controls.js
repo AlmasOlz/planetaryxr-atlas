@@ -1,7 +1,6 @@
 import {BY_ID,fmt} from './data.js';
 import {SOLAR_PLANETS,ORBIT_COLORS,orderFromSun,orderLabel} from './solar-data.js';
 import {$,showInfo,status} from './common.js';
-import {store} from './store.js';
 
 // DOM controls are independent of WebGL, so the same actual handlers can be tested.
 export function createSolarControls({onReset=()=>{},onZoom=()=>{},reducedMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||false}={}){
@@ -19,7 +18,7 @@ export function createSolarControls({onReset=()=>{},onZoom=()=>{},reducedMotion=
   $('#solar-open-individual').href=`explore.html?body=${id}${suffix}`;$('#solar-open-ar').href=`ar.html?body=${id}${suffix}`;
   list.querySelectorAll('[data-solar-body]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.solarBody===id)));
   if(interacted){
-   store.dispatch({type:'inspect',body:id,mode:'3d',modelReady:true,infoOpened:true,ringViewed:false});
+
    status($('#solar-accessibility-status'),`${orderLabel(id)}. Ақпарат ашылды${model.snapshot().mode==='orbits'?'; орбитасы белгіленді.':'.'}`);
   }
   return true;
@@ -27,7 +26,7 @@ export function createSolarControls({onReset=()=>{},onZoom=()=>{},reducedMotion=
  function mode(value){
   if(!ready)return;model.setMode(value);
   document.querySelectorAll('[data-solar-mode]').forEach(b=>{const active=b.dataset.solarMode===value;b.setAttribute('aria-pressed',String(active));b.classList.toggle('primary',active);});
-  $('#solar-mode-description').textContent=value==='order'?'Оқу сызбасы: Күннен басталатын қатар. Өлшемдер мен қашықтықтар жеңілдетілген.':'Күн орнында қалады. Сегіз планета түрлі түсті эллипстік орбиталармен қозғалады.';
+  $('#solar-mode-description').textContent=value==='order'?'Көрнекі сызба: Күннен басталатын қатар. Өлшемдер мен қашықтықтар жеңілдетілген.':'Күн орнында қалады. Сегіз планета түрлі түсті эллипстік орбиталармен қозғалады.';
   $('#solar-trails').closest('label').classList.toggle('muted',value==='order');document.body.dataset.solarMode=value;sync();onReset();
  }
  list.addEventListener('click',event=>{const button=event.target.closest('[data-solar-body]');if(button)select(button.dataset.solarBody);},{signal});

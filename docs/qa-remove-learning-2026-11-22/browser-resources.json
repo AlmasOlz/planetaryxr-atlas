@@ -1,0 +1,4325 @@
+{
+  "errors": [],
+  "resources": [
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/css/solar.css",
+      "status": 200,
+      "bytes": 3911
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/solar-app.js",
+      "status": 200,
+      "bytes": 5378
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/solar-data.js",
+      "status": 200,
+      "bytes": 3485
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/solar-controls.js",
+      "status": 200,
+      "bytes": 4828
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/space.js",
+      "status": 200,
+      "bytes": 5213
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/solar-model.js",
+      "status": 200,
+      "bytes": 8321
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/solar-view.js",
+      "status": 200,
+      "bytes": 2294
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/model.js",
+      "status": 200,
+      "bytes": 2099
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/vendor/three.module.js",
+      "status": 200,
+      "bytes": 603413
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/vendor/OrbitControls.js",
+      "status": 200,
+      "bytes": 39003
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/vendor/three.core.js",
+      "status": 200,
+      "bytes": 1403755
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/mercury.webp",
+      "status": 200,
+      "bytes": 446554
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/venus.webp",
+      "status": 200,
+      "bytes": 703384
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/mars.webp",
+      "status": 200,
+      "bytes": 420852
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/jupiter.webp",
+      "status": 200,
+      "bytes": 130724
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 40360
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/neptune.webp",
+      "status": 200,
+      "bytes": 26152
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/uranus.webp",
+      "status": 200,
+      "bytes": 10378
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/saturn-ring.webp",
+      "status": 200,
+      "bytes": 184316
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3001/js/home.js",
+      "status": 200,
+      "bytes": 607
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3001/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/js/explore.js",
+      "status": 200,
+      "bytes": 8062
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/js/space.js",
+      "status": 200,
+      "bytes": 5213
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/vendor/three.module.js",
+      "status": 200,
+      "bytes": 603413
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/vendor/OrbitControls.js",
+      "status": 200,
+      "bytes": 39003
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/js/model.js",
+      "status": 200,
+      "bytes": 2099
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/vendor/three.core.js",
+      "status": 200,
+      "bytes": 1403755
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/mercury.webp",
+      "status": 200,
+      "bytes": 446554
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/mercury.webp",
+      "status": 200,
+      "bytes": 446554
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/venus.webp",
+      "status": 200,
+      "bytes": 703384
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/jupiter.webp",
+      "status": 200,
+      "bytes": 130724
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/mars.webp",
+      "status": 200,
+      "bytes": 420852
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 40360
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/uranus.webp",
+      "status": 200,
+      "bytes": 10378
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/neptune.webp",
+      "status": 200,
+      "bytes": 26152
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/pluto.webp",
+      "status": 200,
+      "bytes": 177596
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/venus.webp",
+      "status": 200,
+      "bytes": 703384
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/mars.webp",
+      "status": 200,
+      "bytes": 420852
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/jupiter.webp",
+      "status": 200,
+      "bytes": 130724
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 40360
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/saturn-ring.webp",
+      "status": 200,
+      "bytes": 184316
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/uranus.webp",
+      "status": 200,
+      "bytes": 10378
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/neptune.webp",
+      "status": 200,
+      "bytes": 26152
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/pluto.webp",
+      "status": 200,
+      "bytes": 177596
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/js/compare.js",
+      "status": 200,
+      "bytes": 3122
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/js/compare.js",
+      "status": 200,
+      "bytes": 3122
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/css/solar.css",
+      "status": 200,
+      "bytes": 3911
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/ar-app.js",
+      "status": 200,
+      "bytes": 20109
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/capabilities.js",
+      "status": 200,
+      "bytes": 2775
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/model.js",
+      "status": 200,
+      "bytes": 2099
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/solar-model.js",
+      "status": 200,
+      "bytes": 8321
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/solar-data.js",
+      "status": 200,
+      "bytes": 3485
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/ar-targets.js",
+      "status": 200,
+      "bytes": 783
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/ar-planets.js",
+      "status": 200,
+      "bytes": 1863
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/css/solar.css",
+      "status": 200,
+      "bytes": 3911
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/ar-app.js",
+      "status": 200,
+      "bytes": 20109
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/capabilities.js",
+      "status": 200,
+      "bytes": 2775
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/model.js",
+      "status": 200,
+      "bytes": 2099
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/solar-model.js",
+      "status": 200,
+      "bytes": 8321
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/solar-data.js",
+      "status": 200,
+      "bytes": 3485
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/ar-targets.js",
+      "status": 200,
+      "bytes": 783
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/ar-planets.js",
+      "status": 200,
+      "bytes": 1863
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/css/solar.css",
+      "status": 200,
+      "bytes": 3911
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/ar-app.js",
+      "status": 200,
+      "bytes": 20109
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/capabilities.js",
+      "status": 200,
+      "bytes": 2775
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/model.js",
+      "status": 200,
+      "bytes": 2099
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/solar-model.js",
+      "status": 200,
+      "bytes": 8321
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/solar-data.js",
+      "status": 200,
+      "bytes": 3485
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/ar-targets.js",
+      "status": 200,
+      "bytes": 783
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/ar-planets.js",
+      "status": 200,
+      "bytes": 1863
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/vendor/aframe-1.6.0.min.js",
+      "status": 200,
+      "bytes": 1405669
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/vendor/ar-3.4.7.js",
+      "status": 200,
+      "bytes": 1679891
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/vendor/camera_para.dat",
+      "status": 200,
+      "bytes": 476
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/assets/markers/solar-system.pat",
+      "status": 200,
+      "bytes": 12788
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/assets/markers/mercury.pat",
+      "status": 200,
+      "bytes": 12784
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/assets/markers/venus.pat",
+      "status": 200,
+      "bytes": 12784
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/assets/markers/earth.pat",
+      "status": 200,
+      "bytes": 12784
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/assets/markers/mars.pat",
+      "status": 200,
+      "bytes": 12784
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/assets/markers/jupiter.pat",
+      "status": 200,
+      "bytes": 12784
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/assets/markers/saturn.pat",
+      "status": 200,
+      "bytes": 12784
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/assets/markers/uranus.pat",
+      "status": 200,
+      "bytes": 12784
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/assets/markers/neptune.pat",
+      "status": 200,
+      "bytes": 12784
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/assets/markers/pluto.pat",
+      "status": 200,
+      "bytes": 12784
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/assets/marker-images/solar-system.png",
+      "status": 200,
+      "bytes": 3076
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/assets/optimized/mercury.webp",
+      "status": 200,
+      "bytes": 446554
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/assets/optimized/venus.webp",
+      "status": 200,
+      "bytes": 703384
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/assets/optimized/jupiter.webp",
+      "status": 200,
+      "bytes": 130724
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 40360
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/assets/optimized/mars.webp",
+      "status": 200,
+      "bytes": 420852
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/assets/optimized/uranus.webp",
+      "status": 200,
+      "bytes": 10378
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/assets/optimized/neptune.webp",
+      "status": 200,
+      "bytes": 26152
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/assets/optimized/saturn-ring.webp",
+      "status": 200,
+      "bytes": 184316
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/assets/marker-images/mercury.png",
+      "status": 200,
+      "bytes": 4216
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/vr-app.js",
+      "status": 200,
+      "bytes": 10379
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/capabilities.js",
+      "status": 200,
+      "bytes": 2775
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/space.js",
+      "status": 200,
+      "bytes": 5213
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/vendor/three.module.js",
+      "status": 200,
+      "bytes": 603413
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/model.js",
+      "status": 200,
+      "bytes": 2099
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/vendor/OrbitControls.js",
+      "status": 200,
+      "bytes": 39003
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/vendor/three.core.js",
+      "status": 200,
+      "bytes": 1403755
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/mercury.webp",
+      "status": 200,
+      "bytes": 446554
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/venus.webp",
+      "status": 200,
+      "bytes": 703384
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/mars.webp",
+      "status": 200,
+      "bytes": 420852
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/jupiter.webp",
+      "status": 200,
+      "bytes": 130724
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 40360
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/uranus.webp",
+      "status": 200,
+      "bytes": 10378
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/neptune.webp",
+      "status": 200,
+      "bytes": 26152
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/pluto.webp",
+      "status": 200,
+      "bytes": 177596
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/saturn-ring.webp",
+      "status": 200,
+      "bytes": 184316
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3001/js/home.js",
+      "status": 200,
+      "bytes": 607
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3001/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/css/solar.css",
+      "status": 200,
+      "bytes": 3911
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/solar-app.js",
+      "status": 200,
+      "bytes": 5378
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/solar-data.js",
+      "status": 200,
+      "bytes": 3485
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/solar-controls.js",
+      "status": 200,
+      "bytes": 4828
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/space.js",
+      "status": 200,
+      "bytes": 5213
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/solar-view.js",
+      "status": 200,
+      "bytes": 2294
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/solar-model.js",
+      "status": 200,
+      "bytes": 8321
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/vendor/OrbitControls.js",
+      "status": 200,
+      "bytes": 39003
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/vendor/three.module.js",
+      "status": 200,
+      "bytes": 603413
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/model.js",
+      "status": 200,
+      "bytes": 2099
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/vendor/three.core.js",
+      "status": 200,
+      "bytes": 1403755
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/mercury.webp",
+      "status": 200,
+      "bytes": 446554
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/venus.webp",
+      "status": 200,
+      "bytes": 703384
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/jupiter.webp",
+      "status": 200,
+      "bytes": 130724
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/mars.webp",
+      "status": 200,
+      "bytes": 420852
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 40360
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/uranus.webp",
+      "status": 200,
+      "bytes": 10378
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/neptune.webp",
+      "status": 200,
+      "bytes": 26152
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/saturn-ring.webp",
+      "status": 200,
+      "bytes": 184316
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/css/moon.css",
+      "status": 200,
+      "bytes": 5937
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/moon-app.js",
+      "status": 200,
+      "bytes": 23456
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/moon-astronomy.js",
+      "status": 200,
+      "bytes": 3569
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/moon-time.js",
+      "status": 200,
+      "bytes": 4767
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/moon-projection.js",
+      "status": 200,
+      "bytes": 4530
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/moon-devices.js",
+      "status": 200,
+      "bytes": 6288
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/moon-image.js",
+      "status": 200,
+      "bytes": 5082
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/moon-location.js",
+      "status": 200,
+      "bytes": 5440
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/vendor/astronomy-2.1.19.js",
+      "status": 200,
+      "bytes": 412325
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/capabilities.js",
+      "status": 200,
+      "bytes": 2775
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/js/explore.js",
+      "status": 200,
+      "bytes": 8062
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/js/space.js",
+      "status": 200,
+      "bytes": 5213
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/vendor/OrbitControls.js",
+      "status": 200,
+      "bytes": 39003
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/vendor/three.module.js",
+      "status": 200,
+      "bytes": 603413
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/js/model.js",
+      "status": 200,
+      "bytes": 2099
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/vendor/three.core.js",
+      "status": 200,
+      "bytes": 1403755
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 40360
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/saturn-ring.webp",
+      "status": 200,
+      "bytes": 184316
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/css/solar.css",
+      "status": 200,
+      "bytes": 3911
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/ar-app.js",
+      "status": 200,
+      "bytes": 20109
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/capabilities.js",
+      "status": 200,
+      "bytes": 2775
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/model.js",
+      "status": 200,
+      "bytes": 2099
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/solar-model.js",
+      "status": 200,
+      "bytes": 8321
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/solar-data.js",
+      "status": 200,
+      "bytes": 3485
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/ar-targets.js",
+      "status": 200,
+      "bytes": 783
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/ar-planets.js",
+      "status": 200,
+      "bytes": 1863
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/vr-app.js",
+      "status": 200,
+      "bytes": 10379
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/capabilities.js",
+      "status": 200,
+      "bytes": 2775
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/space.js",
+      "status": 200,
+      "bytes": 5213
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/vendor/three.module.js",
+      "status": 200,
+      "bytes": 603413
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/model.js",
+      "status": 200,
+      "bytes": 2099
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/vendor/OrbitControls.js",
+      "status": 200,
+      "bytes": 39003
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/vendor/three.core.js",
+      "status": 200,
+      "bytes": 1403755
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/mercury.webp",
+      "status": 200,
+      "bytes": 446554
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/mars.webp",
+      "status": 200,
+      "bytes": 420852
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/jupiter.webp",
+      "status": 200,
+      "bytes": 130724
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 40360
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/venus.webp",
+      "status": 200,
+      "bytes": 703384
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/uranus.webp",
+      "status": 200,
+      "bytes": 10378
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/neptune.webp",
+      "status": 200,
+      "bytes": 26152
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/pluto.webp",
+      "status": 200,
+      "bytes": 177596
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/saturn-ring.webp",
+      "status": 200,
+      "bytes": 184316
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/js/compare.js",
+      "status": 200,
+      "bytes": 3122
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/assets/optimized/mars.webp",
+      "status": 200,
+      "bytes": 420852
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/css/solar.css",
+      "status": 200,
+      "bytes": 3911
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/js/markers.js",
+      "status": 200,
+      "bytes": 1194
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/js/ar-targets.js",
+      "status": 200,
+      "bytes": 783
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/js/solar-data.js",
+      "status": 200,
+      "bytes": 3485
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/assets/marker-images/solar-system.png",
+      "status": 200,
+      "bytes": 3076
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/assets/marker-images/mercury.png",
+      "status": 200,
+      "bytes": 4216
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/assets/marker-images/venus.png",
+      "status": 200,
+      "bytes": 4107
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/assets/marker-images/earth.png",
+      "status": 200,
+      "bytes": 4164
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/assets/marker-images/jupiter.png",
+      "status": 200,
+      "bytes": 3954
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/assets/marker-images/mars.png",
+      "status": 200,
+      "bytes": 4105
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/assets/marker-images/saturn.png",
+      "status": 200,
+      "bytes": 4151
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/assets/marker-images/neptune.png",
+      "status": 200,
+      "bytes": 4038
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/assets/marker-images/uranus.png",
+      "status": 200,
+      "bytes": 4122
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3001/js/guide.js",
+      "status": 200,
+      "bytes": 1904
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3001/js/home.js",
+      "status": 200,
+      "bytes": 607
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3001/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/css/solar.css",
+      "status": 200,
+      "bytes": 3911
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/solar-app.js",
+      "status": 200,
+      "bytes": 5378
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/solar-data.js",
+      "status": 200,
+      "bytes": 3485
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/solar-controls.js",
+      "status": 200,
+      "bytes": 4828
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/space.js",
+      "status": 200,
+      "bytes": 5213
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/solar-model.js",
+      "status": 200,
+      "bytes": 8321
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/solar-view.js",
+      "status": 200,
+      "bytes": 2294
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/vendor/three.module.js",
+      "status": 200,
+      "bytes": 603413
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/vendor/OrbitControls.js",
+      "status": 200,
+      "bytes": 39003
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/model.js",
+      "status": 200,
+      "bytes": 2099
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/vendor/three.core.js",
+      "status": 200,
+      "bytes": 1403755
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/mercury.webp",
+      "status": 200,
+      "bytes": 446554
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/venus.webp",
+      "status": 200,
+      "bytes": 703384
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/mars.webp",
+      "status": 200,
+      "bytes": 420852
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 40360
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/jupiter.webp",
+      "status": 200,
+      "bytes": 130724
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/uranus.webp",
+      "status": 200,
+      "bytes": 10378
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/neptune.webp",
+      "status": 200,
+      "bytes": 26152
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/saturn-ring.webp",
+      "status": 200,
+      "bytes": 184316
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/css/moon.css",
+      "status": 200,
+      "bytes": 5937
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/moon-app.js",
+      "status": 200,
+      "bytes": 23456
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/moon-time.js",
+      "status": 200,
+      "bytes": 4767
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/moon-projection.js",
+      "status": 200,
+      "bytes": 4530
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/moon-astronomy.js",
+      "status": 200,
+      "bytes": 3569
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/moon-devices.js",
+      "status": 200,
+      "bytes": 6288
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/moon-image.js",
+      "status": 200,
+      "bytes": 5082
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/moon-location.js",
+      "status": 200,
+      "bytes": 5440
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/vendor/astronomy-2.1.19.js",
+      "status": 200,
+      "bytes": 412325
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/capabilities.js",
+      "status": 200,
+      "bytes": 2775
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/js/explore.js",
+      "status": 200,
+      "bytes": 8062
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/js/space.js",
+      "status": 200,
+      "bytes": 5213
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/js/model.js",
+      "status": 200,
+      "bytes": 2099
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/vendor/OrbitControls.js",
+      "status": 200,
+      "bytes": 39003
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/vendor/three.module.js",
+      "status": 200,
+      "bytes": 603413
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/vendor/three.core.js",
+      "status": 200,
+      "bytes": 1403755
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 40360
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/saturn-ring.webp",
+      "status": 200,
+      "bytes": 184316
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/css/solar.css",
+      "status": 200,
+      "bytes": 3911
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/ar-app.js",
+      "status": 200,
+      "bytes": 20109
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/capabilities.js",
+      "status": 200,
+      "bytes": 2775
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/model.js",
+      "status": 200,
+      "bytes": 2099
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/solar-model.js",
+      "status": 200,
+      "bytes": 8321
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/solar-data.js",
+      "status": 200,
+      "bytes": 3485
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/ar-planets.js",
+      "status": 200,
+      "bytes": 1863
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/ar-targets.js",
+      "status": 200,
+      "bytes": 783
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/vr-app.js",
+      "status": 200,
+      "bytes": 10379
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/capabilities.js",
+      "status": 200,
+      "bytes": 2775
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/space.js",
+      "status": 200,
+      "bytes": 5213
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/vendor/three.module.js",
+      "status": 200,
+      "bytes": 603413
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/model.js",
+      "status": 200,
+      "bytes": 2099
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/vendor/OrbitControls.js",
+      "status": 200,
+      "bytes": 39003
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/vendor/three.core.js",
+      "status": 200,
+      "bytes": 1403755
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/mercury.webp",
+      "status": 200,
+      "bytes": 446554
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/venus.webp",
+      "status": 200,
+      "bytes": 703384
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/mars.webp",
+      "status": 200,
+      "bytes": 420852
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/jupiter.webp",
+      "status": 200,
+      "bytes": 130724
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 40360
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/uranus.webp",
+      "status": 200,
+      "bytes": 10378
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/neptune.webp",
+      "status": 200,
+      "bytes": 26152
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/pluto.webp",
+      "status": 200,
+      "bytes": 177596
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/saturn-ring.webp",
+      "status": 200,
+      "bytes": 184316
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/js/compare.js",
+      "status": 200,
+      "bytes": 3122
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/assets/optimized/mars.webp",
+      "status": 200,
+      "bytes": 420852
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/css/solar.css",
+      "status": 200,
+      "bytes": 3911
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/js/markers.js",
+      "status": 200,
+      "bytes": 1194
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/js/ar-targets.js",
+      "status": 200,
+      "bytes": 783
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/js/solar-data.js",
+      "status": 200,
+      "bytes": 3485
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3001/js/guide.js",
+      "status": 200,
+      "bytes": 1904
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3001/js/home.js",
+      "status": 200,
+      "bytes": 607
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3001/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/css/solar.css",
+      "status": 200,
+      "bytes": 3911
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/solar-app.js",
+      "status": 200,
+      "bytes": 5378
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/solar-data.js",
+      "status": 200,
+      "bytes": 3485
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/solar-controls.js",
+      "status": 200,
+      "bytes": 4828
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/space.js",
+      "status": 200,
+      "bytes": 5213
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/solar-model.js",
+      "status": 200,
+      "bytes": 8321
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/solar-view.js",
+      "status": 200,
+      "bytes": 2294
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/vendor/OrbitControls.js",
+      "status": 200,
+      "bytes": 39003
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/vendor/three.module.js",
+      "status": 200,
+      "bytes": 603413
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/model.js",
+      "status": 200,
+      "bytes": 2099
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/vendor/three.core.js",
+      "status": 200,
+      "bytes": 1403755
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/mercury.webp",
+      "status": 200,
+      "bytes": 446554
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/venus.webp",
+      "status": 200,
+      "bytes": 703384
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/mars.webp",
+      "status": 200,
+      "bytes": 420852
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/jupiter.webp",
+      "status": 200,
+      "bytes": 130724
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 40360
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/uranus.webp",
+      "status": 200,
+      "bytes": 10378
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/neptune.webp",
+      "status": 200,
+      "bytes": 26152
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/saturn-ring.webp",
+      "status": 200,
+      "bytes": 184316
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/css/moon.css",
+      "status": 200,
+      "bytes": 5937
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/moon-app.js",
+      "status": 200,
+      "bytes": 23456
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/moon-astronomy.js",
+      "status": 200,
+      "bytes": 3569
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/moon-time.js",
+      "status": 200,
+      "bytes": 4767
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/moon-devices.js",
+      "status": 200,
+      "bytes": 6288
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/moon-image.js",
+      "status": 200,
+      "bytes": 5082
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/moon-location.js",
+      "status": 200,
+      "bytes": 5440
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/moon-projection.js",
+      "status": 200,
+      "bytes": 4530
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/vendor/astronomy-2.1.19.js",
+      "status": 200,
+      "bytes": 412325
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/capabilities.js",
+      "status": 200,
+      "bytes": 2775
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/js/explore.js",
+      "status": 200,
+      "bytes": 8062
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/js/space.js",
+      "status": 200,
+      "bytes": 5213
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/vendor/OrbitControls.js",
+      "status": 200,
+      "bytes": 39003
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/vendor/three.module.js",
+      "status": 200,
+      "bytes": 603413
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/js/model.js",
+      "status": 200,
+      "bytes": 2099
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/vendor/three.core.js",
+      "status": 200,
+      "bytes": 1403755
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 40360
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/saturn-ring.webp",
+      "status": 200,
+      "bytes": 184316
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/css/solar.css",
+      "status": 200,
+      "bytes": 3911
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/ar-app.js",
+      "status": 200,
+      "bytes": 20109
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/capabilities.js",
+      "status": 200,
+      "bytes": 2775
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/model.js",
+      "status": 200,
+      "bytes": 2099
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/solar-model.js",
+      "status": 200,
+      "bytes": 8321
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/solar-data.js",
+      "status": 200,
+      "bytes": 3485
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/ar-targets.js",
+      "status": 200,
+      "bytes": 783
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/ar-planets.js",
+      "status": 200,
+      "bytes": 1863
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/vr-app.js",
+      "status": 200,
+      "bytes": 10379
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/capabilities.js",
+      "status": 200,
+      "bytes": 2775
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/space.js",
+      "status": 200,
+      "bytes": 5213
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/vendor/three.module.js",
+      "status": 200,
+      "bytes": 603413
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/vendor/OrbitControls.js",
+      "status": 200,
+      "bytes": 39003
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/model.js",
+      "status": 200,
+      "bytes": 2099
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/vendor/three.core.js",
+      "status": 200,
+      "bytes": 1403755
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/mercury.webp",
+      "status": 200,
+      "bytes": 446554
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/venus.webp",
+      "status": 200,
+      "bytes": 703384
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/mars.webp",
+      "status": 200,
+      "bytes": 420852
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/jupiter.webp",
+      "status": 200,
+      "bytes": 130724
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 40360
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/uranus.webp",
+      "status": 200,
+      "bytes": 10378
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/neptune.webp",
+      "status": 200,
+      "bytes": 26152
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/pluto.webp",
+      "status": 200,
+      "bytes": 177596
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/saturn-ring.webp",
+      "status": 200,
+      "bytes": 184316
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/js/compare.js",
+      "status": 200,
+      "bytes": 3122
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/assets/optimized/mars.webp",
+      "status": 200,
+      "bytes": 420852
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/css/solar.css",
+      "status": 200,
+      "bytes": 3911
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/js/markers.js",
+      "status": 200,
+      "bytes": 1194
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/js/ar-targets.js",
+      "status": 200,
+      "bytes": 783
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/js/solar-data.js",
+      "status": 200,
+      "bytes": 3485
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3001/js/guide.js",
+      "status": 200,
+      "bytes": 1904
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3001/js/home.js",
+      "status": 200,
+      "bytes": 607
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3001/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/css/solar.css",
+      "status": 200,
+      "bytes": 3911
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/solar-app.js",
+      "status": 200,
+      "bytes": 5378
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/solar-data.js",
+      "status": 200,
+      "bytes": 3485
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/solar-controls.js",
+      "status": 200,
+      "bytes": 4828
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/space.js",
+      "status": 200,
+      "bytes": 5213
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/solar-model.js",
+      "status": 200,
+      "bytes": 8321
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/solar-view.js",
+      "status": 200,
+      "bytes": 2294
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/vendor/three.module.js",
+      "status": 200,
+      "bytes": 603413
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/model.js",
+      "status": 200,
+      "bytes": 2099
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/vendor/OrbitControls.js",
+      "status": 200,
+      "bytes": 39003
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/vendor/three.core.js",
+      "status": 200,
+      "bytes": 1403755
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/mercury.webp",
+      "status": 200,
+      "bytes": 446554
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/venus.webp",
+      "status": 200,
+      "bytes": 703384
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/jupiter.webp",
+      "status": 200,
+      "bytes": 130724
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/mars.webp",
+      "status": 200,
+      "bytes": 420852
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 40360
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/uranus.webp",
+      "status": 200,
+      "bytes": 10378
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/neptune.webp",
+      "status": 200,
+      "bytes": 26152
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/saturn-ring.webp",
+      "status": 200,
+      "bytes": 184316
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/css/moon.css",
+      "status": 200,
+      "bytes": 5937
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/moon-app.js",
+      "status": 200,
+      "bytes": 23456
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/moon-astronomy.js",
+      "status": 200,
+      "bytes": 3569
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/moon-time.js",
+      "status": 200,
+      "bytes": 4767
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/moon-devices.js",
+      "status": 200,
+      "bytes": 6288
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/moon-projection.js",
+      "status": 200,
+      "bytes": 4530
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/moon-location.js",
+      "status": 200,
+      "bytes": 5440
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/moon-image.js",
+      "status": 200,
+      "bytes": 5082
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/vendor/astronomy-2.1.19.js",
+      "status": 200,
+      "bytes": 412325
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/capabilities.js",
+      "status": 200,
+      "bytes": 2775
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/js/explore.js",
+      "status": 200,
+      "bytes": 8062
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/js/space.js",
+      "status": 200,
+      "bytes": 5213
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/js/model.js",
+      "status": 200,
+      "bytes": 2099
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/vendor/OrbitControls.js",
+      "status": 200,
+      "bytes": 39003
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/vendor/three.module.js",
+      "status": 200,
+      "bytes": 603413
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/vendor/three.core.js",
+      "status": 200,
+      "bytes": 1403755
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 40360
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/saturn-ring.webp",
+      "status": 200,
+      "bytes": 184316
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/mercury.webp",
+      "status": 200,
+      "bytes": 446554
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/venus.webp",
+      "status": 200,
+      "bytes": 703384
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/mars.webp",
+      "status": 200,
+      "bytes": 420852
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/jupiter.webp",
+      "status": 200,
+      "bytes": 130724
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 40360
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/uranus.webp",
+      "status": 200,
+      "bytes": 10378
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/neptune.webp",
+      "status": 200,
+      "bytes": 26152
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/pluto.webp",
+      "status": 200,
+      "bytes": 177596
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/css/solar.css",
+      "status": 200,
+      "bytes": 3911
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/ar-app.js",
+      "status": 200,
+      "bytes": 20109
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/capabilities.js",
+      "status": 200,
+      "bytes": 2775
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/model.js",
+      "status": 200,
+      "bytes": 2099
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/solar-model.js",
+      "status": 200,
+      "bytes": 8321
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/solar-data.js",
+      "status": 200,
+      "bytes": 3485
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/ar-targets.js",
+      "status": 200,
+      "bytes": 783
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/ar-planets.js",
+      "status": 200,
+      "bytes": 1863
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/vr-app.js",
+      "status": 200,
+      "bytes": 10379
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/capabilities.js",
+      "status": 200,
+      "bytes": 2775
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/space.js",
+      "status": 200,
+      "bytes": 5213
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/vendor/three.module.js",
+      "status": 200,
+      "bytes": 603413
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/model.js",
+      "status": 200,
+      "bytes": 2099
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/vendor/OrbitControls.js",
+      "status": 200,
+      "bytes": 39003
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/vendor/three.core.js",
+      "status": 200,
+      "bytes": 1403755
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/mercury.webp",
+      "status": 200,
+      "bytes": 446554
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/venus.webp",
+      "status": 200,
+      "bytes": 703384
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/mars.webp",
+      "status": 200,
+      "bytes": 420852
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/jupiter.webp",
+      "status": 200,
+      "bytes": 130724
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 40360
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/uranus.webp",
+      "status": 200,
+      "bytes": 10378
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/neptune.webp",
+      "status": 200,
+      "bytes": 26152
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/pluto.webp",
+      "status": 200,
+      "bytes": 177596
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/saturn-ring.webp",
+      "status": 200,
+      "bytes": 184316
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/js/compare.js",
+      "status": 200,
+      "bytes": 3122
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/assets/optimized/mars.webp",
+      "status": 200,
+      "bytes": 420852
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/css/solar.css",
+      "status": 200,
+      "bytes": 3911
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/js/markers.js",
+      "status": 200,
+      "bytes": 1194
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/js/ar-targets.js",
+      "status": 200,
+      "bytes": 783
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/js/solar-data.js",
+      "status": 200,
+      "bytes": 3485
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3001/js/guide.js",
+      "status": 200,
+      "bytes": 1904
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3001/js/home.js",
+      "status": 200,
+      "bytes": 607
+    },
+    {
+      "page": "/index.html",
+      "url": "http://localhost:3001/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/css/solar.css",
+      "status": 200,
+      "bytes": 3911
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/solar-app.js",
+      "status": 200,
+      "bytes": 5378
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/solar-data.js",
+      "status": 200,
+      "bytes": 3485
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/solar-controls.js",
+      "status": 200,
+      "bytes": 4828
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/space.js",
+      "status": 200,
+      "bytes": 5213
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/solar-model.js",
+      "status": 200,
+      "bytes": 8321
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/solar-view.js",
+      "status": 200,
+      "bytes": 2294
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/vendor/three.module.js",
+      "status": 200,
+      "bytes": 603413
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/js/model.js",
+      "status": 200,
+      "bytes": 2099
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/vendor/OrbitControls.js",
+      "status": 200,
+      "bytes": 39003
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/vendor/three.core.js",
+      "status": 200,
+      "bytes": 1403755
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/mars.webp",
+      "status": 200,
+      "bytes": 420852
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/uranus.webp",
+      "status": 200,
+      "bytes": 10378
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/neptune.webp",
+      "status": 200,
+      "bytes": 26152
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/mercury.webp",
+      "status": 200,
+      "bytes": 446554
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/venus.webp",
+      "status": 200,
+      "bytes": 703384
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 40360
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/jupiter.webp",
+      "status": 200,
+      "bytes": 130724
+    },
+    {
+      "page": "/solar.html",
+      "url": "http://localhost:3001/assets/optimized/saturn-ring.webp",
+      "status": 200,
+      "bytes": 184316
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/css/moon.css",
+      "status": 200,
+      "bytes": 5937
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/moon-app.js",
+      "status": 200,
+      "bytes": 23456
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/moon-astronomy.js",
+      "status": 200,
+      "bytes": 3569
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/moon-devices.js",
+      "status": 200,
+      "bytes": 6288
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/moon-time.js",
+      "status": 200,
+      "bytes": 4767
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/moon-projection.js",
+      "status": 200,
+      "bytes": 4530
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/moon-image.js",
+      "status": 200,
+      "bytes": 5082
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/moon-location.js",
+      "status": 200,
+      "bytes": 5440
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/vendor/astronomy-2.1.19.js",
+      "status": 200,
+      "bytes": 412325
+    },
+    {
+      "page": "/moon.html",
+      "url": "http://localhost:3001/js/capabilities.js",
+      "status": 200,
+      "bytes": 2775
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/js/explore.js",
+      "status": 200,
+      "bytes": 8062
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/js/space.js",
+      "status": 200,
+      "bytes": 5213
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/js/model.js",
+      "status": 200,
+      "bytes": 2099
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/vendor/OrbitControls.js",
+      "status": 200,
+      "bytes": 39003
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/vendor/three.module.js",
+      "status": 200,
+      "bytes": 603413
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/vendor/three.core.js",
+      "status": 200,
+      "bytes": 1403755
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 40360
+    },
+    {
+      "page": "/explore.html",
+      "url": "http://localhost:3001/assets/optimized/saturn-ring.webp",
+      "status": 200,
+      "bytes": 184316
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/css/solar.css",
+      "status": 200,
+      "bytes": 3911
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/ar-app.js",
+      "status": 200,
+      "bytes": 20109
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/capabilities.js",
+      "status": 200,
+      "bytes": 2775
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/model.js",
+      "status": 200,
+      "bytes": 2099
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/ar-targets.js",
+      "status": 200,
+      "bytes": 783
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/solar-data.js",
+      "status": 200,
+      "bytes": 3485
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/solar-model.js",
+      "status": 200,
+      "bytes": 8321
+    },
+    {
+      "page": "/ar.html",
+      "url": "http://localhost:3001/js/ar-planets.js",
+      "status": 200,
+      "bytes": 1863
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/vr-app.js",
+      "status": 200,
+      "bytes": 10379
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/capabilities.js",
+      "status": 200,
+      "bytes": 2775
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/space.js",
+      "status": 200,
+      "bytes": 5213
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/vendor/three.module.js",
+      "status": 200,
+      "bytes": 603413
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/vendor/OrbitControls.js",
+      "status": 200,
+      "bytes": 39003
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/js/model.js",
+      "status": 200,
+      "bytes": 2099
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/vendor/three.core.js",
+      "status": 200,
+      "bytes": 1403755
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/mercury.webp",
+      "status": 200,
+      "bytes": 446554
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/venus.webp",
+      "status": 200,
+      "bytes": 703384
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/mars.webp",
+      "status": 200,
+      "bytes": 420852
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/jupiter.webp",
+      "status": 200,
+      "bytes": 130724
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/saturn.webp",
+      "status": 200,
+      "bytes": 40360
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/uranus.webp",
+      "status": 200,
+      "bytes": 10378
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/neptune.webp",
+      "status": 200,
+      "bytes": 26152
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/pluto.webp",
+      "status": 200,
+      "bytes": 177596
+    },
+    {
+      "page": "/vr.html",
+      "url": "http://localhost:3001/assets/optimized/saturn-ring.webp",
+      "status": 200,
+      "bytes": 184316
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/js/compare.js",
+      "status": 200,
+      "bytes": 3122
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/assets/optimized/earth.webp",
+      "status": 200,
+      "bytes": 566166
+    },
+    {
+      "page": "/compare.html",
+      "url": "http://localhost:3001/assets/optimized/mars.webp",
+      "status": 200,
+      "bytes": 420852
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/css/solar.css",
+      "status": 200,
+      "bytes": 3911
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/js/markers.js",
+      "status": 200,
+      "bytes": 1194
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/js/ar-targets.js",
+      "status": 200,
+      "bytes": 783
+    },
+    {
+      "page": "/markers.html",
+      "url": "http://localhost:3001/js/solar-data.js",
+      "status": 200,
+      "bytes": 3485
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3001/css/learning.css",
+      "status": 200,
+      "bytes": 23142
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3001/js/boot.js",
+      "status": 200,
+      "bytes": 2123
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3001/js/common.js",
+      "status": 200,
+      "bytes": 3754
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3001/js/data.js",
+      "status": 200,
+      "bytes": 5119
+    },
+    {
+      "page": "/guide.html",
+      "url": "http://localhost:3001/js/guide.js",
+      "status": 200,
+      "bytes": 1904
+    }
+  ]
+}

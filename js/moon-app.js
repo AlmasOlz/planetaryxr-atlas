@@ -10,7 +10,7 @@ const timeline=createTimeline(),localZone=deviceZone(),canvas=$('#sky-map'),vide
 const listen=(target,event,fn)=>target.addEventListener(event,fn,{signal:abort.signal});
 const fmt=value=>new Intl.NumberFormat('kk-KZ',{maximumFractionDigits:1}).format(value);
 const setText=(selector,text)=>{const el=$(selector);if(el.textContent!==text)el.textContent=text;};
-let observer=null,source='',observerSource=null,locationState={status:'idle',errorCode:null},view='map',heading=0,pitch=0,fov=65,rawFrame=null,sensorAbsolute=false,alignment=null,manualAligned=false,details=null,path=[],events=null,cacheKey='',first=null,alive=true,timeDraft=false;
+let observer=null,source='',observerSource=null,locationState={status:'idle',errorCode:null},view='map',heading=0,pitch=0,fov=65,rawFrame=null,sensorAbsolute=false,alignment=null,manualAligned=false,details=null,path=[],events=null,cacheKey='',alive=true,timeDraft=false;
 const locator=createObserverLocator({geolocation:()=>navigator.geolocation,secure:window.isSecureContext,policyAllowed:geolocationAllowed(document),onState:state=>{
  if(!alive)return;locationState=state;if(state.status==='error')$('#location-help').open=true;renderLocation();
 },onLocation:result=>{
@@ -21,13 +21,11 @@ const locator=createObserverLocator({geolocation:()=>navigator.geolocation,secur
 }});
 function observerChanged(){
  disk.clear();
- resetActivity();
  alignment=null;
  manualAligned=false;
  if(view==='map'){heading=moonDetails(timeline.state.timestamp,observer).azimuth;$('#view-heading').value=String(Math.round(heading)%360);}
  render();
 }
-function resetActivity(){first=null;$('#compare-second').disabled=true;$('#activity-result').textContent='Бақылаушы өзгерді. Бірінші уақытты қайта белгіле.';}
 function renderLocation(){
  const pending=['locating','precise'].includes(locationState.status),error=locationState.status==='error';
  $('#locate-observer').disabled=pending;$('#cancel-location').hidden=!pending;$('#location-help').hidden=!error||locationState.errorCode==='manual';
@@ -240,8 +238,6 @@ listen($('#moon-slider'),'input',event=>{timeDraft=false;timeline.slide(Number(e
 listen($('#moon-now'),'click',()=>{timeDraft=false;timeline.now();status($('#time-status'),'Қазіргі уақыт үздіксіз жаңарады.');render();});
 listen($('#moon-play'),'click',()=>{timeDraft=false;timeline.play();status($('#time-status'),'Уақытты зерттеу · таңдалған аралықтың соңында ойнату тоқтайды.');render();});
 listen($('#moon-speed'),'change',event=>timeline.setSpeed(Number(event.target.value)));
-listen($('#remember-first'),'click',()=>{first={...details};$('#compare-second').disabled=false;$('#activity-result').textContent=`Бірінші өлшем: ${formatTime(first.timestamp,timeline.state.zone)}, азимут ${fmt(first.azimuth)}°, биіктік ${fmt(first.altitude)}°. Екінші уақытты таңда.`;});
-listen($('#compare-second'),'click',()=>{if(first)$('#activity-result').textContent=`${formatTime(first.timestamp,timeline.state.zone)} → ${formatTime(details.timestamp,timeline.state.zone)}: азимут өзгерісі ${fmt(angleDelta(details.azimuth,first.azimuth))}°, биіктік өзгерісі ${fmt(details.altitude-first.altitude)}°. Оқу барысы өзгерген жоқ.`;});
 const resize=new ResizeObserver(()=>{drawMap();renderOverlay();});resize.observe(viewport);
 let lastTick=performance.now(),lastRender=0;
 const timer=setInterval(()=>{

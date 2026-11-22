@@ -1,6 +1,5 @@
 import {PLANETS,BY_ID,fmt} from './data.js';
 import {$,showInfo,status} from './common.js';
-import {store} from './store.js';
 import {THREE,createWorld,createPlanet,disposeObject} from './space.js';
 let world,current,selected,request=0,paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches,speed=1,infoOpened=false;
 const load=$('#load-status');
@@ -15,7 +14,7 @@ function fitView(){
  world.controls.update();
 }
 function reset(ring=false){if(!world)return;world.camera.position.set(ring?3.5:0,ring?3.1:0.45,ring?4.7:4.8);world.controls.target.set(0,0,0);fitView();world.controls.update();if(current)current.scale.setScalar(1);}
-function observe(ring=false){store.dispatch({type:'inspect',body:selected.id,mode:'3d',modelReady:current?.userData.ready===true,infoOpened,ringViewed:ring&&current?.userData.ringReady===true});status($('#observation-status'),ring?'Сатурн сақинасы зерттелді · 3D':selected.id==='earth'?'Жер туралы ақпарат ашылды · 3D':'Ақпарат ашылды · 3D');}
+function observe(ring=false){status($('#observation-status'),ring?'Сатурн сақинасы зерттелді · 3D':selected.id==='earth'?'Жер туралы ақпарат ашылды · 3D':'Ақпарат ашылды · 3D');}
 async function select(id){
  const p=BY_ID[id];if(!p||!world)return;const ticket=++request;selected=p;infoOpened=false;
  disposeObject(current);current=null;
@@ -54,7 +53,7 @@ try{
  $('#scene').addEventListener('rendererror',e=>status(load,e.detail,true));
  window.addEventListener('pagehide',()=>{request++;fitObserver.disconnect();world.dispose();},{once:true});
  window.planetaryXR=Object.freeze({snapshot});
- const fromUrl=new URLSearchParams(location.search).get('body');await select(BY_ID[fromUrl]?fromUrl:store.state.lastBody);
+ const fromUrl=new URLSearchParams(location.search).get('body');await select(BY_ID[fromUrl]?fromUrl:'earth');
 }catch(e){$('#scene-placeholder').hidden=true;$('#scene').setAttribute('aria-busy','false');status(load,'Бұл браузерде 3D көрініс ашылмады. WebGL қолдауын тексер немесе басқа браузермен аш.',true);console.error(e);}
 // Read-only diagnostics used by the browser integration suite.
 export function snapshot(){

@@ -16,15 +16,15 @@ async function page(file){
  const common=await import('../js/common.js');common.shell();return document;
 }
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
-test('actual Solar System controls select all eight, show order/facts, preserve learning, switch modes and reset',async()=>{
- const doc=await page('solar.html'),{store}=await import('../js/store.js');store.reset();assert.ok(doc.querySelector('link[href="css/solar.css"]'),'The dedicated responsive Solar System stylesheet is loaded');
+test('actual Solar System controls select all eight, show order/facts, switch modes and reset',async()=>{
+ const doc=await page('solar.html');assert.ok(doc.querySelector('link[href="css/solar.css"]'),'The dedicated responsive Solar System stylesheet is loaded');
  const {createSolarControls}=await import('../js/solar-controls.js');let resets=0;const zooms=[];
  const ui=createSolarControls({onReset:()=>resets++,onZoom:value=>zooms.push(value),reducedMotion:false});
  assert.equal(doc.querySelectorAll('[data-solar-body]').length,8);assert.ok(doc.querySelector('#solar-play').disabled);
- const system=await buildSolarSystem(library(),{labels:false});ui.connect(system);assert.equal(system.snapshot().mode,'orbits');assert.ok(!store.state.tasks.earth,'No task merely from loading the system');
+ const system=await buildSolarSystem(library(),{labels:false});ui.connect(system);assert.equal(system.snapshot().mode,'orbits');
  for(const p of SOLAR_PLANETS){doc.querySelector(`[data-solar-body="${p.id}"]`).click();assert.equal(system.snapshot().selected,p.id);assert.equal(doc.querySelector('#solar-info h2').textContent,orderLabel(p.id));assert.equal(doc.querySelectorAll('[data-solar-body][aria-pressed=true]').length,1);assert.equal(system.snapshot().planets.filter(x=>x.orbitSelected).length,1);assert.ok(doc.querySelector('#solar-info').textContent.includes(p.type));assert.equal(doc.querySelector('#solar-open-individual').getAttribute('href'),`explore.html?body=${p.id}`);assert.equal(doc.querySelector('#solar-open-ar').getAttribute('href'),`ar.html?body=${p.id}`);}
- assert.equal(store.state.tasks.earth.mode,'3d');assert.ok(!store.state.tasks.saturn,'Whole-system selection must not skip the explicit ring-inspection learning action');
- doc.querySelector('#mode-order').click();assert.equal(system.snapshot().mode,'order');assert.match(doc.querySelector('#solar-mode-description').textContent,/Оқу сызбасы/);assert.ok(doc.querySelector('#solar-trails').disabled);
+
+ doc.querySelector('#mode-order').click();assert.equal(system.snapshot().mode,'order');assert.match(doc.querySelector('#solar-mode-description').textContent,/Көрнекі сызба/);assert.ok(doc.querySelector('#solar-trails').disabled);
  doc.querySelector('#solar-play').click();assert.ok(system.snapshot().paused);assert.ok(doc.querySelector('#solar-trails').disabled,'Pause must not re-enable trails in the row');
  const input=doc.querySelector('#solar-speed');input.value='3';input.dispatchEvent(new window.Event('input'));assert.equal(system.snapshot().speed,3);
  doc.querySelector('#mode-orbits').click();assert.equal(system.snapshot().selected,'neptune');assert.ok(!doc.querySelector('#solar-trails').disabled);
@@ -37,7 +37,7 @@ test('reduced-motion setting starts the real Solar System controls paused',async
  const doc=await page('solar.html'),{createSolarControls}=await import('../js/solar-controls.js');const system=await buildSolarSystem(library(),{labels:false}),ui=createSolarControls({reducedMotion:true});ui.connect(system);assert.ok(system.snapshot().paused);assert.match(doc.querySelector('#solar-play').textContent,/жалғастыру/);doc.querySelector('#solar-play').click();assert.equal(system.snapshot().paused,false);ui.dispose();system.dispose();
 });
 test('AR routes ten markers, builds full system only on markerFound, keeps individual routing and selected-only controls',async()=>{
- const doc=await page('ar.html'),{store}=await import('../js/store.js');store.reset();
+ const doc=await page('ar.html');
  const {components}=stubARScene(doc,window,library());
  const track={readyState:'live',stop(){this.readyState='ended';}};
  Object.defineProperty(window,'navigator',{configurable:true,value:{mediaDevices:{getUserMedia:async()=>({getTracks:()=>[track]})}}});
@@ -45,17 +45,17 @@ test('AR routes ten markers, builds full system only on markerFound, keeps indiv
  assert.equal(doc.querySelectorAll('a-marker').length,10);assert.equal(window.planetaryXR.snapshot().system,null);assert.equal(track.readyState,'live');
  assert.match(doc.querySelector('#marker-status').textContent,/Маркер ізделуде/);
  const marker=doc.querySelector('#marker-solar-system');assert.equal(marker.getAttribute('url'),'assets/markers/solar-system.pat');marker.dispatchEvent(new window.Event('markerFound'));await settle();await settle();
- let snapshot=window.planetaryXR.snapshot();assert.equal(snapshot.system.planets.length,8);assert.deepEqual(snapshot.system.planets.map(p=>p.id),PLANET_ORDER);assert.deepEqual(snapshot.visible,['solar-system']);assert.deepEqual(store.state.tasks,{},'Recognition alone does not complete an information task');
+ let snapshot=window.planetaryXR.snapshot();assert.equal(snapshot.system.planets.length,8);assert.deepEqual(snapshot.system.planets.map(p=>p.id),PLANET_ORDER);assert.deepEqual(snapshot.visible,['solar-system']);
  assert.match(doc.querySelector('#marker-status').textContent,/Маркер табылды/);
  const mars=doc.querySelector('#marker-mars');mars.dispatchEvent(new window.Event('markerFound'));await settle();
  doc.querySelector('[data-marker=mars]').click();doc.querySelector('#ar-open-info').click();
  assert.match(doc.querySelector('#ar-neighbors').textContent,/Жер → Марс → Юпитер/);
- assert.ok(!store.state.tasks.earth,'Earth as a neighbor is not an Earth marker observation');
+
  mars.dispatchEvent(new window.Event('markerLost'));assert.ok(doc.querySelector('#ar-neighbors').hidden);
  doc.querySelector('[data-marker=solar-system]').click();
- doc.querySelector('#ar-open-info').click();assert.equal(store.state.tasks.earth.mode,'ar');assert.match(doc.querySelector('#ar-system-facts h2').textContent,/Күннен 3-планета/);
- const picker=doc.querySelector('#ar-system-body');Object.defineProperty(picker,'value',{configurable:true,writable:true,value:'saturn'});picker.dispatchEvent(new window.Event('change',{bubbles:true}));assert.equal(window.planetaryXR.snapshot().system.selected,'saturn');assert.ok(!doc.querySelector('#ar-ring').hidden);assert.ok(!store.state.tasks.saturn);doc.querySelector('#ar-ring').click();assert.equal(store.state.tasks.saturn.mode,'ar');
- const time=snapshot.system.time;components['learning-planets'].tick(100,50);assert.ok(window.planetaryXR.snapshot().system.time>time);doc.querySelector('#ar-spin').click();const stopped=window.planetaryXR.snapshot().system.time;components['learning-planets'].tick(150,50);assert.equal(window.planetaryXR.snapshot().system.time,stopped);
+ doc.querySelector('#ar-open-info').click();assert.match(doc.querySelector('#ar-system-facts h2').textContent,/Күннен 3-планета/);
+ const picker=doc.querySelector('#ar-system-body');Object.defineProperty(picker,'value',{configurable:true,writable:true,value:'saturn'});picker.dispatchEvent(new window.Event('change',{bubbles:true}));assert.equal(window.planetaryXR.snapshot().system.selected,'saturn');assert.ok(!doc.querySelector('#ar-ring').hidden);doc.querySelector('#ar-ring').click();
+ const time=snapshot.system.time;components['planetary-models'].tick(100,50);assert.ok(window.planetaryXR.snapshot().system.time>time);doc.querySelector('#ar-spin').click();const stopped=window.planetaryXR.snapshot().system.time;components['planetary-models'].tick(150,50);assert.equal(window.planetaryXR.snapshot().system.time,stopped);
  const mode=doc.querySelector('#ar-system-mode');Object.defineProperty(mode,'value',{configurable:true,writable:true,value:'order'});mode.dispatchEvent(new window.Event('change',{bubbles:true}));assert.equal(window.planetaryXR.snapshot().system.mode,'order');assert.ok(window.planetaryXR.snapshot().system.planets.every(p=>!p.orbitSelected));
  mode.value='orbits';mode.dispatchEvent(new window.Event('change',{bubbles:true}));assert.equal(window.planetaryXR.snapshot().system.planets.find(p=>p.orbitSelected).id,'saturn');
  const earth=doc.querySelector('#marker-earth');assert.equal(earth.getAttribute('url'),'assets/markers/earth.pat');earth.dispatchEvent(new window.Event('markerFound'));await settle();doc.querySelector('[data-marker=earth]').click();doc.querySelector('#ar-open-info').click();assert.equal(doc.querySelector('#ar-info h2').textContent,'Жер · Күннен 3-планета');

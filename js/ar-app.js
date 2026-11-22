@@ -1,6 +1,5 @@
 import {BY_ID,fmt} from './data.js';
 import {$,showInfo,status} from './common.js';
-import {store} from './store.js';
 import {cameraErrorMessage} from './capabilities.js';
 import {disposeObject} from './model.js';
 import {buildSolarSystem} from './solar-model.js';
@@ -65,7 +64,7 @@ function choose(id){
 function fullSystemInfo(){
  const slot=slots.get(SYSTEM_MARKER.id),system=slot?.system;if(!system)return;
  const snapshot=system.snapshot();
- $('#ar-info').innerHTML=`<div class="ar-system-summary"><span class="eyebrow">Толық жүйе · шартты масштаб</span><h2>Күн және 8 планета</h2><p>Өлшемдер, қашықтықтар мен периодтар оқу үшін ықшамдалған. Планетаны таңдасаң, оның орбитасы белгіленеді.</p></div><label class="field ar-system-picker">Көрініс<select id="ar-system-mode"><option value="orbits" ${snapshot.mode==='orbits'?'selected':''}>Орбиталар</option><option value="order" ${snapshot.mode==='order'?'selected':''}>Реті — оқу сызбасы</option></select></label><label class="field ar-system-picker">Планета<select id="ar-system-body">${SOLAR_PLANETS.map(p=>`<option value="${p.id}" ${p.id===snapshot.selected?'selected':''}>${orderFromSun(p.id)} · ${p.name}</option>`).join('')}</select></label><div id="ar-system-facts"></div>`;
+ $('#ar-info').innerHTML=`<div class="ar-system-summary"><span class="eyebrow">Толық жүйе · шартты масштаб</span><h2>Күн және 8 планета</h2><p>Өлшемдер, қашықтықтар мен периодтар көрнекілік үшін ықшамдалған. Планетаны таңдасаң, оның орбитасы белгіленеді.</p></div><label class="field ar-system-picker">Көрініс<select id="ar-system-mode"><option value="orbits" ${snapshot.mode==='orbits'?'selected':''}>Орбиталар</option><option value="order" ${snapshot.mode==='order'?'selected':''}>Реті — көрнекі сызба</option></select></label><label class="field ar-system-picker">Планета<select id="ar-system-body">${SOLAR_PLANETS.map(p=>`<option value="${p.id}" ${p.id===snapshot.selected?'selected':''}>${orderFromSun(p.id)} · ${p.name}</option>`).join('')}</select></label><div id="ar-system-facts"></div>`;
  const facts=()=>{const id=system.snapshot().selected;showInfo(BY_ID[id],$('#ar-system-facts'));$('#ar-system-facts h2').textContent=markerTitle(id);};facts();
 }
 $('#ar-info').addEventListener('change',event=>{
@@ -83,7 +82,7 @@ function observe(ring=false){
  const body=selectedBody(slot),model=selectedModel(slot);
  if(!slot.system){showInfo(BY_ID[body],$('#ar-info'));$('#ar-info h2').textContent=markerTitle(body);}
  if(ring&&model?.userData.ringReady)model.rotation.x=-Math.PI/5;
- store.dispatch({type:'inspect',body,mode:'ar',modelReady:!!model?.userData.ready,markerVisible:true,infoOpened:true,ringViewed:ring&&model?.userData.ringReady});
+
  status($('#ar-observation-status'),ring?'Сақина зерттелді · AR · маркер танылды':'Ақпарат ашылды · AR · маркер танылды');
 }
 async function found(id){
@@ -121,12 +120,12 @@ async function loadLibraries(){
  })().catch(e=>{libraries=null;throw e;});return libraries;
 }
 function createScene(){
- if(!window.AFRAME.components['learning-planets'])window.AFRAME.registerComponent('learning-planets',{tick(_time,delta){if(!active)return;for(const [id,slot] of slots)if(slot.visible&&slot.model){if(slot.system)slot.system.update(Math.min(delta,50)/1000);else if(!slot.paused)slot.model.userData.spin.rotation.y+=Math.min(delta,50)/1000*.2*(BY_ID[id].rotationHours<0?-1:1);}}});
+ if(!window.AFRAME.components['planetary-models'])window.AFRAME.registerComponent('planetary-models',{tick(_time,delta){if(!active)return;for(const [id,slot] of slots)if(slot.visible&&slot.model){if(slot.system)slot.system.update(Math.min(delta,50)/1000);else if(!slot.paused)slot.model.userData.spin.rotation.y+=Math.min(delta,50)/1000*.2*(BY_ID[id].rotationHours<0?-1:1);}}});
  scene=document.createElement('a-scene');scene.id='marker-scene';scene.setAttribute('embedded','');scene.setAttribute('vr-mode-ui','enabled:false');scene.setAttribute('loading-screen','enabled:false');scene.setAttribute('device-orientation-permission-ui','enabled:false');
  // A-Frame appends "p" for Three.js: medium becomes mediump, not mediumpp.
  scene.setAttribute('renderer','antialias:true; alpha:true; precision:medium');
  // Attach the stream we already obtained to AR.js's video source. Webcam mode would request a second stream.
- scene.setAttribute('arjs','sourceType:video; sourceUrl:data:,; debugUIEnabled:false; detectionMode:mono; patternRatio:0.5; cameraParametersUrl:vendor/camera_para.dat; sourceWidth:640; sourceHeight:480; maxDetectionRate:30');scene.setAttribute('learning-planets','');
+ scene.setAttribute('arjs','sourceType:video; sourceUrl:data:,; debugUIEnabled:false; detectionMode:mono; patternRatio:0.5; cameraParametersUrl:vendor/camera_para.dat; sourceWidth:640; sourceHeight:480; maxDetectionRate:30');scene.setAttribute('planetary-models','');
  $('#visible-markers').innerHTML=AR_TARGETS.map(p=>`<button class="small" data-marker="${p.id}" aria-pressed="false" hidden>${p.name}</button>`).join('');
  for(const p of AR_TARGETS){
   const marker=document.createElement('a-marker');marker.id=`marker-${p.id}`;marker.setAttribute('type','pattern');marker.setAttribute('url',p.marker);marker.setAttribute('emitevents','true');
@@ -192,7 +191,7 @@ function stop(){
  run++;active=false;starting=false;everFound=false;manualSelection=false;stopTracks(stream);stream=null;
  const source=cameraSource();if(source){source.ready=false;if(source.domElement){source.domElement.pause();source.domElement.srcObject=null;}}
  for(const slot of slots.values()){slot.visible=false;slot.marker.object3D.visible=false;}
- scene?.pause();scene?.renderer?.setAnimationLoop(null);$('#ar-welcome').hidden=false;status($('#ar-status'),'Камера өшірілді. Оқу барысы сақталды.');update();
+ scene?.pause();scene?.renderer?.setAnimationLoop(null);$('#ar-welcome').hidden=false;status($('#ar-status'),'Камера өшірілді.');update();
 }
 window.addEventListener('arjs-video-loaded',e=>{
  const source=cameraSource(),video=e.detail?.component;if(!video||source?.domElement!==video)return;
