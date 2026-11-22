@@ -3,7 +3,7 @@ import {store} from './store.js';
 export const $=(s,root=document)=>root.querySelector(s);
 export function shell(){
  const page=document.body.dataset.page;
- const links=[['explore','explore.html','Зерттеу'],['moon','moon.html','Ай қайда?'],['ar','ar.html','AR'],['vr','vr.html','VR'],['compare','compare.html','Салыстыру'],['learn','learn.html','Оқу'],['markers','markers.html','Маркерлер'],['guide','guide.html','Нұсқаулық']];
+ const links=[['solar','solar.html','Күн жүйесі'],['explore','explore.html','Зерттеу'],['moon','moon.html','Ай қайда?'],['ar','ar.html','AR'],['vr','vr.html','VR'],['compare','compare.html','Салыстыру'],['learn','learn.html','Оқу'],['markers','markers.html','Маркерлер'],['guide','guide.html','Нұсқаулық']];
  const header=$('#site-header');if(header){
   header.innerHTML=`<a class="brand" href="index.html" aria-label="PlanetaryXR басты бет"><span class="brand-name">Planetary<span>XR</span></span><span class="brand-description">Интерактивті аспан зертханасы</span></a><button class="menu-toggle" id="menu-toggle" aria-controls="site-nav" aria-expanded="false">Мәзір <span aria-hidden="true">＋</span></button><nav id="site-nav" aria-label="Негізгі навигация">${links.map(([id,url,name],i)=>`<a class="${['markers','guide'].includes(id)?'nav-utility':''}" href="${url}" ${page===id?'aria-current="page"':''}>${name}</a>`).join('')}<a class="mobile-home" href="index.html">Басты бет</a></nav>`;
   const toggle=$('#menu-toggle'),nav=$('#site-nav');

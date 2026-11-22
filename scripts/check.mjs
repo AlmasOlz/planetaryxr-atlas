@@ -3,6 +3,7 @@ import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {Script} from 'node:vm';
 import {PLANETS,RING_TEXTURE} from '../js/data.js';
+import {AR_TARGETS} from '../js/ar-targets.js';
 let failures=0,checks=0;
 function check(ok,label){checks++;if(!ok){failures++;console.error('FAIL: '+label);}}
 for(const directory of ['js','scripts','tests'])for(const name of (await readdir(directory)).filter(n=>/\.(mjs|js)$/.test(n))){const r=spawnSync(process.execPath,['--check',directory+'/'+name],{encoding:'utf8'});check(r.status===0,'JavaScript syntax '+directory+'/'+name);}
@@ -17,7 +18,7 @@ for(const file of pages){
  check(!/analytics\.js|unpkg.com|rawgit.com|fonts.googleapis/.test(html),'No external runtime dependencies '+file);
  if(file==='ar.html')check(!html.includes('three.module.js'),'AR uses A-Frame THREE only');
 }
-for(const p of PLANETS)for(const asset of [p.texture,p.marker,p.preview])try{check((await stat(asset)).size>0,asset);}catch{check(false,asset);}
+for(const p of AR_TARGETS)for(const asset of [p.texture,p.marker,p.preview].filter(Boolean))try{check((await stat(asset)).size>0,asset);}catch{check(false,asset);}
 try{check((await stat(RING_TEXTURE)).size>0,'Saturn ring texture');}catch{check(false,'Saturn ring texture');}
 const vendor=JSON.parse(await readFile('vendor/versions.json','utf8'));
 for(const file of vendor.files){const bytes=await readFile('vendor/'+file.file);check(createHash('sha256').update(bytes).digest('hex')===file.sha256,'Vendor integrity '+file.file);}

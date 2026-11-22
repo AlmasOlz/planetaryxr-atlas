@@ -7,7 +7,8 @@ async function request(url,method='GET'){
  await handler({url,method},{writeHead(status,headers){result.status=status;result.headers=headers;},end(body){result.body=body;}});return result;
 }
 test('static server serves pages, local libraries and correct MIME; blocks private paths',async()=>{
- for(const route of ['/','/explore.html','/ar.html','/vr.html','/compare.html','/learn.html','/guide.html','/markers.html','/vendor/camera_para.dat','/vendor/three.module.js','/assets/optimized/saturn-ring.webp']){const r=await request(route);assert.equal(r.status,200,route);assert.ok(r.body.length);}
+ for(const route of ['/','/solar.html','/css/solar.css','/js/solar-app.js','/js/solar-model.js','/assets/markers/solar-system.pat','/assets/marker-images/solar-system.png','/explore.html','/ar.html','/vr.html','/compare.html','/learn.html','/guide.html','/markers.html','/vendor/camera_para.dat','/vendor/three.module.js','/assets/optimized/saturn-ring.webp']){const r=await request(route);assert.equal(r.status,200,route);assert.ok(r.body.length);}
+ assert.equal((await request('/assets/marker-images/solar-system.png')).headers['Content-Type'],'image/png');assert.match((await request('/assets/markers/solar-system.pat')).headers['Content-Type'],/text\/plain/);
  assert.match((await request('/js/data.js')).headers['Content-Type'],/javascript/);
  assert.equal((await request('/missing.png')).status,404);
  for(const route of ['/backups/README-original.md','/.cert/localhost-key.pem','/scripts/serve.mjs','/..%5C..%5CWindows/win.ini'])assert.equal((await request(route)).status,403,route);
