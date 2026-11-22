@@ -1,3 +1,4 @@
+import {stubARScene} from './ar-fixture.mjs';
 // DOM integration tests, without a GUI, browser engine, layout or GPU.
 // Linkedom is a vendored test-only DOM implementation, not a production dependency.
 import test from 'node:test';
@@ -65,20 +66,11 @@ test('AR button handles a rejected camera promise without opening a stream or co
 
 test('AR scene precision follows the bundled A-Frame renderer schema and maps to mediump',async()=>{
  const doc=await page('ar.html');
- const createElement=doc.createElement.bind(doc);
  // This is a DOM/configuration test: no camera, renderer, shader or GPU is created.
- doc.createElement=tag=>{
-  const el=createElement(tag);
-  if(tag==='a-scene'){el.pause=()=>{};el.play=()=>{};}
-  if(tag==='a-marker')el.object3D={visible:false};
-  return el;
- };
- const three={},components={};let requests=0,stops=0;
- Object.defineProperty(window,'AFRAME',{configurable:true,value:{version:'1.6.0',THREE:three,components,registerComponent(name,definition){components[name]=definition;}}});
- Object.defineProperty(window,'THREE',{configurable:true,value:three});
- Object.defineProperty(window,'ARjs',{configurable:true,value:{}});
- Object.defineProperty(window,'navigator',{configurable:true,value:{mediaDevices:{getUserMedia:async()=>{requests++;return {getTracks:()=>[{stop(){stops++;}}]};}}}});
- globalThis.ResizeObserver=class{observe(){}disconnect(){}};globalThis.MutationObserver=class{observe(){}disconnect(){}};
+ stubARScene(doc,window,{});
+ const track={readyState:'live',stop(){this.readyState='ended';}};
+ let requests=0;
+ Object.defineProperty(window,'navigator',{configurable:true,value:{mediaDevices:{getUserMedia:async()=>{requests++;return {getTracks:()=>[track]};}}}});
  await import('../js/ar-app.js?dom-test=renderer-precision');
  assert.equal(requests,0,'Scene setup does not request a camera before a click');
  doc.querySelector('#start-camera').click();await new Promise(r=>setImmediate(r));
@@ -90,6 +82,43 @@ test('AR scene precision follows the bundled A-Frame renderer schema and maps to
  assert.ok(JSON.parse(schema[1]).includes(config.precision),`A-Frame must accept the application's precision: ${config.precision}`);
  assert.match(bundled,/\.precision=[\w$]+\.precision\+"p"/,'The bundled renderer appends p for Three.js');
  assert.equal(config.precision+'p','mediump','Medium precision must not become mediumpp and fall back to lowp');
- assert.equal(stops,1,'The simulated preflight stream was stopped');
- doc.querySelector('#stop-camera').click();assert.equal(window.planetaryXR.snapshot().active,false);
+ assert.equal(track.readyState,'live','The scene keeps the stream until stopped');
+ doc.querySelector('#stop-camera').click();assert.equal(window.planetaryXR.snapshot().active,false);assert.equal(track.readyState,'ended');
+ window.dispatchEvent(new window.Event('pagehide'));
+});
+
+test('AR uses one camera stream and one scene across restarts and releases late permission after pagehide',async()=>{
+ const doc=await page('ar.html'),{metrics}=stubARScene(doc,window,{});
+ Object.defineProperties(doc.querySelector('#ar-host'),{clientWidth:{value:390},clientHeight:{value:420}});
+ const streams=[];
+ const makeStream=()=>{
+  const track={readyState:'live',stops:0,stop(){this.readyState='ended';this.stops++;}};
+  const stream={track,getTracks:()=>[track]};streams.push(stream);return stream;
+ };
+ let requests=0,finishPermission;
+ Object.defineProperty(window,'navigator',{configurable:true,value:{mediaDevices:{getUserMedia:()=>{
+  if(++requests===3)return new Promise(resolve=>{finishPermission=resolve;});
+  return Promise.resolve(makeStream());
+ }}}});
+ await import('../js/ar-app.js?dom-test=camera-lifecycle');
+ const start=doc.querySelector('#start-camera'),stop=doc.querySelector('#stop-camera'),snapshot=window.planetaryXR.snapshot;
+ assert.equal(requests,0);assert.equal(doc.querySelector('#marker-scene'),null);
+ start.click();start.click();await new Promise(resolve=>setImmediate(resolve));
+ const scene=doc.querySelector('#marker-scene'),video=doc.querySelector('#arjs-video');
+ assert.match(scene.getAttribute('arjs'),/sourceType:video/);
+ assert.equal(requests,1);assert.equal(snapshot().streamTracks,1);assert.equal(video.srcObject,streams[0]);
+ assert.equal(metrics.loadedData,1);assert.equal(metrics.drawingBufferResizes,1);
+ for(let frame=0;frame<3;frame++)scene.systems.arjs._arSession.arSource.onResizeElement();
+ video.dispatchEvent(new window.Event('resize'));
+ assert.equal(metrics.drawingBufferResizes,1,'Unchanged frames and dimensions do not resize the renderer');
+ stop.click();
+ assert.equal(streams[0].track.stops,1);assert.equal(video.srcObject,null);assert.equal(snapshot().active,false);
+ start.click();await new Promise(resolve=>setImmediate(resolve));
+ assert.equal(requests,2);assert.equal(snapshot().streamTracks,1);assert.equal(doc.querySelector('#marker-scene'),scene);assert.equal(metrics.loadedData,1);
+ assert.match(doc.querySelector('#marker-status').textContent,/ізделуде/);
+ stop.click();assert.equal(streams[1].track.stops,1);
+ start.click();assert.equal(snapshot().starting,true);
+ window.dispatchEvent(new window.Event('pagehide'));
+ finishPermission(makeStream());await new Promise(resolve=>setImmediate(resolve));
+ assert.equal(streams[2].track.stops,1);assert.equal(snapshot().streamTracks,0);assert.equal(doc.querySelector('#marker-scene'),null);
 });

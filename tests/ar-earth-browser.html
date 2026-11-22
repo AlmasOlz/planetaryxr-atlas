@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="kk">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Жердің AR маркерін тексеру</title>
+ <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+ <link rel="stylesheet" href="../css/learning.css">
+</head>
+<body>
+ <main class="container">
+  <h1>Жердің AR маркерін тексеру</h1>
+  <p>Сынақ Жер маркерінің PNG суретін жасанды камера бейнесіне береді. Бейне нақты AR.js қозғалтқышымен өңделеді.</p>
+  <button id="run" class="primary">Жер маркерін сынау</button>
+  <pre id="results" aria-live="polite" style="white-space:pre-wrap"></pre>
+  <div style="overflow:auto">
+   <iframe id="test-frame" title="Жердің AR сынағы" style="width:1200px;height:850px;border:1px solid #334765"></iframe>
+  </div>
+ </main>
+ <script type="module" src="ar-earth-browser.js"></script>
+</body>
+</html>
