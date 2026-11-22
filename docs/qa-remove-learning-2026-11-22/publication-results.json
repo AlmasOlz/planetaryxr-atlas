@@ -1,0 +1,146 @@
+[
+  {
+    "path": "compare.html",
+    "status": 200,
+    "expected": "matches local release",
+    "pass": true
+  },
+  {
+    "path": "css/learning.css",
+    "status": 200,
+    "expected": "matches local release",
+    "pass": true
+  },
+  {
+    "path": "css/moon.css",
+    "status": 200,
+    "expected": "matches local release",
+    "pass": true
+  },
+  {
+    "path": "explore.html",
+    "status": 200,
+    "expected": "matches local release",
+    "pass": true
+  },
+  {
+    "path": "ar.html",
+    "status": 200,
+    "expected": "matches local release",
+    "pass": true
+  },
+  {
+    "path": "index.html",
+    "status": 200,
+    "expected": "matches local release",
+    "pass": true
+  },
+  {
+    "path": "guide.html",
+    "status": 200,
+    "expected": "matches local release",
+    "pass": true
+  },
+  {
+    "path": "js/ar-app.js",
+    "status": 200,
+    "expected": "matches local release",
+    "pass": true
+  },
+  {
+    "path": "js/boot.js",
+    "status": 200,
+    "expected": "matches local release",
+    "pass": true
+  },
+  {
+    "path": "js/common.js",
+    "status": 200,
+    "expected": "matches local release",
+    "pass": true
+  },
+  {
+    "path": "js/learning.js",
+    "status": 404,
+    "expected": "removed",
+    "pass": true
+  },
+  {
+    "path": "js/learn.js",
+    "status": 404,
+    "expected": "removed",
+    "pass": true
+  },
+  {
+    "path": "js/compare.js",
+    "status": 200,
+    "expected": "matches local release",
+    "pass": true
+  },
+  {
+    "path": "js/explore.js",
+    "status": 200,
+    "expected": "matches local release",
+    "pass": true
+  },
+  {
+    "path": "js/data.js",
+    "status": 200,
+    "expected": "matches local release",
+    "pass": true
+  },
+  {
+    "path": "learn.html",
+    "status": 404,
+    "expected": "removed",
+    "pass": true
+  },
+  {
+    "path": "js/store.js",
+    "status": 404,
+    "expected": "removed",
+    "pass": true
+  },
+  {
+    "path": "js/solar-controls.js",
+    "status": 200,
+    "expected": "matches local release",
+    "pass": true
+  },
+  {
+    "path": "js/moon-app.js",
+    "status": 200,
+    "expected": "matches local release",
+    "pass": true
+  },
+  {
+    "path": "js/vr-app.js",
+    "status": 200,
+    "expected": "matches local release",
+    "pass": true
+  },
+  {
+    "path": "vr.html",
+    "status": 200,
+    "expected": "matches local release",
+    "pass": true
+  },
+  {
+    "path": "solar.html",
+    "status": 200,
+    "expected": "matches local release",
+    "pass": true
+  },
+  {
+    "path": "moon.html",
+    "status": 200,
+    "expected": "matches local release",
+    "pass": true
+  },
+  {
+    "path": "markers.html",
+    "status": 200,
+    "expected": "matches local release",
+    "pass": true
+  }
+]
