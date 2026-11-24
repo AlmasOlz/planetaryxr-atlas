@@ -9,6 +9,7 @@
     "start:https": "node scripts/serve.mjs --https",
     "test": "node --test tests/*.test.mjs",
     "test:browser": "node scripts/test-browser.mjs",
+    "test:sky:browser": "node scripts/test-sky-browser.mjs",
     "check": "node scripts/check.mjs"
   },
   "author": "CodeMacabre",

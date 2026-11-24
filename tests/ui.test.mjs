@@ -1,4 +1,3 @@
-import {stubARScene} from './ar-fixture.mjs';
 // DOM integration tests, without a GUI, browser engine, layout or GPU.
 // Linkedom is a vendored test-only DOM implementation, not a production dependency.
 import test from 'node:test';
@@ -6,6 +5,8 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {parseHTML} from './vendor/linkedom-0.18.12.mjs';
 import {fmt,BY_ID} from '../js/data.js';
+import {AR_TARGETS} from '../js/ar-targets.js';
+import {stubARScene} from './ar-fixture.mjs';
 const memory=new Map(),storage={getItem:key=>memory.get(key)??null,setItem:(key,value)=>memory.set(key,String(value)),removeItem:key=>memory.delete(key)};
 let serial=0;
 async function page(file,entry){
@@ -21,18 +22,28 @@ async function page(file,entry){
  return document;
 }
 function submit(doc,id){doc.querySelector(id).dispatchEvent(new window.Event('submit',{bubbles:true,cancelable:true}));}
-test('all nine routes expose astronomy navigation without learning, quiz or progress sections',async()=>{
- for(const route of ['index','solar','explore','moon','ar','vr','compare','markers','guide']){
-  const doc=await page(route+'.html');
-  assert.equal(doc.querySelector('a[href*="learn.html"], [data-task-count], [data-progress], #quiz-content, #storage-warning, .moon-activity'),null,route);
-  assert.equal(doc.querySelectorAll('#site-nav a').length,9,route);
-  assert.ok(doc.querySelector('a[href="moon.html"]'),route);
- }
-});
 test('shared navigation, source links and all marker cards render in the real application DOM',async()=>{
- let doc=await page('index.html','home');assert.deepEqual([...doc.querySelectorAll('nav a')].map(a=>a.getAttribute('href')),['solar.html','explore.html','moon.html','ar.html','vr.html','compare.html','markers.html','guide.html','index.html']);assert.equal(doc.querySelectorAll('.mode-card').length,7);assert.ok(doc.querySelector('.coordinate').textContent.includes(fmt(BY_ID.earth.distanceMillionKm)));
+ let doc=await page('index.html','home');assert.deepEqual([...doc.querySelectorAll('nav a')].map(a=>a.getAttribute('href')),['solar.html','sky.html','moon.html','explore.html','ar.html','vr.html','compare.html','markers.html','guide.html','index.html']);assert.equal(doc.querySelectorAll('.mode-card').length,8);assert.ok(doc.querySelector('.coordinate').textContent.includes(fmt(BY_ID.earth.distanceMillionKm)));
  doc=await page('markers.html','markers');assert.equal(doc.querySelectorAll('.marker-card').length,10);assert.equal(new Set([...doc.querySelectorAll('.marker-card img')].map(img=>img.getAttribute('src'))).size,10);
+ for(const target of AR_TARGETS){
+  const card=doc.querySelector(`#marker-${target.id}`);
+  assert.equal(card.querySelector('img').getAttribute('src'),target.preview);
+  assert.deepEqual([...card.querySelectorAll('a[download]')].map(link=>link.getAttribute('href')),[target.preview,target.marker]);
+ }
+ assert.ok(doc.querySelector('a[download][href="markers-v0.1.5.pdf"]'));
  doc=await page('guide.html','guide');assert.equal(doc.querySelectorAll('#source-list a').length,4);assert.match(doc.querySelector('#credits').textContent,/Björn Jónsson/);
+});
+test('each of the ten routes marks itself current and exposes a home link',async()=>{
+ const routes=['index','solar','explore','moon','sky','ar','vr','compare','markers','guide'];
+ for(const route of routes){
+  const doc=await page(route+'.html');
+  assert.equal(doc.querySelector('a[href*="learn.html"], [data-task-count], [data-progress], #quiz-content, #storage-warning, .moon-activity'),null);
+  assert.equal(doc.querySelector('#site-nav [aria-current="page"]').getAttribute('href'),route+'.html');
+  assert.equal(doc.querySelectorAll('#site-nav [aria-current="page"]').length,1);
+  assert.equal(doc.querySelector('.brand').getAttribute('href'),'index.html');
+  const ids=[...doc.querySelectorAll('[id]')].map(element=>element.id);
+  assert.equal(new Set(ids).size,ids.length);
+ }
 });
 test('mobile menu exposes its state and closes with Escape',async()=>{
  const doc=await page('index.html'),toggle=doc.querySelector('#menu-toggle');
@@ -45,7 +56,14 @@ test('comparison form renders both selected data columns and rejects an identica
  const doc=await page('compare.html','compare');
  assert.ok(doc.querySelector('#compare-table').textContent.includes(fmt(BY_ID.earth.diameterKm)));
  submit(doc,'#compare-form');assert.match(doc.querySelector('#compare-status').textContent,/Салыстыру дайын/);
- doc.querySelector('#compare-right').value='earth';submit(doc,'#compare-form');assert.match(doc.querySelector('#compare-status').textContent,/екі түрлі/);assert.equal(doc.querySelectorAll('#compare-table table').length,0);
+ const left=doc.querySelector('#compare-left'),right=doc.querySelector('#compare-right');
+ left.value='mars';left.dispatchEvent(new window.Event('change'));
+ right.value='earth';right.dispatchEvent(new window.Event('change'));
+ assert.equal(doc.querySelector('#compare-table table'),null);
+ submit(doc,'#compare-form');
+ assert.deepEqual([...doc.querySelectorAll('#compare-table thead th')].slice(1).map(th=>th.textContent),['Марс','Жер']);
+ assert.equal(doc.body.dataset.comparison,'mars:earth');
+ left.value='earth';submit(doc,'#compare-form');assert.match(doc.querySelector('#compare-status').textContent,/екі түрлі/);assert.equal(doc.querySelectorAll('#compare-table table').length,0);
 });
 test('AR button handles a rejected camera promise without opening a stream',async()=>{
  const doc=await page('ar.html');let requests=0;

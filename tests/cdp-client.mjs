@@ -2,9 +2,9 @@
 import {spawn} from 'node:child_process';
 import {mkdir} from 'node:fs/promises';
 import path from 'node:path';
-export async function launchChromium({profile,executable=process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe'}={}){
+export async function launchChromium({profile,executable=process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',args=[]}={}){
  await mkdir(profile,{recursive:true});
- const child=spawn(executable,['--headless=new','--remote-debugging-pipe','--no-first-run','--no-default-browser-check',`--user-data-dir=${path.resolve(profile)}`,'--window-size=1440,1000','--mute-audio'],{stdio:['ignore','ignore','pipe','pipe','pipe'],windowsHide:true});
+ const child=spawn(executable,['--headless=new','--remote-debugging-pipe','--no-first-run','--no-default-browser-check',`--user-data-dir=${path.resolve(profile)}`,'--window-size=1440,1000','--mute-audio',...args],{stdio:['ignore','ignore','pipe','pipe','pipe'],windowsHide:true});
  let next=0,buffer='',stderr='';const pending=new Map(),listeners=new Set();
  child.stderr.on('data',chunk=>{stderr=(stderr+chunk).slice(-6000);});
  child.stdio[4].on('data',chunk=>{buffer+=chunk.toString();let end;while((end=buffer.indexOf('\0'))>=0){const json=buffer.slice(0,end);buffer=buffer.slice(end+1);if(!json)continue;const message=JSON.parse(json);if(message.id){const task=pending.get(message.id);if(task){pending.delete(message.id);clearTimeout(task.timer);message.error?task.reject(Error(JSON.stringify(message.error))):task.resolve(message.result);}}else for(const fn of listeners)fn(message);}});

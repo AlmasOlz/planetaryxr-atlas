@@ -1,7 +1,8 @@
 import {PLANETS,BY_ID,fmt} from '../js/data.js';
 import {vrCapability} from '../js/capabilities.js';
 import {SOLAR_PLANETS,orderLabel} from '../js/solar-data.js';
-import {AR_TARGETS,markerTitle} from '../js/ar-targets.js';
+import {AR_TARGETS} from '../js/ar-targets.js';
+import {markerNeighbors} from '../js/ar-planets.js';
 const frame=document.querySelector('#test-frame'),output=document.querySelector('#results'),button=document.querySelector('#run');
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 let passed=0,failed=0,errors=[],resources=[];
@@ -27,7 +28,7 @@ button.addEventListener('click',async()=>{
    click(d,'#mode-orbits');const trails=d.querySelector('#solar-trails');trails.checked=false;trails.dispatchEvent(new frame.contentWindow.Event('change'));assert(snap().planets.every(p=>!p.trailVisible),'Жарық іздері өшіріледі');
    const range=d.querySelector('#solar-speed');range.value='2';range.dispatchEvent(new frame.contentWindow.Event('input'));assert(snap().speed===2,'Жылдамдық өзгерді');click(d,'#solar-reset');const distance=()=>Math.hypot(...snap().camera),full=distance();click(d,'#solar-zoom-in');assert(distance()<full,'Жақындату');click(d,'#solar-reset');assert(Math.abs(distance()-full)<.01,'Бүкіл жүйені көрсету');
   });
-  await check('Навигация және басты бет',async()=>{const d=await load('index.html');await until(()=>d.querySelector('nav a'));for(const href of ['explore.html','ar.html','vr.html','compare.html','guide.html'])assert(!!d.querySelector(`a[href="${href}"]`),href+' сілтемесі');const resources=frame.contentWindow.performance.getEntriesByType('resource');assert(!resources.some(r=>/aframe|three\.module|ar-3\.4/.test(r.name)),'Басты бет ауыр кітапханаларды жүктемейді');});
+  await check('Навигация және басты бет',async()=>{const d=await load('index.html');await until(()=>d.querySelector('nav a'));for(const href of ['solar.html','moon.html','explore.html','ar.html','vr.html','compare.html','guide.html','markers.html'])assert(!!d.querySelector(`a[href="${href}"]`),href+' сілтемесі');const resources=frame.contentWindow.performance.getEntriesByType('resource');assert(!resources.some(r=>/aframe|three\.(module|core)|ar-3\.4|astronomy|assets\/textures\//.test(r.name)),'Басты бет ауыр кітапханалар мен түпнұсқа текстураларды жүктемейді');});
   await check('Барлық 3D нысандар, Сатурн сақинасы және басқару',async()=>{
    const d=await load('explore.html?body=earth');await until(()=>frame.contentWindow.planetaryXR?.snapshot().ready);const snap=()=>frame.contentWindow.planetaryXR.snapshot();
    for(const p of PLANETS){
@@ -49,7 +50,7 @@ button.addEventListener('click',async()=>{
   await check('Нысандарды салыстыру',async()=>{const d=await load('compare.html');await until(()=>d.querySelector('#compare-table table'));click(d,'#compare-form button');assert(d.querySelector('#compare-ratio').textContent.includes(fmt(BY_ID.earth.diameterKm/BY_ID.mars.diameterKm)),'Диаметр қатынасы');d.querySelector('#compare-right').value='earth';click(d,'#compare-form button');assert(d.querySelector('#compare-status').classList.contains('error'),'Бір нысанды өзімен салыстыруға болмайды');});
   await check('Нысанды басқа режимге өткізу',async()=>{
    let d=await load('explore.html?body=neptune');await until(()=>d.body.dataset.ready==='neptune');click(d,'#add-compare');await until(()=>frame.contentDocument?.querySelector('#compare-left')?.value==='neptune'&&frame.contentDocument.querySelector('#compare-table table'));d=frame.contentDocument;assert(d.querySelector('#compare-right').value==='mars'&&d.querySelector('#compare-table').textContent.includes('Нептун'),'Нептун салыстыруға нақты берілді');
-   d=await load('explore.html?body=saturn');await until(()=>d.body.dataset.ready==='saturn');click(d,'#open-ar');await until(()=>frame.contentDocument?.body?.dataset.page==='ar'&&frame.contentWindow.planetaryXR);d=frame.contentDocument;assert(d.querySelector('#ar-info h2').textContent===markerTitle('saturn')+' маркері','AR ішінде Сатурн маркері сұралады');assert(!frame.contentWindow.planetaryXR.snapshot().active,'AR-ға ауысу камераны өздігінен қоспайды');
+   d=await load('explore.html?body=saturn');await until(()=>d.body.dataset.ready==='saturn');click(d,'#open-ar');await until(()=>frame.contentDocument?.body?.dataset.page==='ar'&&frame.contentWindow.planetaryXR);d=frame.contentDocument;assert(d.querySelector('#ar-info h2').textContent===orderLabel('saturn')+' маркері','AR ішінде Сатурн маркері сұралады');assert(!frame.contentWindow.planetaryXR.snapshot().active,'AR-ға ауысу камераны өздігінен қоспайды');
   });
   await check('AR камера қателері (жасанды API жауаптары)',async()=>{
    const d=await load('ar.html');await until(()=>frame.contentWindow.planetaryXR);const w=frame.contentWindow,media=w.navigator.mediaDevices;if(!media)throw Error('Қауіпсіз localhost/HTTPS қажет');const original=media.getUserMedia;
@@ -63,12 +64,37 @@ button.addEventListener('click',async()=>{
    media.enumerateDevices=async()=>[{kind:'videoinput',deviceId:'layout-test',label:'Layout test camera'}];
    media.getUserMedia=async()=>{const stream=source.captureStream(5);streams.push(stream);return stream;};
    try{
-    click(d,'#start-camera');await until(()=>d.querySelector('#arjs-video')?.videoWidth>0&&w.planetaryXR.snapshot().streamTracks===1,30000);
+    click(d,'#start-camera');await until(()=>d.querySelector('#arjs-video')?.videoWidth>0&&w.planetaryXR.snapshot().active,30000);
+    const scene=d.querySelector('#marker-scene');
+    assert(streams.length===1&&w.planetaryXR.snapshot().streamTracks===1,'Алғашқы қосу бір жасанды бейне ағынын қолданады');
     for(const target of AR_TARGETS){
      const img=new w.Image();img.src=target.preview;await img.decode();markerImage=img;
-     await until(()=>w.planetaryXR.snapshot().objects.some(x=>x.id===target.id&&x.ready&&x.visible),30000);click(d,`[data-marker="${target.id}"]`);assert(w.planetaryXR.snapshot().selected===target.id,target.name+' маркері жасанды бейнеден танылды');
-     if(target.id==='solar-system'){assert(w.planetaryXR.snapshot().system.planets.length===8,'Жаңа маркер толық жүйені көрсетеді');const select=d.querySelector('#ar-system-body');for(const p of SOLAR_PLANETS){select.value=p.id;select.dispatchEvent(new w.Event('change',{bubbles:true}));assert(d.querySelector('#ar-system-facts h2').textContent===orderLabel(p.id),p.name+' AR реті');}}
-     else assert(d.querySelector('#ar-info h2').textContent===orderLabel(target.id),target.name+' жеке AR ақпараты');
+     try{await until(()=>w.planetaryXR.snapshot().objects.some(x=>x.id===target.id&&x.ready&&x.visible),30000);}
+     catch(error){throw new Error(`${target.name} маркері: ${error.message}`);}
+     click(d,`[data-marker="${target.id}"]`);assert(w.planetaryXR.snapshot().selected===target.id,target.name+' маркері жасанды бейнеден танылды');
+     if(target.id==='solar-system'){
+      const snap=()=>w.planetaryXR.snapshot().system;
+      assert(snap().planets.length===8,'Жаңа маркер толық жүйені көрсетеді');
+      const select=d.querySelector('#ar-system-body'),mode=d.querySelector('#ar-system-mode');
+      for(const p of SOLAR_PLANETS){
+       select.value=p.id;select.dispatchEvent(new w.Event('change',{bubbles:true}));
+       assert(d.querySelector('#ar-system-facts h2').textContent===orderLabel(p.id),p.name+' AR реті');
+       assert(snap().planets.find(item=>item.orbitSelected)?.id===p.id,p.name+' AR орбитасы');
+      }
+      mode.value='order';mode.dispatchEvent(new w.Event('change',{bubbles:true}));
+      assert(snap().mode==='order'&&snap().planets.every(p=>!p.orbitVisible),'AR жүйесінің реті режимі');
+      mode.value='orbits';mode.dispatchEvent(new w.Event('change',{bubbles:true}));
+      assert(snap().mode==='orbits'&&snap().planets.find(p=>p.orbitSelected)?.id==='neptune','AR жүйесі режим ауысқанда таңдауды сақтайды');
+     }
+     else{
+      assert(d.querySelector('#ar-info h2').textContent===orderLabel(target.id),target.name+' жеке AR ақпараты');
+      const {previous,next}=markerNeighbors(target.id);
+      const expected=[previous,target,next].filter(Boolean).map(planet=>planet.id);
+      const cluster=d.querySelector(`#marker-${target.id}`).getObject3D('planet');
+      const actual=[...cluster.children].sort((a,b)=>a.position.x-b.position.x).map(model=>model.name);
+      assert(actual.join()===expected.join(),target.name+' AR көршілерінің орналасуы');
+      assert(d.querySelector('#ar-neighbors').hidden===(expected.length===1),target.name+' AR қатар белгісі');
+     }
     }
     markerImage=null;await until(()=>w.planetaryXR.snapshot().visible.length===0);assert(d.querySelector('#ar-scale').disabled,'Маркер жоғалғанда басқару өшеді');
     for(const [width,height] of [[1280,850],[375,812],[812,375]]){
@@ -82,7 +108,12 @@ button.addEventListener('click',async()=>{
     click(d,'#stop-camera');assert(streams.every(stream=>stream.getTracks().every(track=>track.readyState==='ended')),'Камера өшкенде жасанды бейненің барлық ағыны тоқтайды');
     const start=d.querySelector('#start-camera'),rect=start.getBoundingClientRect();frame.contentWindow.scrollTo(0,0);start.scrollIntoView({block:'center'});const visible=start.getBoundingClientRect();
     assert(rect.width>0&&start.contains(d.elementFromPoint(visible.left+visible.width/2,visible.top+visible.height/2)),'Қайта қосу батырмасын 3D қабаты жаппайды');
-    click(d,'#start-camera');await until(()=>!w.planetaryXR.snapshot().starting&&w.planetaryXR.snapshot().streamTracks===1);click(d,'#stop-camera');
+    click(d,'#start-camera');await until(()=>w.planetaryXR.snapshot().active);
+    assert(streams.length===2&&d.querySelector('#marker-scene')===scene,'Камера қайта қосылғанда бір жаңа ағын және сол сахна');
+    const restartMarker=new w.Image();restartMarker.src=AR_TARGETS[0].preview;await restartMarker.decode();markerImage=restartMarker;
+    await until(()=>w.planetaryXR.snapshot().visible.includes(AR_TARGETS[0].id),30000);
+    assert(!d.querySelector('#ar-scale').disabled,'Қайта қосылған соң AR.js маркерді жасанды бейнеден қайта таниды');
+    click(d,'#stop-camera');
 
    }finally{w.clearInterval(paint);media.getUserMedia=original;media.enumerateDevices=enumerate;streams.forEach(stream=>stream.getTracks().forEach(track=>track.stop()));frame.style.width='1200px';frame.style.height='850px';}
   });
@@ -90,9 +121,12 @@ button.addEventListener('click',async()=>{
    const d=await load('vr.html');await until(()=>frame.contentWindow.planetaryXR?.snapshot().ready===9);const w=frame.contentWindow;
    const result=await vrCapability({secure:true,xr:{isSessionSupported:async()=>false}});assert(!result.supported&&result.message.includes('қолжетімсіз'),'immersive-vr жоқ деген түсінікті жауап');assert(w.planetaryXR.snapshot().mode==='3d','Шлемсіз қарау VR деп белгіленбейді');
    if(!w.planetaryXR.snapshot().supported)assert(!d.querySelector('#xr-fallback').hidden&&d.querySelector('#enter-vr').hidden,'Нақты браузер: VR жоқ, балама 3D сілтемесі көрінеді');
+   d.querySelector('#vr-body').value='saturn';click(d,'#vr-select');
+   assert(!d.querySelector('#vr-ring').hidden,'Сатурн сақинасын қарау батырмасы көрінеді');
+   click(d,'#vr-ring');assert(d.querySelector('#vr-load-status').textContent.includes('Сатурн сақинасы зерттелді'),'Сақина ақпараты 3D қарауда ашылды');
   });
   await check('Компьютер, телефон және көлденең экран орналасуы',async()=>{
-   for(const [width,height] of [[1280,850],[768,1024],[375,812],[320,740],[812,375]]){
+   for(const [width,height] of [[1440,900],[1280,850],[768,1024],[390,844],[375,812],[360,800],[320,740],[812,375]]){
     frame.style.width=width+'px';frame.style.height=height+'px';
     for(const route of ['index.html','solar.html','moon.html','explore.html','ar.html','vr.html','compare.html','markers.html','guide.html']){
      const d=await load(route);await until(()=>d.querySelector('nav a'));if(route==='explore.html'){

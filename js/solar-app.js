@@ -6,15 +6,22 @@ import {buildSolarSystem} from './solar-model.js';
 import {fullSystemPose,ORBIT_VIEW_TILT,selectionGesture} from './solar-view.js';
 
 const host=$('#solar-scene'),loading=$('#solar-status'),abort=new AbortController(),signal=abort.signal;
+const requestedBody=new URLSearchParams(location.search).get('body');
 let world,system,observer,closed=false;
 let ready=false;const gesture=selectionGesture();
 const ui=createSolarControls({onReset:fitView,onZoom:zoom});
 function fail(error){
+ const selected=system?.snapshot().selected||requestedBody;
  host.setAttribute('aria-busy','false');$('#solar-placeholder').hidden=true;
- document.body.dataset.ready='error';status(loading,'Күн жүйесін ашу мүмкін болмады. WebGL қолдауын және жоба ресурстарын тексеріп, бетті жаңарт.',true);
- ready=false;abort.abort();observer?.disconnect();ui.dispose();system?.dispose();world?.dispose();
- console.error(error);
+ document.body.dataset.ready='solar-fallback';
+ status(loading,'3D көрінісі қолжетімсіз. Планеталарды 2D сызбадан немесе тізімнен таңда.');
+ ready=false;closed=true;abort.abort();observer?.disconnect();system?.dispose();world?.dispose();
+ system=world=null;
+ $('#solar-3d-controls').hidden=$('#solar-3d-options').hidden=$('#solar-scene-help').hidden=true;
+ ui.fallback(selected);
+ console.warn('PlanetaryXR Solar 3D:',error);
 }
+window.addEventListener('pagehide',()=>{closed=true;abort.abort();observer?.disconnect();ui.dispose();system?.dispose();world?.dispose();},{once:true});
 function fitView(){
  if(!world||!system)return;
  const {mode}=system.snapshot();
@@ -38,19 +45,19 @@ try{
  world=createWorld(host,{solar:true});world.controls.maxPolarAngle=Math.PI*.49;world.controls.enablePan=true;world.controls.screenSpacePanning=false;
  world.renderer.domElement.setAttribute('aria-label','Күн мен сегіз планета. Таңдау үшін модельді немесе планеталар тізімін қолдан.');
  const clock=new THREE.Clock();world.renderer.setAnimationLoop(()=>{const delta=clock.getDelta();system?.update(delta);world.controls.update();world.renderer.render(world.scene,world.camera);});
- window.addEventListener('pagehide',()=>{closed=true;abort.abort();observer?.disconnect();ui.dispose();system?.dispose();world.dispose();},{once:true});
  observer=new ResizeObserver(()=>{if(ready)fitView();});observer.observe(host);
  const canvas=world.renderer.domElement;
  canvas.addEventListener('pointerdown',e=>gesture.begin(e),{signal});
  canvas.addEventListener('pointermove',e=>gesture.move(e),{signal});
  canvas.addEventListener('pointerup',e=>{if(gesture.end(e))pick(e);},{signal});
  canvas.addEventListener('pointercancel',()=>gesture.cancel(),{signal});
- host.addEventListener('rendererror',e=>{closed=true;fail(new Error(e.detail));},{signal});
- system=await buildSolarSystem(THREE,{allOrbitLabels:false,onProgress:(count,total)=>{if(!closed)status(loading,`Планеталар жүктелді: ${count} / ${total}`);}});
- if(closed){system.dispose();}else{
+ host.addEventListener('rendererror',e=>fail(new Error(e.detail)),{signal});
+ const loaded=await buildSolarSystem(THREE,{allOrbitLabels:false,onProgress:(count,total)=>{if(!closed)status(loading,`Планеталар жүктелді: ${count} / ${total}`);}});
+ if(closed){loaded.dispose();}else{
+  system=loaded;
   world.scene.add(system.group);
-  ready=true;ui.connect(system,{body:new URLSearchParams(location.search).get('body')});
+  ready=true;ui.connect(system,{body:requestedBody});
   $('#solar-placeholder').hidden=true;host.setAttribute('aria-busy','false');document.body.dataset.ready='solar';status(loading,'Күн және 8 планета дайын · Шартты масштаб');
+  window.planetaryXR=Object.freeze({snapshot:()=>({...(system?.snapshot()||{}),camera:world?.camera.position.toArray(),controls:{touchRotate:world?.controls.touches.ONE===THREE.TOUCH.ROTATE,touchZoom:world?.controls.touches.TWO===THREE.TOUCH.DOLLY_PAN},projected:system?SOLAR_PLANETS.map(p=>{const v=system.bodies.get(p.id).getWorldPosition(new THREE.Vector3()).project(world.camera),r=canvas.getBoundingClientRect();return {id:p.id,x:r.left+(v.x+1)*r.width/2,y:r.top+(1-v.y)*r.height/2,z:v.z};}):[]})});
  }
- window.planetaryXR=Object.freeze({snapshot:()=>({...(system?.snapshot()||{}),camera:world.camera.position.toArray(),controls:{touchRotate:world.controls.touches.ONE===THREE.TOUCH.ROTATE,touchZoom:world.controls.touches.TWO===THREE.TOUCH.DOLLY_PAN},projected:SOLAR_PLANETS.map(p=>{const v=system.bodies.get(p.id).getWorldPosition(new THREE.Vector3()).project(world.camera),r=canvas.getBoundingClientRect();return {id:p.id,x:r.left+(v.x+1)*r.width/2,y:r.top+(1-v.y)*r.height/2,z:v.z};})})});
 }catch(error){if(!closed)fail(error);}

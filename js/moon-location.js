@@ -1,4 +1,4 @@
-import {validateObserver} from './moon-astronomy.js';
+import {validateObserver} from './observer-astronomy.js';
 
 export function locationError(code){
  const messages={

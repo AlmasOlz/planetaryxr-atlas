@@ -29,7 +29,7 @@ try{
  async function until(expression,timeout=30000){const start=Date.now();while(Date.now()-start<timeout){if(await evaluate(expression))return;await delay(100);}throw Error('Browser condition timed out: '+expression);}
  async function mouse(type,x,y,extra={}){await send('Input.dispatchMouseEvent',{type,x,y,...extra});}
  async function touch(type,points){await send('Input.dispatchTouchEvent',{type,touchPoints:points.map(([id,x,y])=>({id,x,y,radiusX:4,radiusY:4,force:.7}))});}
- for(const [width,height,mobile] of [[1440,1000,false],[390,844,true]]){
+ for(const [width,height,mobile] of [[1440,900,false],[390,844,true]]){
   await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile});await send('Emulation.setTouchEmulationEnabled',{enabled:mobile,maxTouchPoints:5});
   await send('Page.navigate',{url:origin+'/solar.html?qa=1'});await until("document.body?.dataset.ready==='solar'||document.body?.dataset.ready==='error'");assert(await evaluate("document.body.dataset.ready==='solar'"),`${width}: WebGL scene ready`);
   await evaluate("if(!window.planetaryXR.snapshot().paused)document.querySelector('#solar-play').click();document.querySelector('#solar-scene').scrollIntoView({block:'center'});");await delay(150);
@@ -49,11 +49,18 @@ try{
   assert(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),`${width}: no page overflow`);
   const shot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});await writeFile(path.join(output,`solar-${width}.png`),Buffer.from(shot.data,'base64'));
  }
- await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});await send('Emulation.setTouchEmulationEnabled',{enabled:false});
- await send('Page.navigate',{url:origin+'/tests/browser.html'});await until("!!document.querySelector('#run')");await evaluate("document.querySelector('#run').click()");
+ await send('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});await send('Emulation.setTouchEmulationEnabled',{enabled:false});
+ await send('Page.navigate',{url:origin+'/tests/browser.html'});await until("document.readyState==='complete'&&!!document.querySelector('#run')");await evaluate("document.querySelector('#run').click()");
+ await until("document.querySelector('#run').disabled||document.querySelector('#results').textContent.length>0");
  await until("!document.querySelector('#run').disabled&&document.querySelector('#results').textContent.includes('Нәтиже:')",300000);
  const results=await evaluate("document.querySelector('#results').textContent"),match=results.match(/Нәтиже:\s*(\d+) тексеру өтті,\s*(\d+) бөлім сәтсіз/);
- await writeFile(path.join(output,'browser-results.txt'),results);assert(match&&Number(match[2])===0,'Existing browser regression harness');assert(errors.length===0,'No unhandled browser exceptions');
- console.log(`${checks.length} native-input checks passed. Browser harness: ${match[1]} checks, ${match[2]} failed sections.`);
+ await writeFile(path.join(output,'browser-results.txt'),results);
+ await send('Page.navigate',{url:origin+'/tests/moon-browser.html'});await until("document.readyState==='complete'&&!!document.querySelector('#run')");await evaluate("document.querySelector('#run').click()");
+ await until("document.querySelector('#run').disabled||document.querySelector('#results').textContent.length>0");
+ await until("!document.querySelector('#run').disabled&&document.querySelector('#results').textContent.includes('Нәтиже:')",300000);
+ const moonResults=await evaluate("document.querySelector('#results').textContent"),moonMatch=moonResults.match(/Нәтиже:\s*(\d+) тексеру өтті,\s*(\d+) бөлім сәтсіз/);
+ await writeFile(path.join(output,'moon-browser-results.txt'),moonResults);
+ assert(match&&Number(match[2])===0,'Browser regression harness');assert(moonMatch&&Number(moonMatch[2])===0,'Moon browser harness');assert(errors.length===0,'No unhandled browser exceptions');
+ console.log(`${checks.length} script checks passed. Browser harness: ${match[1]} checks. Moon: ${moonMatch[1]} checks.`);
 }catch(error){errors.push(error.message);console.error('Browser QA blocked or failed: '+error.message);process.exitCode=1;}
 finally{await writeFile(path.join(output,'browser-run.json'),JSON.stringify({checks,errors,resources},null,2));await browser?.close();}

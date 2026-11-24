@@ -7,6 +7,7 @@ import {SYSTEM_MARKER,SOLAR_PLANETS,orderFromSun} from './solar-data.js';
 import {AR_TARGETS,AR_BY_ID,markerTitle,markerHeight} from './ar-targets.js';
 import {buildMarkerPlanets,markerNeighbors} from './ar-planets.js';
 
+const MARS='mars';
 let scene=null,sceneReady=null,selected=null,stream=null,active=false,starting=false,closed=false,run=0,libraries=null,everFound=false,manualSelection=false;
 const slots=new Map(),host=$('#ar-host'),abort=new AbortController(),signal=abort.signal;
 const requestedBody=new URLSearchParams(location.search).get('body'),reduceMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||false;
@@ -14,8 +15,25 @@ if(AR_BY_ID[requestedBody]){
  $('#ar-info').innerHTML=`<span class="eyebrow">Таңдалған нысан</span><h2>${markerTitle(requestedBody)} маркері</h2><p>Камераны қосып, осы нысанның маркерін көрсет. Модель маркер танылғанда ғана ашылады.</p>`;
  $('#ar-welcome a').href=requestedBody===SYSTEM_MARKER.id?'solar.html':`explore.html?body=${requestedBody}${new URLSearchParams(location.search).get('qa')==='1'?'&qa=1':''}`;
 }
-const selectedBody=slot=>slot?.system?.snapshot().selected||selected;
-const selectedModel=slot=>slot?.system?.bodies.get(selectedBody(slot))||slot?.planet;
+const activeSystem=slot=>slot?.model&&slot.model===slot.systemModel?slot.system:null;
+const selectedBody=slot=>activeSystem(slot)?.snapshot().selected||selected;
+const selectedModel=slot=>activeSystem(slot)?.bodies.get(selectedBody(slot))||slot?.planet;
+const isPaused=slot=>activeSystem(slot)?slot.systemPaused:slot?.paused;
+function setPaused(slot,paused){
+ const system=activeSystem(slot);
+ if(system){slot.systemPaused=paused;system.setPaused(paused);}
+ else slot.paused=paused;
+}
+function placeModel(id,slot){
+ slot.model.scale.setScalar(slot.scale);
+ slot.model.position.y=markerHeight(activeSystem(slot)?SYSTEM_MARKER.id:id,slot.scale);
+}
+function mountModel(id,slot,model){
+ if(slot.model===model)return;
+ slot.model=model;
+ placeModel(id,slot);
+ slot.marker.setObject3D('planet',model);
+}
 function cameraSource(){return scene?.systems?.arjs?._arSession?.arSource;}
 function stopTracks(value){value?.getTracks?.().forEach(t=>t.stop());}
 function resizeVideo(){
@@ -31,7 +49,13 @@ const resizeObserver=new ResizeObserver(resizeVideo);resizeObserver.observe(host
 // A-Frame also resizes its canvas on window resize. Apply the embedded crop last.
 window.addEventListener('resize',()=>requestAnimationFrame(resizeVideo),{signal});
 function update(){
- const slot=slots.get(selected),usable=active&&slot?.visible&&!!slot.model;
+ const slot=slots.get(selected),usable=active&&slot?.visible&&!!slot.model,system=activeSystem(slot);
+ const marsView=usable&&selected===MARS;
+ $('#ar-mars-view').hidden=!marsView;
+ $('#ar-mars-neighbors').disabled=!marsView;
+ $('#ar-mars-system').disabled=!marsView||!!slot?.systemLoading;
+ $('#ar-mars-neighbors').setAttribute('aria-pressed',String(marsView&&!system));
+ $('#ar-mars-system').setAttribute('aria-pressed',String(marsView&&!!system));
  for(const button of $('#visible-markers').children){
   button.hidden=!slots.get(button.dataset.marker)?.visible;
   button.setAttribute('aria-pressed',String(selected===button.dataset.marker));
@@ -41,13 +65,13 @@ function update(){
  $('#ar-ring').hidden=selectedBody(slot)!=='saturn';$('#ar-ring').disabled=!usable||!selectedModel(slot)?.userData.ringReady;
  const neighborhood=$('#ar-neighbors');
  const {previous,next}=markerNeighbors(selected);
- neighborhood.hidden=!usable||(!previous&&!next);
+ neighborhood.hidden=!usable||!!system||(!previous&&!next);
  if(!neighborhood.hidden){
   const order=[previous,AR_BY_ID[selected],next].filter(Boolean).map(planet=>planet.name);
   neighborhood.textContent=`Күннен орналасу реті · ${order.join(' → ')}`;
  }
- slot?.system?.setPaused(slot.paused);
- $('#ar-spin').textContent=slot?.paused?'Айналуды жалғастыру':'Айналуды тоқтату';$('#ar-spin').setAttribute('aria-pressed',String(!!slot?.paused));
+ const paused=isPaused(slot);
+ $('#ar-spin').textContent=paused?'Айналуды жалғастыру':'Айналуды тоқтату';$('#ar-spin').setAttribute('aria-pressed',String(!!paused));
  if(slot){$('#ar-scale').value=slot.scale;$('#ar-scale-value').textContent=`${fmt(slot.scale)}×`;}
  if(!active)status($('#marker-status'),'Камера өшірулі');
  else if(slot?.visible)status($('#marker-status'),`Маркер табылды · ${AR_BY_ID[selected].name}`);
@@ -58,17 +82,18 @@ function update(){
 function choose(id){
  if(!slots.has(id))return;selected=id;const p=AR_BY_ID[id];
  $('#ar-info').innerHTML=`<span class="eyebrow">${p.type}</span><h2>${markerTitle(id)}</h2><p>${slots.get(id).model?'Модель дайын. Ақпаратын ашып зертте.':'Модель жүктелуде…'}</p>`;
- if(id===SYSTEM_MARKER.id&&slots.get(id).system)fullSystemInfo();
+ const system=activeSystem(slots.get(id));
+ if(system)fullSystemInfo(system,id===SYSTEM_MARKER.id);
  status($('#ar-observation-status'),'');update();
 }
-function fullSystemInfo(){
- const slot=slots.get(SYSTEM_MARKER.id),system=slot?.system;if(!system)return;
+function fullSystemInfo(system,showOrderMode){
  const snapshot=system.snapshot();
- $('#ar-info').innerHTML=`<div class="ar-system-summary"><span class="eyebrow">Толық жүйе · шартты масштаб</span><h2>Күн және 8 планета</h2><p>Өлшемдер, қашықтықтар мен периодтар көрнекілік үшін ықшамдалған. Планетаны таңдасаң, оның орбитасы белгіленеді.</p></div><label class="field ar-system-picker">Көрініс<select id="ar-system-mode"><option value="orbits" ${snapshot.mode==='orbits'?'selected':''}>Орбиталар</option><option value="order" ${snapshot.mode==='order'?'selected':''}>Реті — көрнекі сызба</option></select></label><label class="field ar-system-picker">Планета<select id="ar-system-body">${SOLAR_PLANETS.map(p=>`<option value="${p.id}" ${p.id===snapshot.selected?'selected':''}>${orderFromSun(p.id)} · ${p.name}</option>`).join('')}</select></label><div id="ar-system-facts"></div>`;
+ const modePicker=showOrderMode?`<label class="field ar-system-picker">Көрініс<select id="ar-system-mode"><option value="orbits" ${snapshot.mode==='orbits'?'selected':''}>Орбиталар</option><option value="order" ${snapshot.mode==='order'?'selected':''}>Реті — көрнекі сызба</option></select></label>`:'';
+ $('#ar-info').innerHTML=`<div class="ar-system-summary"><span class="eyebrow">Толық жүйе · шартты масштаб</span><h2>Күн және 8 планета</h2><p>Өлшемдер, қашықтықтар мен периодтар көрнекілік үшін ықшамдалған. Планетаны таңдасаң, оның орбитасы белгіленеді.</p></div>${modePicker}<label class="field ar-system-picker">Планета<select id="ar-system-body">${SOLAR_PLANETS.map(p=>`<option value="${p.id}" ${p.id===snapshot.selected?'selected':''}>${orderFromSun(p.id)} · ${p.name}</option>`).join('')}</select></label><div id="ar-system-facts"></div>`;
  const facts=()=>{const id=system.snapshot().selected;showInfo(BY_ID[id],$('#ar-system-facts'));$('#ar-system-facts h2').textContent=markerTitle(id);};facts();
 }
 $('#ar-info').addEventListener('change',event=>{
- const slot=slots.get(selected),system=slot?.system;
+ const slot=slots.get(selected),system=activeSystem(slot);
  if(!active||!slot?.visible||!system)return;
  if(event.target.id==='ar-system-mode')system.setMode(event.target.value);
  if(event.target.id==='ar-system-body'&&system.select(event.target.value)){
@@ -80,10 +105,51 @@ $('#ar-info').addEventListener('change',event=>{
 function observe(ring=false){
  const slot=slots.get(selected);if(!active||!slot?.visible||!slot.model)return;
  const body=selectedBody(slot),model=selectedModel(slot);
- if(!slot.system){showInfo(BY_ID[body],$('#ar-info'));$('#ar-info h2').textContent=markerTitle(body);}
+ if(!activeSystem(slot)){showInfo(BY_ID[body],$('#ar-info'));$('#ar-info h2').textContent=markerTitle(body);}
  if(ring&&model?.userData.ringReady)model.rotation.x=-Math.PI/5;
 
  status($('#ar-observation-status'),ring?'Сақина зерттелді · AR · маркер танылды':'Ақпарат ашылды · AR · маркер танылды');
+}
+async function prepareSystem(id,slot){
+ const compact=id===MARS;
+ const system=await buildSolarSystem(window.AFRAME.THREE,{
+  segments:24,allOrbitLabels:!compact,lightFromSun:!compact,
+  onProgress:(count,total)=>{if(active&&selected===id&&slot.visible&&(!compact||slot.showSystem))status($('#ar-status'),`Күн жүйесі: ${count} / ${total} планета`);}
+ });
+ if(closed){system.dispose();return null;}
+ if(compact){system.select(MARS);system.setTrails(false);}
+ system.setPaused(slot.systemPaused);
+ system.group.scale.setScalar(.05);
+ const model=new window.AFRAME.THREE.Group();
+ model.add(system.group);
+ model.userData.spin=system.group;
+ slot.system=system;slot.systemModel=model;
+ return model;
+}
+function showMarsModel(slot,model){
+ mountModel(MARS,slot,model);
+ if(!active||selected!==MARS||!slot.visible)return;
+ choose(MARS);
+ status($('#ar-status'),activeSystem(slot)?'Марс маркері · Күн және 8 планета':'Марс маркері · Көрші планеталар');
+}
+async function switchMarsView(showSystem){
+ const slot=slots.get(MARS);
+ if(!active||selected!==MARS||!slot?.visible||!slot.neighborsModel)return;
+ slot.showSystem=showSystem;
+ const cached=showSystem?slot.systemModel:slot.neighborsModel;
+ if(cached){showMarsModel(slot,cached);return;}
+ if(slot.systemLoading)return;
+ slot.systemLoading=true;update();status($('#ar-status'),'Күн жүйесі жүктелуде…');
+ try{
+  const model=await prepareSystem(MARS,slot);
+  if(model&&slot.showSystem)showMarsModel(slot,model);
+ }catch(error){
+  if(active&&selected===MARS&&slot.visible&&slot.showSystem)status($('#ar-status'),'Күн жүйесін жүктеу мүмкін болмады. Қайта таңда.',true);
+  console.error(error);
+ }finally{
+  slot.systemLoading=false;
+  if(!closed)update();
+ }
 }
 async function found(id){
  const slot=slots.get(id);if(!active||!slot)return;slot.visible=true;everFound=true;
@@ -93,16 +159,16 @@ async function found(id){
  try{
   let model;
   if(id===SYSTEM_MARKER.id){
-   const system=await buildSolarSystem(window.AFRAME.THREE,{segments:24,onProgress:(count,total)=>status($('#ar-status'),`Күн жүйесі: ${count} / ${total} планета`)});
-   if(closed){system.dispose();return;}slot.system=system;system.setPaused(slot.paused);system.group.scale.setScalar(.05);model=new window.AFRAME.THREE.Group();model.add(system.group);model.userData.ready=true;model.userData.spin=system.group;
+   model=await prepareSystem(id,slot);
   }else{
    const cluster=await buildMarkerPlanets(window.AFRAME.THREE,BY_ID[id]);
    model=cluster.group;
    slot.planet=cluster.center;
    slot.missingNeighbors=cluster.missing;
+   slot.neighborsModel=model;
   }
-  if(closed){disposeObject(model);return;}slot.model=model;model.scale.setScalar(slot.scale);model.position.y=markerHeight(id,slot.scale);
-  slot.marker.setObject3D('planet',model);
+  if(closed){disposeObject(model);return;}
+  mountModel(id,slot,model);
   if(active&&slot.visible){
    if(selected===id)choose(id);
    const missing=slot.missingNeighbors;
@@ -120,7 +186,7 @@ async function loadLibraries(){
  })().catch(e=>{libraries=null;throw e;});return libraries;
 }
 function createScene(){
- if(!window.AFRAME.components['planetary-models'])window.AFRAME.registerComponent('planetary-models',{tick(_time,delta){if(!active)return;for(const [id,slot] of slots)if(slot.visible&&slot.model){if(slot.system)slot.system.update(Math.min(delta,50)/1000);else if(!slot.paused)slot.model.userData.spin.rotation.y+=Math.min(delta,50)/1000*.2*(BY_ID[id].rotationHours<0?-1:1);}}});
+ if(!window.AFRAME.components['planetary-models'])window.AFRAME.registerComponent('planetary-models',{tick(_time,delta){if(!active)return;for(const [id,slot] of slots)if(slot.visible&&slot.model){const system=activeSystem(slot);if(system)system.update(Math.min(delta,50)/1000);else if(!slot.paused)slot.model.userData.spin.rotation.y+=Math.min(delta,50)/1000*.2*(BY_ID[id].rotationHours<0?-1:1);}}});
  scene=document.createElement('a-scene');scene.id='marker-scene';scene.setAttribute('embedded','');scene.setAttribute('vr-mode-ui','enabled:false');scene.setAttribute('loading-screen','enabled:false');scene.setAttribute('device-orientation-permission-ui','enabled:false');
  // A-Frame appends "p" for Three.js: medium becomes mediump, not mediumpp.
  scene.setAttribute('renderer','antialias:true; alpha:true; precision:medium');
@@ -129,7 +195,7 @@ function createScene(){
  $('#visible-markers').innerHTML=AR_TARGETS.map(p=>`<button class="small" data-marker="${p.id}" aria-pressed="false" hidden>${p.name}</button>`).join('');
  for(const p of AR_TARGETS){
   const marker=document.createElement('a-marker');marker.id=`marker-${p.id}`;marker.setAttribute('type','pattern');marker.setAttribute('url',p.marker);marker.setAttribute('emitevents','true');
-  slots.set(p.id,{marker,model:null,planet:null,system:null,loading:false,visible:false,paused:reduceMotion,scale:.5});
+  slots.set(p.id,{marker,model:null,planet:null,system:null,loading:false,visible:false,paused:reduceMotion,systemPaused:reduceMotion,scale:.5});
   marker.addEventListener('markerFound',()=>found(p.id),{signal});marker.addEventListener('markerLost',()=>{if(!active)return;const slot=slots.get(p.id);slot.visible=false;if(selected===p.id)status($('#ar-status'),`${p.name} маркері көрінбей қалды. Қайта көрсет немесе танылған басқа нысанды таңда.`);update();},{signal});
   scene.append(marker);
  }
@@ -205,11 +271,13 @@ window.addEventListener('arjs-video-loaded',e=>{
 },{signal});
 $('#start-camera').addEventListener('click',start,{signal});$('#stop-camera').addEventListener('click',stop,{signal});
 $('#visible-markers').addEventListener('click',e=>{const b=e.target.closest('[data-marker]');if(b&&!b.hidden){manualSelection=true;choose(b.dataset.marker);}},{signal});
-$('#ar-scale').addEventListener('input',e=>{const slot=slots.get(selected);if(!active||!slot?.visible||!slot.model)return;slot.scale=Number(e.target.value);slot.model.scale.setScalar(slot.scale);slot.model.position.y=markerHeight(selected,slot.scale);$('#ar-scale-value').textContent=`${fmt(slot.scale)}×`;},{signal});
-$('#ar-spin').addEventListener('click',()=>{const slot=slots.get(selected);if(slot?.visible){slot.paused=!slot.paused;update();}},{signal});
-$('#ar-reset').addEventListener('click',()=>{const slot=slots.get(selected);if(slot?.visible&&slot.model){slot.scale=.5;slot.paused=reduceMotion;slot.model.scale.setScalar(.5);slot.model.position.y=markerHeight(selected,.5);slot.model.userData.spin.rotation.y=0;selectedModel(slot).rotation.x=0;update();}},{signal});
+$('#ar-mars-neighbors').addEventListener('click',()=>switchMarsView(false),{signal});
+$('#ar-mars-system').addEventListener('click',()=>switchMarsView(true),{signal});
+$('#ar-scale').addEventListener('input',e=>{const slot=slots.get(selected);if(!active||!slot?.visible||!slot.model)return;slot.scale=Number(e.target.value);placeModel(selected,slot);$('#ar-scale-value').textContent=`${fmt(slot.scale)}×`;},{signal});
+$('#ar-spin').addEventListener('click',()=>{const slot=slots.get(selected);if(slot?.visible&&slot.model){setPaused(slot,!isPaused(slot));update();}},{signal});
+$('#ar-reset').addEventListener('click',()=>{const slot=slots.get(selected);if(slot?.visible&&slot.model){slot.scale=.5;setPaused(slot,reduceMotion);placeModel(selected,slot);slot.model.userData.spin.rotation.y=0;selectedModel(slot).rotation.x=0;update();}},{signal});
 $('#ar-open-info').addEventListener('click',()=>observe(),{signal});$('#ar-ring').addEventListener('click',()=>observe(true),{signal});
 for(const [id,label,angle] of [['ar-rotate-left','↶',-.35],['ar-rotate-right','↷',.35]]){const b=document.createElement('button');b.id=id;b.className='small';b.disabled=true;b.textContent=label;b.setAttribute('aria-label',angle<0?'Модельді солға бұру':'Модельді оңға бұру');$('#ar-reset').after(b);b.addEventListener('click',()=>{const slot=slots.get(selected);if(slot?.visible&&slot.model)slot.model.userData.spin.rotation.y+=angle;},{signal});}
-window.addEventListener('pagehide',()=>{closed=true;stop();abort.abort();resizeObserver.disconnect();for(const slot of slots.values()){slot.system?.dispose();disposeObject(slot.model);}const source=cameraSource();if(source){source.domElement.onloadeddata=null;source.dispose();}scene?.systems?.arjs?._arSession?.arContext?.arController?.dispose?.();scene?.renderer?.dispose();scene?.renderer?.forceContextLoss();scene?.remove();},{once:true});
-window.planetaryXR=Object.freeze({snapshot:()=>({active,starting,selected,targets:[...slots.keys()],objects:[...slots].map(([id,s])=>({id,scale:s.scale,ready:!!s.model,visible:s.visible})),system:slots.get(SYSTEM_MARKER.id)?.system?.snapshot()||null,visible:[...slots].filter(([,s])=>s.visible).map(([id])=>id),streamTracks:stream?.getTracks().filter(t=>t.readyState==='live').length||0,aframe:window.AFRAME?.version,three:window.AFRAME?.THREE.REVISION})});
+window.addEventListener('pagehide',()=>{closed=true;stop();abort.abort();resizeObserver.disconnect();for(const slot of slots.values()){slot.system?.dispose();disposeObject(slot.systemModel);disposeObject(slot.neighborsModel);}const source=cameraSource();if(source){source.domElement.onloadeddata=null;source.dispose();}scene?.systems?.arjs?._arSession?.arContext?.arController?.dispose?.();scene?.renderer?.dispose();scene?.renderer?.forceContextLoss();scene?.remove();},{once:true});
+window.planetaryXR=Object.freeze({snapshot:()=>({active,starting,selected,targets:[...slots.keys()],objects:[...slots].map(([id,s])=>({id,scale:s.scale,ready:!!s.model,visible:s.visible})),system:(activeSystem(slots.get(selected))||slots.get(SYSTEM_MARKER.id)?.system)?.snapshot()||null,visible:[...slots].filter(([,s])=>s.visible).map(([id])=>id),streamTracks:stream?.getTracks().filter(t=>t.readyState==='live').length||0,aframe:window.AFRAME?.version,three:window.AFRAME?.THREE.REVISION})});
 update();

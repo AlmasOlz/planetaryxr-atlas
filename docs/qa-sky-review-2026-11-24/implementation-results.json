@@ -1,0 +1,1091 @@
+{
+  "checks": [
+    {
+      "label": "Home and primary navigation link to sky",
+      "passed": true
+    },
+    {
+      "label": "Home does not fetch sky or ephemeris modules",
+      "passed": true
+    },
+    {
+      "label": "Direct Moon link selects Moon and loads all 69 objects",
+      "passed": true
+    },
+    {
+      "label": "Astana preset, live time, reduced motion and opt-in geolocation",
+      "passed": true
+    },
+    {
+      "label": "Time step updates the map and Moon readout",
+      "passed": true
+    },
+    {
+      "label": "City change recomputes the map in its IANA zone",
+      "passed": true
+    },
+    {
+      "label": "Denied geolocation reports the error",
+      "passed": true
+    },
+    {
+      "label": "Invalid coordinates give a Kazakh form error",
+      "passed": true
+    },
+    {
+      "label": "Manual location works after permission denial and uses the device zone",
+      "passed": true
+    },
+    {
+      "label": "Nonexistent local time is rejected",
+      "passed": true
+    },
+    {
+      "label": "Repeated local time explicitly selects the first occurrence",
+      "passed": true
+    },
+    {
+      "label": "Changing display zone preserves the UTC instant",
+      "passed": true
+    },
+    {
+      "label": "Search and list select Шолпан",
+      "passed": true
+    },
+    {
+      "label": "Search and list select Венера",
+      "passed": true
+    },
+    {
+      "label": "Search and list select Venus",
+      "passed": true
+    },
+    {
+      "label": "Search and list select HIP 11767",
+      "passed": true
+    },
+    {
+      "label": "Search and list select JPL 301",
+      "passed": true
+    },
+    {
+      "label": "Below-horizon Moon stays off the chart and reports next rise",
+      "passed": true
+    },
+    {
+      "label": "Selecting the above-horizon Moon centres the chart",
+      "passed": true
+    },
+    {
+      "label": "All chart layers can change independently",
+      "passed": true
+    },
+    {
+      "label": "Keyboard pans and zooms with a visible canvas focus",
+      "passed": true
+    },
+    {
+      "label": "Home resets the chart and Tab exits canvas controls normally",
+      "passed": true
+    },
+    {
+      "label": "Object list arrows move the single Tab stop",
+      "passed": true
+    },
+    {
+      "label": "Object list supports keyboard selection",
+      "passed": true
+    },
+    {
+      "label": "Real mouse drag pans the canvas",
+      "passed": true
+    },
+    {
+      "label": "Wheel zooms the canvas",
+      "passed": true
+    },
+    {
+      "label": "Activities compare Moon directions without changing saved quiz results",
+      "passed": true
+    },
+    {
+      "label": "Jupiter activity selects the planet and links to its own model",
+      "passed": true
+    },
+    {
+      "label": "Moon receives the observing context outside the URL",
+      "passed": true
+    },
+    {
+      "label": "Moon link restores the position and display zone in the sky",
+      "passed": true
+    },
+    {
+      "label": "Moon handoff preserves the simulation instant",
+      "passed": true
+    },
+    {
+      "label": "320 px has no page overflow",
+      "passed": true
+    },
+    {
+      "label": "390 px has no page overflow",
+      "passed": true
+    },
+    {
+      "label": "768 px has no page overflow",
+      "passed": true
+    },
+    {
+      "label": "961 px has no page overflow",
+      "passed": true
+    },
+    {
+      "label": "1024 px has no page overflow",
+      "passed": true
+    },
+    {
+      "label": "Playback crosses midnight and refreshes evening and daily events",
+      "passed": true
+    },
+    {
+      "label": "Paused map is not redrawn continuously",
+      "passed": true
+    },
+    {
+      "label": "Evening button opens the computed local 21:00",
+      "passed": true
+    },
+    {
+      "label": "Now restores the live clock",
+      "passed": true
+    },
+    {
+      "label": "One-finger touch drag pans the sky",
+      "passed": true
+    },
+    {
+      "label": "Two-finger touch pinch zooms",
+      "passed": true
+    },
+    {
+      "label": "Mobile zoom buttons also work",
+      "passed": true
+    },
+    {
+      "label": "WebGL Solar System, deep link and reduced-motion setting load",
+      "passed": true
+    },
+    {
+      "label": "Individual WebGL model shows Jupiter’s order",
+      "passed": true
+    },
+    {
+      "label": "compare entry point loads",
+      "passed": true
+    },
+    {
+      "label": "ar entry point loads",
+      "passed": true
+    },
+    {
+      "label": "vr entry point loads",
+      "passed": true
+    },
+    {
+      "label": "guide entry point loads",
+      "passed": true
+    },
+    {
+      "label": "WebGL is disabled and the 2D diagram appears",
+      "passed": true
+    },
+    {
+      "label": "Fallback diagram preserves the eight-planet order",
+      "passed": true
+    },
+    {
+      "label": "2D diagram opens facts and the correct individual link",
+      "passed": true
+    },
+    {
+      "label": "Accessible planet list and responsive layout work with WebGL disabled",
+      "passed": true
+    },
+    {
+      "label": "Sky map loads with WebGL disabled",
+      "passed": true
+    },
+    {
+      "label": "No uncaught browser or network exceptions",
+      "passed": true
+    },
+    {
+      "label": "No broken asset or route requests",
+      "passed": true
+    },
+    {
+      "label": "App resources are served locally",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "resources": [
+    {
+      "url": "http://127.0.0.1:3010/index.html",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/css/learning.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/boot.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/common.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/optimized/earth.webp",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/data.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/home.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/favicon.svg",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/sky.html?body=moon&qa=1",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/css/sky.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/css/learning.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/boot.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/common.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/data.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/sky-app.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/moon-astronomy.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/observer-astronomy.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/moon-location.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/moon-time.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/sky-time.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/sky-objects.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/observation-session.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/sky-renderer.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/sky-catalog.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/vendor/astronomy-2.1.19.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/moon.html?observation=1",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/css/moon.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/css/learning.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/boot.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/common.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/data.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/moon-app.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/moon-devices.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/moon-image.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/moon-projection.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/moon-time.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/moon-astronomy.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/moon-location.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/observation-session.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/capabilities.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/observer-astronomy.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/vendor/astronomy-2.1.19.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/sky.html?body=moon&observation=1",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/css/learning.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/css/sky.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/boot.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/common.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/data.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/sky-app.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/moon-astronomy.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/observer-astronomy.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/moon-location.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/moon-time.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/observation-session.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/sky-objects.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/sky-time.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/sky-renderer.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/sky-catalog.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/vendor/astronomy-2.1.19.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/sky.html?qa=1",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/css/sky.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/css/learning.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/boot.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/common.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/data.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/sky-app.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/moon-astronomy.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/observer-astronomy.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/moon-location.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/observation-session.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/moon-time.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/sky-objects.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/sky-time.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/sky-renderer.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/sky-catalog.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/vendor/astronomy-2.1.19.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/solar.html?body=jupiter",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/css/solar.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/css/learning.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/boot.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/common.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/data.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/solar-app.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/solar-data.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/solar-controls.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/space.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/solar-view.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/solar-model.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/model.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/vendor/OrbitControls.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/vendor/three.module.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/vendor/three.core.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/optimized/mercury.webp",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/optimized/saturn.webp",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/optimized/jupiter.webp",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/optimized/mars.webp",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/optimized/venus.webp",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/optimized/earth.webp",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/optimized/uranus.webp",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/optimized/neptune.webp",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/optimized/saturn-ring.webp",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/explore.html?body=jupiter",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/css/learning.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/boot.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/common.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/data.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/explore.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/space.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/solar-data.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/model.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/vendor/OrbitControls.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/vendor/three.module.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/vendor/three.core.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/optimized/jupiter.webp",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/optimized/mercury.webp",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/optimized/venus.webp",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/optimized/earth.webp",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/optimized/mars.webp",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/optimized/jupiter.webp",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/optimized/saturn.webp",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/optimized/pluto.webp",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/optimized/uranus.webp",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/optimized/neptune.webp",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/compare.html?left=uranus&right=neptune",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/css/learning.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/boot.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/common.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/data.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/compare.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/optimized/uranus.webp",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/optimized/neptune.webp",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/ar.html?body=earth",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/css/learning.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/css/solar.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/boot.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/common.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/data.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/ar-app.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/ar-planets.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/ar-targets.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/capabilities.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/model.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/solar-data.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/solar-model.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/vr.html",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/css/learning.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/boot.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/common.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/data.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/vr-app.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/space.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/capabilities.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/model.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/vendor/OrbitControls.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/vendor/three.module.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/vendor/three.core.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/optimized/mercury.webp",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/optimized/venus.webp",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/optimized/earth.webp",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/optimized/mars.webp",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/optimized/jupiter.webp",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/optimized/saturn.webp",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/optimized/uranus.webp",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/optimized/neptune.webp",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/optimized/pluto.webp",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/optimized/saturn-ring.webp",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/guide.html",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/css/learning.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/boot.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/common.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/data.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/guide.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/solar.html?body=jupiter",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/css/learning.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/css/solar.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/boot.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/common.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/data.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/solar-app.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/solar-data.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/solar-controls.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/solar-view.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/space.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/favicon.svg",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/solar-model.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/model.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/vendor/OrbitControls.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/vendor/three.module.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/vendor/three.core.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/optimized/mercury.webp",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/optimized/earth.webp",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/optimized/saturn.webp",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/optimized/venus.webp",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/optimized/mars.webp",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/optimized/jupiter.webp",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/optimized/uranus.webp",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/optimized/neptune.webp",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/sky.html?qa=1",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/css/sky.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/css/learning.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/boot.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/common.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/data.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/sky-app.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/observer-astronomy.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/moon-astronomy.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/moon-location.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/moon-time.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/observation-session.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/sky-time.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/sky-objects.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/js/sky-renderer.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/assets/sky-catalog.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3010/vendor/astronomy-2.1.19.js",
+      "status": 200
+    }
+  ]
+}

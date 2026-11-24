@@ -1,0 +1,79 @@
+.sky-page {padding-top:32px}
+.sky-page h2 {font-size:1.4rem}
+.sky-page .page-heading {margin-bottom:22px}
+.sky-page .page-heading h1 {margin:0 0 12px}
+.sky-page .page-heading>.row {flex-shrink:1}
+.sky-observer {padding:14px 0 4px;border-top:var(--border);margin-bottom:10px}
+.sky-observer h2 {margin-bottom:12px}
+.sky-fields {align-items:end;gap:10px 14px}
+.sky-fields>label {display:grid;gap:4px;font-size:.83rem}
+.sky-fields>label[for] {align-self:center}
+.sky-fields>strong {align-self:center;font-size:.86rem}
+.sky-fields input,.sky-fields select,.sky-search input {width:100%;min-width:0;min-height:46px}
+.sky-fields>select {width:auto;max-width:100%}
+.sky-fields input[type=number] {max-width:175px}
+.sky-observer form {margin:14px 0 10px}
+.sky-observer .status {margin:6px 0;min-height:0}
+.sky-observer .status:empty {display:none}
+.sky-observer details {margin:0;padding:0;border:0}
+.sky-observer details p {margin-bottom:12px}
+.sky-workspace {display:grid;grid-template-columns:minmax(0,2.2fr) minmax(290px,1fr);gap:28px;align-items:start}
+.sky-chart-column,.sky-side {min-width:0}
+.sky-chart {--chart-control:#354159;background:#0a101b;color:#f4efdf;border-radius:var(--radius);overflow:hidden}
+.sky-chart.is-night {--chart-control:#87564e;background:#180c0d;color:#ffb4a5}
+.sky-chart-head {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:16px 18px 5px}
+.sky-chart-head h2 {margin:0;font-size:1.12rem;letter-spacing:0}
+.sky-chart-head a {font-size:.78rem;font-variant-numeric:tabular-nums;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--chart-control);padding:8px 0}
+.sky-chart-head a:hover {text-decoration-color:currentColor}
+#sky-canvas {width:100%;height:clamp(340px,42vw,510px);display:block;touch-action:none;cursor:grab}
+#sky-canvas:active {cursor:grabbing}
+#sky-canvas:focus-visible {outline:2px solid #f5b181;outline-offset:-4px}
+.sky-map-controls {display:flex;justify-content:space-between;gap:8px;padding:0 18px 10px}
+.sky-map-controls .zoom-controls {display:flex;gap:6px}
+.sky-chart button {border-color:var(--chart-control);color:inherit}
+.sky-chart button:hover {background:var(--scene-hover)}
+.sky-chart.is-night button:hover {background:#391a19}
+.sky-chart input {accent-color:#f5b181}
+.sky-layers {display:flex;gap:0 16px;flex-wrap:wrap;margin:0 18px 12px;padding:0;border:0}
+.sky-layers legend {font-size:.72rem;margin-bottom:2px}
+.sky-layers label {min-height:44px;display:flex;gap:6px;align-items:center;font-size:.78rem;cursor:pointer}
+.sky-note {font-size:.8rem;margin:8px 0 0}
+.sky-search {display:grid;gap:5px;font-size:.82rem}
+.sky-search>div {display:flex;gap:8px}
+.sky-object-list {list-style:none;padding:4px;margin:12px 0 0;max-height:158px;overflow:auto;border:var(--border);overscroll-behavior:contain}
+.sky-object-list li+li {border-top:var(--border)}
+.sky-object-list button {width:100%;justify-content:space-between;text-align:left;border:0;padding:9px 10px;font-size:.84rem}
+.sky-object-list button[aria-pressed=true] {color:var(--accent-ink);background:var(--surface-hover)}
+.sky-object-list button:focus-visible {outline-offset:-2px}
+.sky-object-list button span+span {font-size:.7rem;font-weight:400;color:var(--muted);text-align:right}
+.sky-search-status {min-height:0;margin:5px 0 0}
+.sky-object {margin-top:16px;padding:15px 0 0;border-top:var(--border)}
+.sky-object .eyebrow {margin:0 0 6px}
+.sky-object h2,.sky-horizon {margin:0 0 8px}
+.sky-horizon {font-size:.85rem;font-weight:600;color:var(--ink)}
+.sky-facts {margin:0 0 10px}
+.sky-facts>div {padding:6px 0}
+.sky-object .row {margin-top:12px}
+.sky-time-section {margin-top:28px}
+.sky-time-section .row+.row {margin-top:10px}
+.sky-time-section #sky-time-status {min-height:0;margin:6px 0}
+.sky-lower {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin:22px 0}
+.sky-lower ul,.sky-activities {padding-left:24px}
+.sky-activities li+li {margin-top:16px}
+.sky-activities p {margin:0 0 5px}
+.sky-visually-hidden {position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#sky-canvas-unavailable {color:inherit;padding:0 18px}
+@media(max-width:900px) {
+ .sky-workspace {grid-template-columns:1fr;gap:24px}
+ .sky-object-list {max-height:205px}
+}
+@media(max-width:560px) {
+ .sky-page {padding-top:24px}
+ .sky-page .page-heading {gap:8px;margin-bottom:14px}
+ .sky-fields>strong {flex-basis:100%}
+ .sky-lower {grid-template-columns:1fr;gap:12px}
+ .sky-chart-head {padding:12px 12px 4px}
+ .sky-map-controls {padding-inline:12px}
+ .sky-layers {margin-inline:12px}
+ #sky-canvas {height:clamp(295px,90vw,410px)}
+}

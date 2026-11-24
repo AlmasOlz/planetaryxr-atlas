@@ -26,15 +26,18 @@ export function parseZoned(date,time,zone,boundary=false){
  return {timestamp:matches[0],ambiguous:matches.length>1};
 }
 export function dayInterval(date,zone){
- const noon=fields(date,'12:00',true),next=new Date(noon+86400000).toISOString().slice(0,10);
+ const noon=fields(date,'12:00',true),calendarDate=days=>new Date(noon+days*86400000).toISOString().slice(0,10);
  const startOfDay=value=>{
   // Some zones advance at midnight. Their local day starts at 01:00, not at a nonexistent 00:00.
   for(let minute=0;minute<1440;minute++){
    try{return parseZoned(value,`${pad(Math.floor(minute/60))}:${pad(minute%60)}`,zone,true).timestamp;}catch(error){if(!error.message.includes('сағат ауысуына'))throw error;}
   }
-  throw Error('Бұл жергілікті күн белдеу ауысуына байланысты жоқ. Басқа күнді таңда.');
+  return null;
  };
- return {start:startOfDay(date),end:startOfDay(next)};
+ const start=startOfDay(date);
+ if(start===null)throw Error('Бұл жергілікті күн белдеу ауысуына байланысты жоқ. Басқа күнді таңда.');
+ const end=startOfDay(calendarDate(1))??startOfDay(calendarDate(2));
+ return {start,end};
 }
 export function formatTime(timestamp,zone,withDate=true){
  return new Intl.DateTimeFormat('kk-KZ',{timeZone:zone,...(withDate?{year:'numeric',month:'2-digit',day:'2-digit'}:{}),hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(timestamp));

@@ -45,12 +45,12 @@ function nameSprite(THREE,text){
 }
 
 // Both the standalone renderer and A-Frame inject their own compatible THREE instance.
-export async function buildSolarSystem(THREE,{labels=true,allOrbitLabels=true,segments=32,onProgress=()=>{},loadPlanet=buildPlanet}={}){
+export async function buildSolarSystem(THREE,{labels=true,allOrbitLabels=true,lightFromSun=true,segments=32,onProgress=()=>{},loadPlanet=buildPlanet}={}){
  const group=new THREE.Group();group.name='solar-system';const bodies=new Map(),orbits=new Map(),nameplates=new Map(),trails=new Map(),pickables=[];
  let mode='orbits',selected='earth',time=0,speed=1,paused=false,trailsEnabled=true,disposed=false,loaded=0;
  const sun=new THREE.Mesh(new THREE.SphereGeometry(SUN_RADIUS,40,24),new THREE.MeshBasicMaterial({map:sunMap(THREE),toneMapped:false}));sun.name='sun';group.add(sun);
  const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:glowMap(THREE),color:0xff7a28,transparent:true,opacity:.75,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false}));halo.scale.set(5.4,5.4,1);sun.add(halo);
- const sunlight=new THREE.PointLight(0xffdfad,35,70,1.8);sun.add(sunlight);
+ if(lightFromSun)sun.add(new THREE.PointLight(0xffdfad,35,70,1.8));
  if(labels){const label=nameSprite(THREE,'Күн');label.position.y=2.1;sun.add(label);}
  try{
   const results=await Promise.allSettled(SOLAR_PLANETS.map(async(p,i)=>{

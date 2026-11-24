@@ -1,0 +1,481 @@
+{
+  "source": "NASA/JPL Horizons API (tables retrieved 2026-11-24)",
+  "settings": "Earth geodetic topocenter (coord@399), east-positive longitude, elevation 0.8 km, UT (compare as UTC), quantity 4 airless apparent azimuth and elevation of target center, degrees, no refraction. Exclude absolute altitudes above 80 degrees for stable azimuth.",
+  "observer": {
+    "latitude": 43.2389,
+    "longitude": 76.8897,
+    "elevation": 800
+  },
+  "tolerance": {
+    "azimuth": 0.03,
+    "altitude": 0.02
+  },
+  "toleranceReason": "Local regression thresholds for these fixed cases: the largest measured deltas are below both limits. Margin accommodates model differences in ephemerides, Earth orientation and treating UT as UTC. Limits are not global accuracy claims.",
+  "maxDifference": {
+    "azimuth": 0.004393379,
+    "altitude": 0.004068331
+  },
+  "sources": {
+    "Sun": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%2710%27&OBJ_DATA=%27NO%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%2776.8897%2C43.2389%2C0.8%27&START_TIME=%272026-11-17%2000%3A00%27&STOP_TIME=%272026-11-18%2000%3A00%27&STEP_SIZE=%276%20h%27&QUANTITIES=%274%27&APPARENT=%27AIRLESS%27&TIME_TYPE=%27UT%27&CSV_FORMAT=%27YES%27&EXTRA_PREC=%27YES%27&ANG_FORMAT=%27DEG%27",
+    "Moon": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27301%27&OBJ_DATA=%27NO%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%2776.8897%2C43.2389%2C0.8%27&START_TIME=%272026-11-17%2000%3A00%27&STOP_TIME=%272026-11-18%2000%3A00%27&STEP_SIZE=%276%20h%27&QUANTITIES=%274%27&APPARENT=%27AIRLESS%27&TIME_TYPE=%27UT%27&CSV_FORMAT=%27YES%27&EXTRA_PREC=%27YES%27&ANG_FORMAT=%27DEG%27",
+    "Mercury": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27199%27&OBJ_DATA=%27NO%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%2776.8897%2C43.2389%2C0.8%27&START_TIME=%272026-11-17%2000%3A00%27&STOP_TIME=%272026-11-18%2000%3A00%27&STEP_SIZE=%276%20h%27&QUANTITIES=%274%27&APPARENT=%27AIRLESS%27&TIME_TYPE=%27UT%27&CSV_FORMAT=%27YES%27&EXTRA_PREC=%27YES%27&ANG_FORMAT=%27DEG%27",
+    "Venus": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27299%27&OBJ_DATA=%27NO%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%2776.8897%2C43.2389%2C0.8%27&START_TIME=%272026-11-17%2000%3A00%27&STOP_TIME=%272026-11-18%2000%3A00%27&STEP_SIZE=%276%20h%27&QUANTITIES=%274%27&APPARENT=%27AIRLESS%27&TIME_TYPE=%27UT%27&CSV_FORMAT=%27YES%27&EXTRA_PREC=%27YES%27&ANG_FORMAT=%27DEG%27",
+    "Mars": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27499%27&OBJ_DATA=%27NO%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%2776.8897%2C43.2389%2C0.8%27&START_TIME=%272026-11-17%2000%3A00%27&STOP_TIME=%272026-11-18%2000%3A00%27&STEP_SIZE=%276%20h%27&QUANTITIES=%274%27&APPARENT=%27AIRLESS%27&TIME_TYPE=%27UT%27&CSV_FORMAT=%27YES%27&EXTRA_PREC=%27YES%27&ANG_FORMAT=%27DEG%27",
+    "Jupiter": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27599%27&OBJ_DATA=%27NO%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%2776.8897%2C43.2389%2C0.8%27&START_TIME=%272026-11-17%2000%3A00%27&STOP_TIME=%272026-11-18%2000%3A00%27&STEP_SIZE=%276%20h%27&QUANTITIES=%274%27&APPARENT=%27AIRLESS%27&TIME_TYPE=%27UT%27&CSV_FORMAT=%27YES%27&EXTRA_PREC=%27YES%27&ANG_FORMAT=%27DEG%27",
+    "Saturn": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27699%27&OBJ_DATA=%27NO%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%2776.8897%2C43.2389%2C0.8%27&START_TIME=%272026-11-17%2000%3A00%27&STOP_TIME=%272026-11-18%2000%3A00%27&STEP_SIZE=%276%20h%27&QUANTITIES=%274%27&APPARENT=%27AIRLESS%27&TIME_TYPE=%27UT%27&CSV_FORMAT=%27YES%27&EXTRA_PREC=%27YES%27&ANG_FORMAT=%27DEG%27",
+    "Uranus": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27799%27&OBJ_DATA=%27NO%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%2776.8897%2C43.2389%2C0.8%27&START_TIME=%272026-11-17%2000%3A00%27&STOP_TIME=%272026-11-18%2000%3A00%27&STEP_SIZE=%276%20h%27&QUANTITIES=%274%27&APPARENT=%27AIRLESS%27&TIME_TYPE=%27UT%27&CSV_FORMAT=%27YES%27&EXTRA_PREC=%27YES%27&ANG_FORMAT=%27DEG%27",
+    "Neptune": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27899%27&OBJ_DATA=%27NO%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%2776.8897%2C43.2389%2C0.8%27&START_TIME=%272026-11-17%2000%3A00%27&STOP_TIME=%272026-11-18%2000%3A00%27&STEP_SIZE=%276%20h%27&QUANTITIES=%274%27&APPARENT=%27AIRLESS%27&TIME_TYPE=%27UT%27&CSV_FORMAT=%27YES%27&EXTRA_PREC=%27YES%27&ANG_FORMAT=%27DEG%27"
+  },
+  "samples": [
+    {
+      "target": "Sun",
+      "timestamp": "2026-11-17T00:00:00.000Z",
+      "azimuth": 98.00771857,
+      "altitude": -19.508522385,
+      "difference": {
+        "azimuth": 0.000226058,
+        "altitude": 0.000282933
+      }
+    },
+    {
+      "target": "Sun",
+      "timestamp": "2026-11-17T06:00:00.000Z",
+      "azimuth": 170.067370733,
+      "altitude": 27.178775607,
+      "difference": {
+        "azimuth": 0.000477241,
+        "altitude": 0.00008655
+      }
+    },
+    {
+      "target": "Sun",
+      "timestamp": "2026-11-17T12:00:00.000Z",
+      "azimuth": 249.808029569,
+      "altitude": -6.416971423,
+      "difference": {
+        "azimuth": 0.000299011,
+        "altitude": -0.000245784
+      }
+    },
+    {
+      "target": "Sun",
+      "timestamp": "2026-11-17T18:00:00.000Z",
+      "azimuth": 338.983637234,
+      "altitude": -64.618852561,
+      "difference": {
+        "azimuth": 0.000713731,
+        "altitude": -0.000067812
+      }
+    },
+    {
+      "target": "Sun",
+      "timestamp": "2026-11-18T00:00:00.000Z",
+      "azimuth": 98.17190912,
+      "altitude": -19.700884533,
+      "difference": {
+        "azimuth": 0.000265291,
+        "altitude": 0.000274755
+      }
+    },
+    {
+      "target": "Moon",
+      "timestamp": "2026-11-17T00:00:00.000Z",
+      "azimuth": 342.085839083,
+      "altitude": -61.753771998,
+      "difference": {
+        "azimuth": -0.000547258,
+        "altitude": 0.000556936
+      }
+    },
+    {
+      "target": "Moon",
+      "timestamp": "2026-11-17T06:00:00.000Z",
+      "azimuth": 92.944204694,
+      "altitude": -18.919107549,
+      "difference": {
+        "azimuth": -0.000645572,
+        "altitude": 0.000032789
+      }
+    },
+    {
+      "target": "Moon",
+      "timestamp": "2026-11-17T12:00:00.000Z",
+      "azimuth": 163.755923626,
+      "altitude": 31.429831875,
+      "difference": {
+        "azimuth": -0.000498477,
+        "altitude": 0.000435212
+      }
+    },
+    {
+      "target": "Moon",
+      "timestamp": "2026-11-17T18:00:00.000Z",
+      "azimuth": 250.003231298,
+      "altitude": 2.77054012,
+      "difference": {
+        "azimuth": 0.000114069,
+        "altitude": 0.000665225
+      }
+    },
+    {
+      "target": "Moon",
+      "timestamp": "2026-11-18T00:00:00.000Z",
+      "azimuth": 327.220689666,
+      "altitude": -53.752072799,
+      "difference": {
+        "azimuth": -0.000407618,
+        "altitude": 0.000727121
+      }
+    },
+    {
+      "target": "Mercury",
+      "timestamp": "2026-11-17T00:00:00.000Z",
+      "azimuth": 103.998731165,
+      "altitude": -1.657746285,
+      "difference": {
+        "azimuth": -0.000405413,
+        "altitude": -0.000303694
+      }
+    },
+    {
+      "target": "Mercury",
+      "timestamp": "2026-11-17T06:00:00.000Z",
+      "azimuth": 190.275648164,
+      "altitude": 34.861884,
+      "difference": {
+        "azimuth": -0.000498682,
+        "altitude": 0.000183234
+      }
+    },
+    {
+      "target": "Mercury",
+      "timestamp": "2026-11-17T12:00:00.000Z",
+      "azimuth": 267.499226971,
+      "altitude": -14.063299103,
+      "difference": {
+        "azimuth": -0.00020503,
+        "altitude": 0.000467848
+      }
+    },
+    {
+      "target": "Mercury",
+      "timestamp": "2026-11-17T18:00:00.000Z",
+      "azimuth": 16.057924918,
+      "altitude": -57.287906978,
+      "difference": {
+        "azimuth": -0.000978809,
+        "altitude": 0.000067434
+      }
+    },
+    {
+      "target": "Mercury",
+      "timestamp": "2026-11-18T00:00:00.000Z",
+      "azimuth": 104.377069391,
+      "altitude": -1.511653921,
+      "difference": {
+        "azimuth": -0.000403063,
+        "altitude": -0.000154305
+      }
+    },
+    {
+      "target": "Venus",
+      "timestamp": "2026-11-17T00:00:00.000Z",
+      "azimuth": 112.480748986,
+      "altitude": 8.709796988,
+      "difference": {
+        "azimuth": 0.001481727,
+        "altitude": 0.002256953
+      }
+    },
+    {
+      "target": "Venus",
+      "timestamp": "2026-11-17T06:00:00.000Z",
+      "azimuth": 206.432740247,
+      "altitude": 33.18756199,
+      "difference": {
+        "azimuth": 0.003215464,
+        "altitude": -0.000250098
+      }
+    },
+    {
+      "target": "Venus",
+      "timestamp": "2026-11-17T12:00:00.000Z",
+      "azimuth": 278.327219752,
+      "altitude": -22.978263531,
+      "difference": {
+        "azimuth": 0.002374257,
+        "altitude": -0.001401021
+      }
+    },
+    {
+      "target": "Venus",
+      "timestamp": "2026-11-17T18:00:00.000Z",
+      "azimuth": 37.161529109,
+      "altitude": -51.172072688,
+      "difference": {
+        "azimuth": 0.003068172,
+        "altitude": 0.001650484
+      }
+    },
+    {
+      "target": "Venus",
+      "timestamp": "2026-11-18T00:00:00.000Z",
+      "azimuth": 112.946296679,
+      "altitude": 9.339933465,
+      "difference": {
+        "azimuth": 0.001458172,
+        "altitude": 0.002157037
+      }
+    },
+    {
+      "target": "Mars",
+      "timestamp": "2026-11-17T00:00:00.000Z",
+      "azimuth": 149.220524034,
+      "altitude": 58.198832393,
+      "difference": {
+        "azimuth": 0.00088274,
+        "altitude": 0.000082942
+      }
+    },
+    {
+      "target": "Mars",
+      "timestamp": "2026-11-17T06:00:00.000Z",
+      "azimuth": 270.014902941,
+      "altitude": 21.552774633,
+      "difference": {
+        "azimuth": 0.000195235,
+        "altitude": -0.000398101
+      }
+    },
+    {
+      "target": "Mars",
+      "timestamp": "2026-11-17T12:00:00.000Z",
+      "azimuth": 342.088067803,
+      "altitude": -30.397046541,
+      "difference": {
+        "azimuth": 0.000353615,
+        "altitude": -0.000192485
+      }
+    },
+    {
+      "target": "Mars",
+      "timestamp": "2026-11-17T18:00:00.000Z",
+      "azimuth": 68.716612908,
+      "altitude": -1.140436774,
+      "difference": {
+        "azimuth": 0.000346581,
+        "altitude": 0.000201851
+      }
+    },
+    {
+      "target": "Mars",
+      "timestamp": "2026-11-18T00:00:00.000Z",
+      "azimuth": 150.249067846,
+      "altitude": 58.282353374,
+      "difference": {
+        "azimuth": 0.000911762,
+        "altitude": 0.000071183
+      }
+    },
+    {
+      "target": "Jupiter",
+      "timestamp": "2026-11-17T00:00:00.000Z",
+      "azimuth": 151.108765285,
+      "altitude": 57.475557335,
+      "difference": {
+        "azimuth": 0.001940693,
+        "altitude": 0.000034391
+      }
+    },
+    {
+      "target": "Jupiter",
+      "timestamp": "2026-11-17T06:00:00.000Z",
+      "azimuth": 269.723197384,
+      "altitude": 20.317750327,
+      "difference": {
+        "azimuth": 0.000372776,
+        "altitude": -0.000949152
+      }
+    },
+    {
+      "target": "Jupiter",
+      "timestamp": "2026-11-17T12:00:00.000Z",
+      "azimuth": 342.774255606,
+      "altitude": -31.554005917,
+      "difference": {
+        "azimuth": 0.000898096,
+        "altitude": -0.000541037
+      }
+    },
+    {
+      "target": "Jupiter",
+      "timestamp": "2026-11-17T18:00:00.000Z",
+      "azimuth": 70.053636605,
+      "altitude": -1.179657551,
+      "difference": {
+        "azimuth": 0.000890068,
+        "altitude": 0.000402211
+      }
+    },
+    {
+      "target": "Jupiter",
+      "timestamp": "2026-11-18T00:00:00.000Z",
+      "azimuth": 152.666052813,
+      "altitude": 57.765538522,
+      "difference": {
+        "azimuth": 0.001982326,
+        "altitude": 0.000009431
+      }
+    },
+    {
+      "target": "Saturn",
+      "timestamp": "2026-11-17T00:00:00.000Z",
+      "azimuth": 295.60037175,
+      "altitude": -23.456480393,
+      "difference": {
+        "azimuth": 0.002446432,
+        "altitude": -0.002296023
+      }
+    },
+    {
+      "target": "Saturn",
+      "timestamp": "2026-11-17T06:00:00.000Z",
+      "azimuth": 44.424089748,
+      "altitude": -36.148632227,
+      "difference": {
+        "azimuth": 0.003551316,
+        "altitude": 0.001403817
+      }
+    },
+    {
+      "target": "Saturn",
+      "timestamp": "2026-11-17T12:00:00.000Z",
+      "azimuth": 114.693347594,
+      "altitude": 25.174853932,
+      "difference": {
+        "azimuth": 0.002896759,
+        "altitude": 0.001975058
+      }
+    },
+    {
+      "target": "Saturn",
+      "timestamp": "2026-11-17T18:00:00.000Z",
+      "azimuth": 226.1549294,
+      "altitude": 37.449415155,
+      "difference": {
+        "azimuth": 0.003353735,
+        "altitude": -0.001946233
+      }
+    },
+    {
+      "target": "Saturn",
+      "timestamp": "2026-11-18T00:00:00.000Z",
+      "azimuth": 296.437261399,
+      "altitude": -24.136762064,
+      "difference": {
+        "azimuth": 0.002471068,
+        "altitude": -0.002280531
+      }
+    },
+    {
+      "target": "Uranus",
+      "timestamp": "2026-11-17T00:00:00.000Z",
+      "azimuth": 273.174573266,
+      "altitude": 27.807037007,
+      "difference": {
+        "azimuth": 0.00191037,
+        "altitude": 0.000380891
+      }
+    },
+    {
+      "target": "Uranus",
+      "timestamp": "2026-11-17T06:00:00.000Z",
+      "azimuth": 340.72960903,
+      "altitude": -23.643960605,
+      "difference": {
+        "azimuth": 0.001161529,
+        "altitude": 0.001339414
+      }
+    },
+    {
+      "target": "Uranus",
+      "timestamp": "2026-11-17T12:00:00.000Z",
+      "azimuth": 62.399802378,
+      "altitude": 1.488052127,
+      "difference": {
+        "azimuth": -0.000578073,
+        "altitude": 0.00165613
+      }
+    },
+    {
+      "target": "Uranus",
+      "timestamp": "2026-11-17T18:00:00.000Z",
+      "azimuth": 139.857971608,
+      "altitude": 62.830686134,
+      "difference": {
+        "azimuth": -0.000207434,
+        "altitude": 0.001774315
+      }
+    },
+    {
+      "target": "Uranus",
+      "timestamp": "2026-11-18T00:00:00.000Z",
+      "azimuth": 273.849123318,
+      "altitude": 27.053961869,
+      "difference": {
+        "azimuth": 0.001898376,
+        "altitude": 0.000377577
+      }
+    },
+    {
+      "target": "Neptune",
+      "timestamp": "2026-11-17T00:00:00.000Z",
+      "azimuth": 300.13848374,
+      "altitude": -28.839984918,
+      "difference": {
+        "azimuth": 0.001111564,
+        "altitude": 0.004066409
+      }
+    },
+    {
+      "target": "Neptune",
+      "timestamp": "2026-11-17T06:00:00.000Z",
+      "azimuth": 52.154329856,
+      "altitude": -33.827174896,
+      "difference": {
+        "azimuth": -0.004393379,
+        "altitude": 0.002041462
+      }
+    },
+    {
+      "target": "Neptune",
+      "timestamp": "2026-11-17T12:00:00.000Z",
+      "azimuth": 121.402592923,
+      "altitude": 28.253946095,
+      "difference": {
+        "azimuth": -0.004187317,
+        "altitude": 0.001883283
+      }
+    },
+    {
+      "target": "Neptune",
+      "timestamp": "2026-11-17T18:00:00.000Z",
+      "azimuth": 231.850652223,
+      "altitude": 32.595183844,
+      "difference": {
+        "azimuth": 0.00089937,
+        "altitude": 0.004068331
+      }
+    },
+    {
+      "target": "Neptune",
+      "timestamp": "2026-11-18T00:00:00.000Z",
+      "azimuth": 301.025426113,
+      "altitude": -29.470142164,
+      "difference": {
+        "azimuth": 0.001086884,
+        "altitude": 0.004066923
+      }
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import {PLANETS,BY_ID,fmt} from './data.js';
+import {orderFromSun} from './solar-data.js';
 import {$,showInfo,status} from './common.js';
 import {THREE,createWorld,createPlanet,disposeObject} from './space.js';
 let world,current,selected,request=0,paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches,speed=1,infoOpened=false;
@@ -22,7 +23,8 @@ async function select(id){
  $('#scene').setAttribute('aria-busy','true');$('#scene-placeholder').hidden=false;
  $('#body-number').textContent=`${String(PLANETS.indexOf(p)+1).padStart(2,'0')} / 09 · Күн жүйесінің атласы`;
  $('#object-title').textContent=p.name;$('#object-description').textContent=p.fact.split('. ')[0].replace(/\.$/,'')+'.';
- $('#info-intro').innerHTML=`<span class="eyebrow">${p.type}</span><h2 id="intro-name">${p.name} туралы</h2><p>${p.fact}</p><dl class="facts preview-facts"><div><dt>Экваторлық диаметрі</dt><dd>${fmt(p.diameterKm)} <span>км</span></dd></div><div><dt>Күннен орташа қашықтығы</dt><dd>${fmt(p.distanceMillionKm)} <span>млн км</span></dd></div><div><dt>Жыл ұзақтығы</dt><dd>${fmt(p.orbitalDays)} <span>Жер тәулігі</span></dd></div></dl>`;
+ const order=orderFromSun(p.id);
+ $('#info-intro').innerHTML=`<span class="eyebrow">${p.type}</span><h2 id="intro-name">${p.name} туралы</h2><p>${p.fact}</p><dl class="facts preview-facts">${order?'<div><dt>Күннен орналасу реті</dt><dd>'+order+'-планета</dd></div>':''}<div><dt>Экваторлық диаметрі</dt><dd>${fmt(p.diameterKm)} <span>км</span></dd></div><div><dt>Күннен орташа қашықтығы</dt><dd>${fmt(p.distanceMillionKm)} <span>млн км</span></dd></div><div><dt>Жыл ұзақтығы</dt><dd>${fmt(p.orbitalDays)} <span>Жер тәулігі</span></dd></div></dl>`;
  const qa=new URLSearchParams(location.search).get('qa')==='1'?'&qa=1':'';
  $('#open-ar').href=`ar.html?body=${p.id}${qa}`;$('#add-compare').href=`compare.html?left=${p.id}${qa}`;
  $('#body-name').textContent=p.name;$('#body-type').textContent=p.type;
@@ -54,7 +56,7 @@ try{
  window.addEventListener('pagehide',()=>{request++;fitObserver.disconnect();world.dispose();},{once:true});
  window.planetaryXR=Object.freeze({snapshot});
  const fromUrl=new URLSearchParams(location.search).get('body');await select(BY_ID[fromUrl]?fromUrl:'earth');
-}catch(e){$('#scene-placeholder').hidden=true;$('#scene').setAttribute('aria-busy','false');status(load,'Бұл браузерде 3D көрініс ашылмады. WebGL қолдауын тексер немесе басқа браузермен аш.',true);console.error(e);}
+}catch(e){$('#scene-placeholder').hidden=true;$('#scene').setAttribute('aria-busy','false');document.body.dataset.ready='error';status(load,'Бұл браузерде 3D көрініс ашылмады. WebGL қолдауын тексер немесе басқа браузермен аш.',true);console.error(e);}
 // Read-only diagnostics used by the browser integration suite.
 export function snapshot(){
  const textures=[],ringBounds=[],ring=current?.getObjectByName('saturn-ring');

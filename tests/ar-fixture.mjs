@@ -12,7 +12,13 @@ export function stubARScene(document, window, THREE, {patternsReady = true} = {}
   const element = createElement(tag);
   if (tag === 'a-marker') {
    element.object3D = THREE.Group ? new THREE.Group() : {visible: false};
-   element.setObject3D = (_name, model) => element.object3D.add(model);
+   const objects = new Map();
+   element.setObject3D = (name, model) => {
+    objects.get(name)?.removeFromParent();
+    objects.set(name, model);
+    element.object3D.add(model);
+   };
+   element.getObject3D = name => objects.get(name);
   }
   if (tag === 'canvas') {
    element.getContext = () => ({clearRect() {}, strokeText() {}, fillText() {}});
