@@ -1,5 +1,9 @@
 # PlanetaryXR sky observation verification
 
+## Publication — 24 November 2026
+
+Implementation commit `2244a841c0d068aa686344e438b1a6ed37fcd466` was pushed to GitHub `main`. The Vercel publication was checked with real HTTPS requests: **28/28 changed runtime files returned HTTP 200 and matched the local committed source**, including `sky.html`, its catalogue, styles and modules, and the Moon/Solar System entry points. [Publication responses](qa-sky-review-2026-11-24/publication-results.json). [Published sky chart](https://planetaryxr-atlas.vercel.app/sky.html).
+
 ## Independent pre-push review — 24 November 2026
 
 The existing server at `http://127.0.0.1:3010` was reused. The implementation and local changes were reviewed, and the following checks were rerun before publication:

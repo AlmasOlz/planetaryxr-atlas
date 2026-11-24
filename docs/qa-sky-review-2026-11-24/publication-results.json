@@ -1,0 +1,173 @@
+{
+  "commit": "2244a841c0d068aa686344e438b1a6ed37fcd466",
+  "checks": [
+    {
+      "path": "css/sky.css",
+      "status": 200,
+      "mime": "text/css; charset=utf-8",
+      "matches": true
+    },
+    {
+      "path": "index.html",
+      "status": 200,
+      "mime": "text/html; charset=utf-8",
+      "matches": true
+    },
+    {
+      "path": "ar.html",
+      "status": 200,
+      "mime": "text/html; charset=utf-8",
+      "matches": true
+    },
+    {
+      "path": "assets/sky-catalog.js",
+      "status": 200,
+      "mime": "application/javascript; charset=utf-8",
+      "matches": true
+    },
+    {
+      "path": "guide.html",
+      "status": 200,
+      "mime": "text/html; charset=utf-8",
+      "matches": true
+    },
+    {
+      "path": "css/solar.css",
+      "status": 200,
+      "mime": "text/css; charset=utf-8",
+      "matches": true
+    },
+    {
+      "path": "js/boot.js",
+      "status": 200,
+      "mime": "application/javascript; charset=utf-8",
+      "matches": true
+    },
+    {
+      "path": "js/common.js",
+      "status": 200,
+      "mime": "application/javascript; charset=utf-8",
+      "matches": true
+    },
+    {
+      "path": "js/moon-astronomy.js",
+      "status": 200,
+      "mime": "application/javascript; charset=utf-8",
+      "matches": true
+    },
+    {
+      "path": "js/moon-app.js",
+      "status": 200,
+      "mime": "application/javascript; charset=utf-8",
+      "matches": true
+    },
+    {
+      "path": "js/explore.js",
+      "status": 200,
+      "mime": "application/javascript; charset=utf-8",
+      "matches": true
+    },
+    {
+      "path": "js/ar-app.js",
+      "status": 200,
+      "mime": "application/javascript; charset=utf-8",
+      "matches": true
+    },
+    {
+      "path": "js/observation-session.js",
+      "status": 200,
+      "mime": "application/javascript; charset=utf-8",
+      "matches": true
+    },
+    {
+      "path": "js/sky-app.js",
+      "status": 200,
+      "mime": "application/javascript; charset=utf-8",
+      "matches": true
+    },
+    {
+      "path": "js/moon-time.js",
+      "status": 200,
+      "mime": "application/javascript; charset=utf-8",
+      "matches": true
+    },
+    {
+      "path": "js/sky-objects.js",
+      "status": 200,
+      "mime": "application/javascript; charset=utf-8",
+      "matches": true
+    },
+    {
+      "path": "js/moon-location.js",
+      "status": 200,
+      "mime": "application/javascript; charset=utf-8",
+      "matches": true
+    },
+    {
+      "path": "js/observer-astronomy.js",
+      "status": 200,
+      "mime": "application/javascript; charset=utf-8",
+      "matches": true
+    },
+    {
+      "path": "js/sky-time.js",
+      "status": 200,
+      "mime": "application/javascript; charset=utf-8",
+      "matches": true
+    },
+    {
+      "path": "js/solar-app.js",
+      "status": 200,
+      "mime": "application/javascript; charset=utf-8",
+      "matches": true
+    },
+    {
+      "path": "js/sky-renderer.js",
+      "status": 200,
+      "mime": "application/javascript; charset=utf-8",
+      "matches": true
+    },
+    {
+      "path": "js/solar-controls.js",
+      "status": 200,
+      "mime": "application/javascript; charset=utf-8",
+      "matches": true
+    },
+    {
+      "path": "js/vr-app.js",
+      "status": 200,
+      "mime": "application/javascript; charset=utf-8",
+      "matches": true
+    },
+    {
+      "path": "js/solar-model.js",
+      "status": 200,
+      "mime": "application/javascript; charset=utf-8",
+      "matches": true
+    },
+    {
+      "path": "sky.html",
+      "status": 200,
+      "mime": "text/html; charset=utf-8",
+      "matches": true
+    },
+    {
+      "path": "solar.html",
+      "status": 200,
+      "mime": "text/html; charset=utf-8",
+      "matches": true
+    },
+    {
+      "path": "vr.html",
+      "status": 200,
+      "mime": "text/html; charset=utf-8",
+      "matches": true
+    },
+    {
+      "path": "moon.html",
+      "status": 200,
+      "mime": "text/html; charset=utf-8",
+      "matches": true
+    }
+  ]
+}
